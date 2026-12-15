@@ -197,6 +197,44 @@ for k, line in enumerate(("pas2throttle v0.1   In1 = X  In2 = Y", "",
     if line:
         add_btext(line, 44.0, 37.0 + 1.5 * k, 0.8, 0, k in (0, 9, 10))
 
+
+# ---- logos (bottom silkscreen, mirrored so they read from the bottom): nearest free spot to the wanted centre
+def add_blogo(name, geom, want):
+    from shapely import affinity
+    g0 = affinity.scale(geom, -1, 1, origin=(0, 0))
+    cands = sorted(((x * 0.5, y * 0.5) for x in range(0, 2 * int(PL.W)) for y in range(0, 2 * int(PL.H))),
+                   key=lambda c: math.hypot(c[0] - want[0], c[1] - want[1]))
+    for cx, cy in cands:
+        g = affinity.translate(g0, cx, cy)
+        if inner.contains(g) and not g.intersects(obst_b) and not any(g.intersects(p) for p in placed_b):
+            break
+    else:
+        print("WARNING no room for logo", name)
+        return
+    for p in getattr(g, "geoms", [g]):
+        sps = pcbnew.SHAPE_POLY_SET()
+        o = sps.NewOutline()
+        for x, y in list(p.exterior.coords)[:-1]:
+            sps.Append(MM(PL.OX + x), MM(PL.OY + y), o)
+        for ring in p.interiors:
+            h = sps.NewHole(o)
+            for x, y in list(ring.coords)[:-1]:
+                sps.Append(MM(PL.OX + x), MM(PL.OY + y), o, h)
+        sps.Fracture()
+        s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_POLY)
+        s.SetPolyShape(sps)
+        s.SetFilled(True)
+        s.SetWidth(0)
+        s.SetLayer(pcbnew.B_SilkS)
+        board.Add(s)
+    placed_b.append(g.buffer(0.3))
+    print("logo %s at (%.1f, %.1f)" % (name, cx, cy))
+
+
+import logos
+add_blogo("Project Neodrive", logos.neodrive(22.0), (15.5, 42.0))
+add_blogo("OSHW", logos.oshw("OSHW-Logo2_9.8x8mm_SilkScreen"), (15.5, 56.5))
+
 # reference designators: keep where they fit, else move around the part, else hide (they stay on F.Fab)
 hidden = []
 for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):

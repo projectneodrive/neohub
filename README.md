@@ -124,7 +124,7 @@ only.
 | F.Cu | Components, short orthogonal fanout stubs (pad → via), **GND pour** |
 | In1.Cu | Signals and supplies, **horizontal (X) tracks only** |
 | In2.Cu | Signals and supplies, **vertical (Y) tracks only** |
-| B.Cu | **GND pour**, pin names and notes on the silkscreen |
+| B.Cu | **GND pour**; the silkscreen carries the pin names, notes, the Project Neodrive logo and the open hardware logo |
 
 ```
  H1  [J4 THR A][J5 THR B][J6 BRK L][J7 BRK R]   J11 DISPLAY (D6 … D1)  H2      top edge

@@ -1,9 +1,9 @@
 (export
 	(version "E")
 	(design
-		(source "/home/runner/work/pas2throttle/pas2throttle/pas2throttle.kicad_sch")
-		(date "2026-12-15T18:01:17")
-		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
+		(source "C:\\Users\\Nathann\\ClawdDrive\\Electronique\\pas2throttle\\pas2throttle.kicad_sch")
+		(date "2026-12-15T19:21:11")
+		(tool "Eeschema 10.0.0")
 		(sheet
 			(number "1")
 			(name "/")
