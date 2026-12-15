@@ -82,7 +82,7 @@ echo "== 3D renders"
 for side in top bottom; do
   "$KICAD_CLI" pcb render "$NAME.kicad_pcb" --output "$OUT/${NAME}_3d_${side}.png" \
     --side "$side" --rotate '-35,0,25' --perspective --quality high \
-    --background opaque --width 1600 --height 1000
+    --background opaque --width 1600 --height 1000 --zoom 0.7
 done
 
 ls -la "$OUT" "$FAB"

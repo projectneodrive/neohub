@@ -200,6 +200,9 @@ POWER_NETS = ("+5V", "5V_DRV1", "5V_DRV2", "GND_DRV1", "GND_DRV2",
               "DRV1_BAT", "DRV2_BAT", "DISP_BAT", "DRV1_KEY", "DRV2_KEY", "DISP_KEY")
 MEDIUM_NETS = ("+3V3", "VBUS", "+5V_SENS")
 # no supply-current track within this radius of the magnetometer (+3V3 branch to the sensors is allowed)
+# antenna: no copper on any layer from the board edge to the module's antenna block, 1.1 mm past each end of it
+# (the footprint's own keep-out covers the antenna block only: it left a GND strip along the edge and pour at its ends)
+ANT_KEEPOUT = (0.0, P["U2"][1] - 7.7 - 1.1, P["U2"][0] - 7.7, P["U2"][1] + 7.7 + 1.1)     # x0, y0, x1, y1
 MAG_KEEPOUT = (P["U7"][0], P["U7"][1], 3.5, ("+5V", "VBUS", "+5V_SENS") + POWER_NETS[1:])
 
 # silkscreen (bottom side, next to the pins): terminal names and pin names in pin order

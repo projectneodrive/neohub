@@ -121,6 +121,20 @@ arc(None, (W, H - r), (W - k, H - k), (W - r, H))
 arc(None, (r, H), (k, H - k), (0, H - r))
 arc(None, (0, r), (k, k), (r, 0))
 
+# ------------------------------------------------------------------ antenna keep-out (all copper layers)
+ka = pcbnew.ZONE(board)
+ka.SetIsRuleArea(True)
+ka.SetLayerSet(pcbnew.LSET.AllCuMask(4))
+for f in (ka.SetDoNotAllowTracks, ka.SetDoNotAllowVias, ka.SetDoNotAllowPads, ka.SetDoNotAllowZoneFills):
+    f(True)
+ka.SetDoNotAllowFootprints(False)
+ka.SetZoneName("antenna keepout (board)")
+ax0, ay0, ax1, ay1 = PL.ANT_KEEPOUT
+ka.Outline().NewOutline()
+for x, y in ((ax0, ay0), (ax1, ay0), (ax1, ay1), (ax0, ay1)):
+    ka.Outline().Append(pt(x, y))
+board.Add(ka)
+
 pcbnew.SaveBoard(PCB, board)
 
 # ------------------------------------------------------------------ geometry dump for the router
@@ -157,5 +171,6 @@ for fp in board.GetFootprints():
     for z in fp.Zones():
         if z.GetIsRuleArea():
             geo["keepouts"].append(poly_of(z.Outline()))
+geo["keepouts"].append([[(ax0, ay0), (ax1, ay0), (ax1, ay1), (ax0, ay1)]])
 json.dump(geo, open(OUT, "w"), indent=0)
 print("footprints", len(board.GetFootprints()), "nets", len(nets), "pads", len(geo["pads"]))

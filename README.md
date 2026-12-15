@@ -252,8 +252,9 @@ USB VBUS    ──SS34──┘          │
     (pins at y = 10.5–28 mm) and J2 DRV_R (pins at y = 33.5–65 mm).
   - Each driver and display pin has its protection and level shifter in line with it: TVS at the pin, then the
     pull-up, the 2N7002 and the ESP32-side pull-up.
-  - ESP32-S3 module on the left edge, antenna towards the edge. Its keep-out (no copper, no via, on all layers) is
-    respected.
+  - ESP32-S3 module on the left edge, antenna towards the edge. No copper or via on any layer from the board edge
+    to the module's antenna block (x = 0–5.8 mm), extended 1.1 mm past each end of the antenna (y = 20.2–37.8 mm):
+    no GND pour beside or under the antenna.
   - USB-C (vertical) just right of the module, away from every terminal, so no cable lies over it.
   - IMU, barometer and magnetometer just below the module.
 - **Strict XY routing.**
