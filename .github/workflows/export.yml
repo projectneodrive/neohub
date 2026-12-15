@@ -41,7 +41,7 @@ jobs:
 
       - name: Export schematic, BOM and (if the board exists) fabrication files
         # xvfb gives the 3D renderer a display on the headless runner
-        run: xvfb-run -a scripts/export.sh
+        run: xvfb-run -a bash scripts/export.sh
 
       - name: Upload exports
         if: always()
