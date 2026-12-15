@@ -3312,14 +3312,14 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "ESP32-C6-MINI-1-N4"
+	(symbol "ESP32-S3-MINI-1-N8"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at -11.43 24.13 0)
+			(at -11.43 29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3328,8 +3328,8 @@
 				)
 			)
 		)
-		(property "Value" "ESP32-C6-MINI-1-N4"
-			(at 12.7 24.13 0)
+		(property "Value" "ESP32-S3-MINI-1-N8"
+			(at 12.7 29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3338,19 +3338,8 @@
 				)
 			)
 		)
-		(property "Footprint" "neohub:ESP32-C6-MINI-1"
-			(at 17.78 -25.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2410301608_Espressif-Systems-ESP32-C6-MINI-1-N4_C5736265.pdf"
-			(at 0 36.83 0)
+		(property "Footprint" "neohub:ESP32-S3-MINI-1"
+			(at 15.24 -29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -3360,8 +3349,8 @@
 				)
 			)
 		)
-		(property "Description" "RF Module, ESP32-C6 SoC, Wi-Fi 802.11b/g/n/ax, Bluetooth, BLE, Zigbee, Thread, 32-bit, 3.3V, SMD, onboard antenna"
-			(at 0 39.37 0)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411121055_Espressif-Systems-ESP32-S3-MINI-1-N8_C2913206.pdf"
+			(at 0 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -3371,7 +3360,18 @@
 				)
 			)
 		)
-		(property "ki_keywords" "Radio BT ESP Espressif"
+		(property "Description" "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna"
+			(at 0 43.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "RF Radio BT ESP ESP32-S3 Espressif"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3382,16 +3382,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5736265"
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "ESP32-C6-MINI-1-N4"
+		(property "LCSC" "C2913206"
 			(at 0 0 0)
 			(effects
 				(font
@@ -3400,10 +3391,19 @@
 				(hide yes)
 			)
 		)
-		(symbol "ESP32-C6-MINI-1-N4_0_1"
+		(property "MPN" "ESP32-S3-MINI-1-N8"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "ESP32-S3-MINI-1-N8_0_1"
 			(rectangle
-				(start -12.7 22.86)
-				(end 12.7 -22.86)
+				(start -12.7 27.94)
+				(end 12.7 -27.94)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -3413,9 +3413,9 @@
 				)
 			)
 		)
-		(symbol "ESP32-C6-MINI-1-N4_1_1"
+		(symbol "ESP32-S3-MINI-1-N8_1_1"
 			(pin power_in line
-				(at 0 -25.4 90)
+				(at 0 -30.48 90)
 				(length 2.54)
 				(name "GND"
 					(effects
@@ -3433,7 +3433,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 -25.4 90)
+				(at 0 -30.48 90)
 				(length 2.54)
 				(hide yes)
 				(name "GND"
@@ -3452,7 +3452,7 @@
 				)
 			)
 			(pin power_in line
-				(at 0 25.4 270)
+				(at 0 30.48 270)
 				(length 2.54)
 				(name "3V3"
 					(effects
@@ -3469,11 +3469,10 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 12.7 -15.24 180)
+			(pin bidirectional line
+				(at -15.24 20.32 0)
 				(length 2.54)
-				(hide yes)
-				(name "NC"
+				(name "IO0"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3489,9 +3488,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 10.16 0)
+				(at -15.24 17.78 0)
 				(length 2.54)
-				(name "IO2"
+				(name "IO1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3507,9 +3506,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 7.62 0)
+				(at -15.24 15.24 0)
 				(length 2.54)
-				(name "IO3"
+				(name "IO2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3524,11 +3523,10 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 12.7 -17.78 180)
+			(pin bidirectional line
+				(at -15.24 12.7 0)
 				(length 2.54)
-				(hide yes)
-				(name "NC"
+				(name "IO3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3543,10 +3541,10 @@
 					)
 				)
 			)
-			(pin input line
-				(at -15.24 20.32 0)
+			(pin bidirectional line
+				(at -15.24 10.16 0)
 				(length 2.54)
-				(name "EN"
+				(name "IO4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3562,9 +3560,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 5.08 0)
+				(at -15.24 7.62 0)
 				(length 2.54)
-				(name "IO4"
+				(name "IO5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3580,9 +3578,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 2.54 0)
+				(at -15.24 5.08 0)
 				(length 2.54)
-				(name "IO5"
+				(name "IO6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3597,11 +3595,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 0 -25.4 90)
+			(pin bidirectional line
+				(at -15.24 2.54 0)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "IO7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3617,9 +3614,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 15.24 0)
+				(at -15.24 0 0)
 				(length 2.54)
-				(name "IO0"
+				(name "IO8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3635,9 +3632,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 12.7 0)
+				(at -15.24 -2.54 0)
 				(length 2.54)
-				(name "IO1"
+				(name "IO9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3652,11 +3649,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 0 -25.4 90)
+			(pin bidirectional line
+				(at -15.24 -5.08 0)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "IO10"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3672,9 +3668,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 0 0)
+				(at -15.24 -7.62 0)
 				(length 2.54)
-				(name "IO6"
+				(name "IO11"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3690,9 +3686,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -2.54 0)
+				(at -15.24 -10.16 0)
 				(length 2.54)
-				(name "IO7"
+				(name "IO12"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3708,9 +3704,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 12.7 180)
+				(at -15.24 -12.7 0)
 				(length 2.54)
-				(name "IO12"
+				(name "IO13"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3726,9 +3722,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 10.16 180)
+				(at -15.24 -15.24 0)
 				(length 2.54)
-				(name "IO13"
+				(name "IO14"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3744,9 +3740,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 7.62 180)
+				(at -15.24 -17.78 0)
 				(length 2.54)
-				(name "IO14"
+				(name "IO15"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3762,9 +3758,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 5.08 180)
+				(at -15.24 -20.32 0)
 				(length 2.54)
-				(name "IO15"
+				(name "IO16"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3779,11 +3775,10 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 12.7 -20.32 180)
+			(pin bidirectional line
+				(at -15.24 -22.86 0)
 				(length 2.54)
-				(hide yes)
-				(name "NC"
+				(name "IO17"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3799,9 +3794,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -5.08 0)
+				(at -15.24 -25.4 0)
 				(length 2.54)
-				(name "IO8"
+				(name "IO18"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3817,9 +3812,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -7.62 0)
+				(at 15.24 17.78 180)
 				(length 2.54)
-				(name "IO9"
+				(name "USB_D-"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3833,11 +3828,12 @@
 						)
 					)
 				)
+				(alternate "IO19" bidirectional line)
 			)
 			(pin bidirectional line
-				(at 15.24 0 180)
+				(at 15.24 15.24 180)
 				(length 2.54)
-				(name "IO18"
+				(name "USB_D+"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3851,11 +3847,12 @@
 						)
 					)
 				)
+				(alternate "IO20" bidirectional line)
 			)
 			(pin bidirectional line
-				(at 15.24 -2.54 180)
+				(at 15.24 12.7 180)
 				(length 2.54)
-				(name "IO19"
+				(name "IO21"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3871,9 +3868,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -5.08 180)
+				(at 15.24 10.16 180)
 				(length 2.54)
-				(name "IO20"
+				(name "IO26"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3889,9 +3886,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -7.62 180)
+				(at 15.24 -22.86 180)
 				(length 2.54)
-				(name "IO21"
+				(name "IO47"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3907,9 +3904,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -10.16 180)
+				(at 15.24 7.62 180)
 				(length 2.54)
-				(name "IO22"
+				(name "IO33"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3925,9 +3922,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -12.7 180)
+				(at 15.24 5.08 180)
 				(length 2.54)
-				(name "IO23"
+				(name "IO34"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3943,9 +3940,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 17.78 180)
+				(at 15.24 -25.4 180)
 				(length 2.54)
-				(name "RXD0"
+				(name "IO48"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3961,9 +3958,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 20.32 180)
+				(at 15.24 2.54 180)
 				(length 2.54)
-				(name "TXD0"
+				(name "IO35"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3978,11 +3975,10 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at -12.7 -12.7 0)
+			(pin bidirectional line
+				(at 15.24 0 180)
 				(length 2.54)
-				(hide yes)
-				(name "NC"
+				(name "IO36"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3997,11 +3993,10 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at -12.7 -15.24 0)
+			(pin bidirectional line
+				(at 15.24 -2.54 180)
 				(length 2.54)
-				(hide yes)
-				(name "NC"
+				(name "IO37"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4016,11 +4011,10 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at -12.7 -17.78 0)
+			(pin bidirectional line
+				(at 15.24 -5.08 180)
 				(length 2.54)
-				(hide yes)
-				(name "NC"
+				(name "IO38"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4035,11 +4029,10 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at -12.7 -20.32 0)
+			(pin bidirectional line
+				(at 15.24 -7.62 180)
 				(length 2.54)
-				(hide yes)
-				(name "NC"
+				(name "IO39"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4054,11 +4047,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 0 -25.4 90)
+			(pin bidirectional line
+				(at 15.24 -10.16 180)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "IO40"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4073,11 +4065,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 0 -25.4 90)
+			(pin bidirectional line
+				(at 15.24 -12.7 180)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "IO41"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4092,11 +4083,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 0 -25.4 90)
+			(pin bidirectional line
+				(at 15.24 -15.24 180)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "IO42"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4111,11 +4101,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 0 -25.4 90)
+			(pin bidirectional line
+				(at 15.24 25.4 180)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "TXD0"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4130,11 +4119,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 0 -25.4 90)
+			(pin bidirectional line
+				(at 15.24 22.86 180)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "RXD0"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4149,11 +4137,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 0 -25.4 90)
+			(pin bidirectional line
+				(at 15.24 -17.78 180)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "IO45"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4169,7 +4156,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 -25.4 90)
+				(at 0 -30.48 90)
 				(length 2.54)
 				(hide yes)
 				(name "GND"
@@ -4188,7 +4175,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 -25.4 90)
+				(at 0 -30.48 90)
 				(length 2.54)
 				(hide yes)
 				(name "GND"
@@ -4206,11 +4193,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 0 -25.4 90)
+			(pin bidirectional line
+				(at 15.24 -20.32 180)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "IO46"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4225,11 +4211,10 @@
 					)
 				)
 			)
-			(pin passive line
-				(at 0 -25.4 90)
+			(pin input line
+				(at -15.24 25.4 0)
 				(length 2.54)
-				(hide yes)
-				(name "GND"
+				(name "EN"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4245,7 +4230,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 -25.4 90)
+				(at 0 -30.48 90)
 				(length 2.54)
 				(hide yes)
 				(name "GND"
@@ -4264,7 +4249,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 -25.4 90)
+				(at 0 -30.48 90)
 				(length 2.54)
 				(hide yes)
 				(name "GND"
@@ -4283,7 +4268,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 -25.4 90)
+				(at 0 -30.48 90)
 				(length 2.54)
 				(hide yes)
 				(name "GND"
@@ -4302,7 +4287,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 -25.4 90)
+				(at 0 -30.48 90)
 				(length 2.54)
 				(hide yes)
 				(name "GND"
@@ -4321,7 +4306,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 -25.4 90)
+				(at 0 -30.48 90)
 				(length 2.54)
 				(hide yes)
 				(name "GND"
@@ -4340,7 +4325,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 -25.4 90)
+				(at 0 -30.48 90)
 				(length 2.54)
 				(hide yes)
 				(name "GND"
@@ -4359,7 +4344,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 -25.4 90)
+				(at 0 -30.48 90)
 				(length 2.54)
 				(hide yes)
 				(name "GND"
@@ -4378,7 +4363,7 @@
 				)
 			)
 			(pin passive line
-				(at 0 -25.4 90)
+				(at 0 -30.48 90)
 				(length 2.54)
 				(hide yes)
 				(name "GND"
@@ -4389,6 +4374,938 @@
 					)
 				)
 				(number "53"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -30.48 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "54"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -30.48 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "55"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -30.48 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "56"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -30.48 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "57"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -30.48 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "58"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -30.48 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "59"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -30.48 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "60"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -30.48 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "61"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -30.48 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "62"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -30.48 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "63"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -30.48 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "64"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -30.48 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "65"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "2N7002"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2N7002"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "neohub:SOT-23"
+			(at 5.08 -1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--2N7002_C8545.pdf"
+			(at 5.08 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "N-MOSFET 60V 115mA, SOT-23"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "N-Channel Switching MOSFET"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C8545"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "2N7002"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "2N7002_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905)
+					(xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0)
+					(xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286)
+					(xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508)
+					(xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27)
+					(xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.778)
+					(xy 3.302 -1.778)
+					(xy 3.302 1.778)
+					(xy 0.762 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 0)
+					(xy 2.032 0.381)
+					(xy 2.032 -0.381)
+					(xy 1.016 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54)
+					(xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54)
+					(xy 2.54 0)
+					(xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 0.381)
+					(xy 3.683 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 0.381)
+					(xy 2.921 -0.254)
+					(xy 3.683 -0.254)
+					(xy 3.302 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "2N7002_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "BAT54A"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0.635 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BAT54A"
+			(at -6.35 3.175 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "neohub:SOT-23"
+			(at 1.905 3.175 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_1810161822_LRC-LBAT54ALT1G_C12743.pdf"
+			(at -3.048 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual Schottky 30V 200mA, common anode, SOT-23"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "schottky diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C12743"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "LBAT54ALT1G"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "BAT54A_0_1"
+			(polyline
+				(pts
+					(xy -4.445 1.27)
+					(xy -4.445 1.016)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.81 1.27)
+					(xy -4.445 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.81 0)
+					(xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.81 -1.27)
+					(xy -3.81 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.81 -1.27)
+					(xy -3.175 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.175 -1.27)
+					(xy -3.175 -1.016)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.905 1.27)
+					(xy -1.905 -1.27)
+					(xy -3.81 0)
+					(xy -1.905 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.905 0)
+					(xy 1.905 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 0)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0)
+					(xy 3.81 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.905 1.27)
+					(xy 1.905 -1.27)
+					(xy 3.81 0)
+					(xy 1.905 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.175 -1.27)
+					(xy 3.175 -1.016)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.81 1.27)
+					(xy 4.445 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.81 -1.27)
+					(xy 3.175 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.81 -1.27)
+					(xy 3.81 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.445 1.27)
+					(xy 4.445 1.016)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "BAT54A_1_1"
+			(pin passive line
+				(at -7.62 0 0)
+				(length 3.81)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 0 180)
+				(length 3.81)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -5.08 90)
+				(length 5.08)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
 					(effects
 						(font
 							(size 1.27 1.27)

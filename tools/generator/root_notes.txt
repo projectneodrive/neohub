@@ -1,23 +1,27 @@
-DESIGN NOTES (v0.1)
+DESIGN NOTES (v0.1, dual-driver)
 
-Power: the board runs from the 5V throttle supply of one or both motor drivers and/or USB-C.
-  The three sources are diode-OR'ed (SS34, 3 A) so they never back-feed each other (USB plugged while riding is safe).
-  +5V bulk 100uF + 2x22uF, +3V3 22uF + 100uF (LDO) + 22uF at the module: covers the Wi-Fi TX bursts.
-  Budget: ESP32-C6 radio off ~25-35 mA, BLE ~10-20 mA avg, op-amp + LEDs + IMU + baro ~5 mA.
+What it does: the board sits between the rider's controls, the display and one or two motor drivers.
+  Rider side: PAS (3/4 wire), two brake levers, two throttles / a joystick / a pot, on their own terminals.
+  Each driver cable (Bafang 10-wire main cable, or the separate plugs of a generic controller) lands on a 10-pin
+  terminal in Bafang main-cable order: 1 BAT  2 KEY  3 GND  4 S1  5 S2  6 S3  7 5V  8 THR  9 BRK  10 S4.
+  The display lands on a 6-pin terminal: 1 BAT  2 KEY  3 GND  4 S1  5 S2  6 S3.
+  The ESP32-S3 talks to the display and to both drivers on three UARTs. S lines are universal 5 V signal lines
+  (TX, RX, input or open-drain pull-low): the firmware assigns them, so no cable needs a fixed pin order.
+Power: from the 5V throttle supply of one or both drivers and/or USB-C, diode-OR'ed (SS34): no back-feed.
+  +5V bulk 100uF + 2x22uF, +3V3 22uF + 100uF (LDO) + 22uF at the module.
+  Budget: ESP32-S3 radio off ~30-60 mA (run at 80 MHz), BLE ~20 mA avg, op-amp + LEDs + sensors ~5 mA.
   Accessories (PAS, hall brakes, hall throttles) on +5V_SENS through a 1.1 A PTC: >= 500 mA available.
-  Wi-Fi TX peaks reach ~350 mA: firmware should enable Wi-Fi only when VBUS_SENSE shows USB power.
-Programming: USB-C straight to the ESP32-C6 native USB Serial/JTAG (IO12/IO13), Arduino IDE "ESP32C6 Dev Module",
+  Wi-Fi TX peaks reach ~350 mA: enable Wi-Fi only when VBUS_SENSE shows USB power.
+Display power: battery from driver L (JP9 0R) or driver R (JP10, bridge); key (power lock) to both drivers (JP11/JP12).
+Brakes: each lever pulls both drivers' brake wires low through a BAT54A, independently of the firmware.
+Ground: each driver ground goes through a 1.1 A PTC so a ground loop between the two drivers cannot use this board.
+Programming: USB-C to the ESP32-S3 native USB Serial/JTAG (IO19/IO20), Arduino IDE "ESP32S3 Dev Module",
   "USB CDC On Boot: Enabled". BOOT + RESET buttons for the ROM download mode fallback.
-Ground: each driver ground goes through a 1.1 A PTC so a ground loop between the two drivers cannot flow through this board.
-Input protection (same cell as the VELION mainboard, adapted to 5V accessories):
-  connector -> SMF6.0A TVS -> (2k2 pull-up to fused 5V for digital) -> 10k series -> divider + RC -> 1N4148W clamp to 3V3 -> MCU.
-Throttle outputs: PWM -> 10k/100n -> 10k/100n -> LMV358 x1.5 -> 220R -> TVS -> connector. 10k pull-down keeps the output at 0V while the MCU is in reset.
 
-ESP32-C6 PIN MAP
-  IO0  AN1 (throttle A / joystick X)     IO1  AN2 (throttle B / joystick Y)     IO2  EXP header (ADC)
-  IO3  V5_SENSE (rail, 22k/10k)         IO4  DRV1_SENSE (22k/10k)              IO5  DRV2_SENSE (22k/10k)
-  IO6  VBUS_SENSE (22k/10k)             IO7  status LED                        IO8  I2C SCL (strap, pulled up)
-  IO9  BOOT button                      IO12 USB D-    IO13 USB D+            IO14 I2C SDA
-  IO15 IMU INT1                         IO16/17 UART0 TX/RX (EXP header)
-  IO18 PAS_A     IO19 PAS_B     IO20 BRAKE_L     IO21 BRAKE_R     IO22 THROTTLE_L PWM     IO23 THROTTLE_R PWM
+ESP32-S3 PIN MAP
+  IO0  BOOT       IO1  AN1          IO2  AN2          IO3  V5_SENSE     IO4  DRV1_SENSE   IO5  DRV2_SENSE
+  IO6  VBUS_SENSE IO7  BAT L sense  IO8  BAT R sense  IO9  IMU INT1     IO10 status LED   IO11 PAS_A
+  IO12 PAS_B      IO13 BRAKE lever L IO14 BRAKE lever R IO15 I2C SDA    IO16 I2C SCL      IO17 brake out L
+  IO18 brake out R IO19/20 USB      IO21 EXP header   IO33..36 driver L S1..S4   IO37..40 driver R S1..S4
+  IO41 IO42 IO47 display S1..S3     IO43/44 UART0 (EXP header)          IO45 / IO46 throttle L / R PWM
   I2C: LSM6DS3TR-C @0x6A, BMP581 @0x46, MMC5603NJ @0x30

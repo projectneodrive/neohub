@@ -1,14 +1,13 @@
 """Board outline + component placement (board coordinates in mm, origin top-left, y down).
 
-Board 70 x 75 mm, compact splitter version, every part on the top side:
+Board 70 x 75 mm, dual-driver version, every part on the top side:
   top edge    (y=0)  : J4 THROTTLE_A, J5 THROTTLE_B, J6 BRAKE_L, J7 BRAKE_R (butted), their input cells below
-  bottom edge (y=75) : J1 DRV_L, J3 PAS, J2 DRV_R (butted)
-  right edge  (x=70) : J11 DISPLAY (top), J10 MAIN cable (bottom)
-  left               : ESP32-C6 (antenna on the left edge), USB-C right in front of it, sensors below it
-  right half         : 13 x 10 jumper matrix (0603 hand-solder pads), rows = main cable lines M1..M10 at the
-                       J10 pin height, columns = output lines
-Connectors, MCU, USB and matrix are placed by hand; the other parts get a target point and are packed by a
-small greedy legaliser (nearest free spot on a 0.5 mm grid, courtyards kept MARGIN apart).
+  bottom edge (y=75) : J1 DRIVER L (10 wires), J3 PAS
+  right edge  (x=70) : J11 DISPLAY (top), J2 DRIVER R (10 wires, bottom)
+  left               : ESP32-S3-MINI-1 (antenna on the left edge), USB-C right in front of it, sensors below it
+  every driver / display pin has its cell (TVS, level shifter, brake or sense parts) in line with the pin.
+Connectors, MCU and USB are placed by hand; the other parts get a target point and are packed by a small greedy
+legaliser (nearest free spot on a 0.5 mm grid, courtyards kept MARGIN apart).
 """
 import os
 import sys
@@ -36,7 +35,8 @@ CY = {
     "BMP581": (-2.10, 2.10, -2.10, 2.10), "C_0603_1608Metric": (-1.52, 1.52, -0.78, 0.78),
     "C_0805_2012Metric": (-1.75, 1.75, -1.02, 1.02), "C_1206_3216Metric": (-2.35, 2.35, -1.20, 1.20),
     "D_SMA": (-3.54, 3.54, -1.79, 1.79), "D_SMF": (-2.40, 2.40, -1.20, 1.20), "D_SOD-123": (-2.40, 2.40, -1.20, 1.20),
-    "ESP32-C6-MINI-1": (-6.84, 6.84, -8.54, 8.54), "Fuse_1206_3216Metric": (-2.33, 2.33, -1.18, 1.18),
+    "ESP32-S3-MINI-1": (-8.0, 8.0, -13.1, 8.0), "SOT-23": (-1.93, 1.93, -1.70, 1.70),
+    "Fuse_1206_3216Metric": (-2.33, 2.33, -1.18, 1.18),
     "LED_0603_1608Metric": (-1.52, 1.52, -0.78, 0.78), "LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y": (-1.79, 1.79, -1.54, 1.54),
     "MountingHole_3.2mm_M3": (-3.49, 3.49, -3.50, 3.50), "PinHeader_1x05_P2.54mm_Vertical": (-1.81, 1.81, -1.81, 11.97),
     "R_0603_1608Metric": (-1.52, 1.52, -0.78, 0.78), "SOIC-8_3.9x4.9mm_P1.27mm": (-3.75, 3.75, -2.75, 2.75),
@@ -67,19 +67,19 @@ def extent(ref, x, y, rot):
 # ---------------------------------------------------------------- connectors (butted, 0.4 mm between courtyards)
 for ref, x0 in (("J4", 22.25), ("J5", 34.25), ("J6", 46.25), ("J7", 58.25)):
     put(ref, x0, 5.5, 180)                   # wire entry towards the top wall, pin 1 on the right
-for ref, x0 in (("J1", 9.75), ("J3", 22.0), ("J2", 37.25)):
-    put(ref, x0, H - 5.5, 0)                 # wire entry towards the bottom wall
+put("J1", 9.75, H - 5.5, 0)                  # driver L: pins x 9.75 (pin 1) .. 41.25, entry -> bottom wall
+put("J3", 46.25, H - 5.5, 0)                 # PAS
 put("J11", W - 5.5, 28.0, 90)                # display: pins y 28 (pin 1) .. 10.5, entry -> right wall
-put("J10", W - 5.5, 65.0, 90)                # main cable: pins y 65 (pin 1) .. 33.5
+put("J2", W - 5.5, 65.0, 90)                 # driver R: pins y 65 (pin 1) .. 33.5
 for i, (x, y) in enumerate(HOLES):
     put("H%d" % (i + 1), x, y, 0)
 
 # ---------------------------------------------------------------- MCU + USB (hand placed)
-put("U2", 8.75, 28.5, 90)                    # antenna (footprint -y) -> board left edge
-put("J8", 23.75, 25.5, 0)                    # vertical USB-C right in front of the module (pads on the 0.5 grid)
-put("R101", 23.0, 20.5, 90)                  # pad 1 (CC1) towards the USB-C
-put("R102", 25.0, 30.5, 270)                 # pad 1 (CC2) towards the USB-C
-put("U3", 21.5, 32.5, 0)
+put("U2", 13.5, 29.0, 90)                    # antenna (footprint -y) -> board left edge
+put("J8", 27.25, 25.5, 0)                    # vertical USB-C right in front of the module (pads on the 0.5 grid)
+put("R101", 26.5, 20.5, 90)                  # pad 1 (CC1) towards the USB-C
+put("R102", 28.5, 30.5, 270)                 # pad 1 (CC2) towards the USB-C
+put("U3", 25.0, 32.5, 0)
 
 
 # ---------------------------------------------------------------- top input cells (TVS | resistor stack | clamp)
@@ -95,61 +95,71 @@ top_cell(30.75, "D411", "D412", ["R415", "R416", "C406"])                 # AN2 
 top_cell(42.75, "D405", "D406", ["R407", "R408", "R409", "C403"])         # BRK_L / J6
 top_cell(54.75, "D407", "D408", ["R410", "R411", "R412", "C404"])         # BRK_R / J7
 
-# ---------------------------------------------------------------- splitter jumper matrix (top side)
-# main line M_k: In1 (X) at the J10 pin height; output line j: In2 (Y) at x = MX0 + 2 j.  Cell (j, k), above M_k:
-#   via on M_k at (xo + 1, ym); 0603 pads at (xo + 1, ym - 0.7375) [pin 1, M] / (xo + 1, ym - 2.5625) [pin 2, out];
-#   via on the output line at (xo, ym - 2.5).  F.Cu stubs: M via -> pad 1 (up), pad 2 -> output via (left).
-MX0, MPITCH = 34.5, 2.0
-M_Y = [P["J10"][1] - 3.5 * k for k in range(10)]           # M1 (bottom) .. M10 (top) = J10 pins
-O_X = [MX0 + MPITCH * j for j in range(len(D.SPLIT_OUT))]
 BOTTOM = set()
-MATRIX_STUBS, MATRIX_VIAS = [], []          # (net, width, pts) on F.Cu ; (net, x, y)
-for j, (onet, _) in enumerate(D.SPLIT_OUT):
-    xo = O_X[j]
-    for k, m in enumerate(D.SPLIT_MAIN):
-        ym = M_Y[k]
-        put("JP%d%02d" % (j + 1, k + 1), xo + 1.0, ym - 1.65, 90)       # rot 90: pad 1 below (towards M_k)
-        MATRIX_VIAS += [(m, xo + 1.0, ym), (onet, xo, ym - 2.5)]
-        MATRIX_STUBS += [(m, 0.5, [(xo + 1.0, ym), (xo + 1.0, ym - 0.7375)]),
-                         (onet, 0.5, [(xo + 1.0, ym - 2.5), (xo, ym - 2.5)])]
-M_LABEL_X = 34.15                             # right edge of the M1..M10 row labels (F.SilkS)
-O_LABEL_Y = 29.25                             # centre of the column labels (F.SilkS, 2-character codes)
-RESERVED = [(32.3, 34.4, M_Y[-1] - 3.6, M_Y[0] + 0.8),      # row labels
-            (MX0 - 0.3, MX0 + 26.2, O_LABEL_Y - 0.8, O_LABEL_Y + 0.8)]   # column labels
+MATRIX_STUBS, MATRIX_VIAS = [], []          # (no jumper matrix in this variant)
+RESERVED = []
+
+# ---------------------------------------------------------------- driver / display cells, in line with their pin
+J1_X = {fn: P["J1"][0] + 3.5 * i for i, fn in enumerate(D.DRV_PINS)}          # bottom edge, columns going up
+J2_Y = {fn: P["J2"][1] - 3.5 * i for i, fn in enumerate(D.DRV_PINS)}          # right edge, rows going left
+J11_Y = {fn: P["J11"][1] - 3.5 * i for i, fn in enumerate(D.DISP_PINS)}
+SC, BC, AC, JP = D.S_CELL, D.BRK_CELL, D.BAT_CELL, D.DISP_JP
+CELLS = []
+for k in range(1, 5):                        # driver L S lines: columns above J1 (TVS at the pin, shifter above)
+    c, x = SC["DRV1_S%d" % k], J1_X["S%d" % k]
+    CELLS += [(c["tvs"], x, 62.5, 90), (c["rpu"], x, 58.5, 90), (c["q"], x, 55.0, 90), (c["rio"], x, 51.5, 90)]
+for k in range(1, 5):                        # driver R S lines: rows left of J2
+    c, y = SC["DRV2_S%d" % k], J2_Y["S%d" % k]
+    CELLS += [(c["tvs"], 57.5, y, 0), (c["rpu"], 53.5, y, 0), (c["q"], 50.0, y, 0), (c["rio"], 46.0, y, 0)]
+CELLS += [  # brake out: TVS at the pin, BAT54A, 2N7002 + gate pull-down
+    (BC[1]["tvs"], J1_X["BRK"], 62.5, 90), (BC[1]["dio"], J1_X["BRK"], 58.5, 0), (BC[1]["q"], J1_X["BRK"], 55.0, 90),
+    (BC[1]["rg"], J1_X["BRK"], 51.5, 90),
+    (BC[2]["tvs"], 57.5, J2_Y["BRK"], 0), (BC[2]["dio"], 53.5, J2_Y["BRK"], 90), (BC[2]["q"], 50.0, J2_Y["BRK"], 0),
+    (BC[2]["rg"], 46.0, J2_Y["BRK"], 0),
+    # 5V / throttle TVS, throttle series resistor, ground PTC
+    ("D301", J1_X["5V"], 62.5, 90), ("D302", J1_X["THR"], 62.5, 90), ("R306", J1_X["THR"], 58.5, 90),
+    ("F301", J1_X["GND"], 62.0, 90),
+    ("D303", 57.5, J2_Y["5V"], 0), ("D304", 57.5, J2_Y["THR"], 0), ("R312", 53.5, J2_Y["THR"], 0),
+    ("F302", 57.5, J2_Y["GND"], 0),
+    # battery: display power jumpers, key jumpers, battery-voltage dividers
+    (JP["bat_l"], J1_X["BAT"], 62.5, 90), (JP["key_l"], J1_X["KEY"], 62.5, 90),
+    (AC[1]["ra"], J1_X["BAT"], 58.5, 90), (AC[1]["rb"], J1_X["BAT"], 55.5, 90), (AC[1]["c"], J1_X["KEY"], 55.5, 90),
+    (JP["bat_r"], 57.5, J2_Y["BAT"], 0), (JP["key_r"], 57.5, J2_Y["KEY"], 0),
+    (AC[2]["ra"], 53.5, J2_Y["BAT"], 0), (AC[2]["rb"], 53.5, J2_Y["KEY"], 0), (AC[2]["c"], 53.5, J2_Y["GND"], 0),
+]
+for k in range(1, 4):                        # display S lines: rows under the BRAKE R input cell, left of J11
+    c, y = SC["DISP_S%d" % k], 21.5 + 3.7 * (k - 1)
+    CELLS += [(c["tvs"], 57.5, y, 0), (c["rpu"], 53.5, y, 0), (c["q"], 50.0, y, 0), (c["rio"], 46.5, y, 0)]
 
 # ---------------------------------------------------------------- legalised parts: (ref, target x, target y, rot)
 SOFT = [
-    # MCU support, left top corner + under the module
-    ("SW1", 4.5, 11.0, 0), ("SW2", 4.5, 17.3, 0), ("R201", 10.5, 9.5, 0), ("C203", 10.5, 11.5, 0),
-    ("R202", 10.5, 15.5, 0), ("C201", 3.5, 37.5, 0), ("C202", 7.5, 37.5, 0),
+    # MCU support: EN / BOOT in the top-left corner, decoupling at the 3V3 pin (module bottom edge)
+    ("SW1", 4.5, 11.0, 0), ("SW2", 4.5, 17.5, 0), ("R201", 10.5, 9.5, 0), ("C203", 10.5, 11.5, 0),
+    ("R202", 10.5, 15.5, 0), ("C201", 6.0, 38.5, 0), ("C202", 10.0, 38.5, 0),
+] + CELLS + [
     # sensors close to the MCU
-    ("U6", 14.0, 39.5, 0), ("C503", 14.0, 43.0, 0), ("C504", 17.5, 43.0, 0),
-    ("U5", 3.5, 41.5, 0), ("C501", 3.5, 44.5, 0), ("C502", 7.0, 44.5, 0),
-    ("U7", 9.0, 41.5, 0), ("C505", 10.5, 44.5, 0), ("C506", 10.5, 46.5, 0),
-    ("R501", 17.5, 45.0, 0), ("R502", 17.5, 47.0, 0),
-    # 0R jumpers on the MCU I/O lines
-] + [("JP%d" % i, 29.5, 29.0 + i * 1.8, 0) for i in range(1, 9)] + [
-    # power: diode-OR, bulk caps, LDO, sensor 5V fuse (strip above the matrix + right of the USB)
-    ("D101", 32.5, 20.5, 0), ("D102", 40.5, 20.5, 0), ("D103", 48.5, 20.5, 0), ("C102", 55.5, 20.5, 0),
-    ("C103", 55.5, 23.5, 0), ("C104", 51.0, 23.5, 0), ("C105", 47.0, 23.5, 0),
-    ("U1", 31.0, 24.0, 0), ("C106", 31.0, 27.5, 0), ("C107", 36.0, 23.5, 0), ("F101", 41.5, 23.5, 0),
-    ("C108", 31.0, 29.5, 0), ("D104", 31.0, 32.0, 0), ("C101", 28.0, 32.5, 0),
-    # LEDs + expansion header (not fitted) on the left edge
-    ("D201", 2.5, 48.5, 0), ("R203", 6.0, 48.5, 0), ("D202", 2.5, 50.5, 0), ("R204", 6.0, 50.5, 0),
-    ("J9", 2.5, 53.0, 0),
+    ("U5", 3.5, 42.0, 0), ("U7", 8.5, 42.0, 0), ("U6", 14.0, 42.0, 0),
+    ("C501", 3.5, 45.5, 0), ("C502", 7.0, 45.5, 0), ("C505", 10.5, 45.5, 0), ("C506", 14.0, 45.5, 0),
+    ("C503", 18.5, 40.0, 0), ("C504", 18.5, 42.0, 0), ("R501", 18.5, 44.0, 0), ("R502", 18.5, 46.0, 0),
+    # power: diode-OR, bulk caps, LDO, sensor 5V fuse (strip right of the USB)
+    ("C101", 31.5, 22.0, 0), ("D103", 35.5, 21.0, 0), ("D101", 43.0, 21.0, 0), ("D102", 35.5, 25.0, 0),
+    ("C102", 43.0, 25.0, 0), ("C103", 47.5, 21.0, 0), ("C104", 47.5, 24.5, 0), ("C105", 47.5, 27.5, 0),
+    ("U1", 36.0, 29.0, 0), ("C106", 40.0, 29.0, 0), ("C107", 44.0, 29.0, 0),
+    ("F101", 36.0, 32.5, 0), ("C108", 40.0, 32.5, 0), ("D104", 44.0, 32.5, 0),
+] + [("JP%d" % i, 29.5, 33.5 + i * 1.8, 0) for i in range(1, 9)] + [
     # op-amp + throttle filters
-    ("U4", 22.5, 49.0, 0), ("C305", 22.5, 53.0, 0),
-] + [(r, 16.5, 47.0 + 1.9 * k, 0) for k, r in enumerate(["R301", "R302", "C301", "R303", "C302", "R304", "R305"])] \
-  + [(r, 28.5, 47.0 + 1.9 * k, 0) for k, r in enumerate(["R307", "R308", "C303", "R309", "C304", "R310", "R311"])] + [
-    # driver L protection above J1, driver R protection right of J2 (under the matrix)
-    ("D301", 9.75, 61.0, 90), ("D302", 13.0, 61.0, 90), ("F301", 16.5, 61.0, 90), ("R306", 13.0, 57.0, 0),
-    ("D303", 50.5, 69.0, 90), ("D304", 53.5, 69.0, 90), ("F302", 56.5, 69.0, 90), ("R312", 59.5, 69.0, 90),
-    # PAS cells above J3
-    ("D401", 21.0, 61.0, 90), ("D403", 24.0, 61.0, 90), ("D402", 27.0, 61.0, 90), ("D404", 30.0, 61.0, 90),
-    ("R401", 22.0, 57.5, 0), ("R402", 26.0, 57.5, 0), ("R403", 22.0, 55.5, 0), ("C401", 26.0, 55.5, 0),
-    ("R404", 30.0, 57.5, 0), ("R405", 30.0, 55.5, 0), ("R406", 22.0, 59.0, 0), ("C402", 26.0, 59.0, 0),
+    ("U4", 35.0, 43.0, 0), ("C305", 35.0, 47.5, 0),
+] + [(r, 25.0, 37.0 + 1.9 * k, 0) for k, r in enumerate(["R301", "R302", "C301", "R303", "C302", "R304", "R305"])] \
+  + [(r, 41.0, 37.0 + 1.9 * k, 0) for k, r in enumerate(["R307", "R308", "C303", "R309", "C304", "R310", "R311"])] + [
+    # PAS: TVS + pull-ups at J3, divider / filter / clamp next to the ESP32-side jumpers
+    ("D401", 45.5, 61.5, 90), ("D403", 48.5, 61.5, 90), ("R401", 51.0, 61.0, 90), ("R404", 53.0, 61.0, 90),
+    ("R402", 31.0, 49.5, 0), ("R403", 31.0, 51.5, 0), ("C401", 34.5, 49.5, 0), ("D402", 38.5, 49.5, 0),
+    ("R405", 31.0, 53.5, 0), ("R406", 34.5, 51.5, 0), ("C402", 34.5, 53.5, 0), ("D404", 38.5, 52.0, 0),
+    # LEDs + expansion header (not fitted) on the left edge
+    ("D201", 16.0, 48.5, 0), ("R203", 19.5, 48.5, 0), ("D202", 16.0, 50.5, 0), ("R204", 19.5, 50.5, 0),
+    ("J9", 2.5, 53.0, 0),
     # supply monitors
-] + [(r, 6.0 + 3.4 * (k % 3), 58.0 + 1.9 * (k // 3), 0) for k, r in
+] + [(r, 5.5 + 3.4 * (k % 3), 48.5 + 1.9 * (k // 3), 0) for k, r in
      enumerate(["R103", "R104", "C109", "R105", "R106", "C110", "R107", "R108", "C111", "R109", "R110", "C112"])]
 
 
@@ -184,24 +194,24 @@ _legalise()
 _missing = [r for r in FPN if r not in P and not os.environ.get("PLACE_DEBUG")]
 assert not _missing, _missing
 
-# nets that carry supply current: 0.8 mm (up to ~1 A) and 0.5 mm (<= 0.5 A) tracks on the 0.5 oz inner layers
-POWER_NETS = ("+5V", "5V_DRV1", "5V_DRV2", "GND_DRV1", "GND_DRV2") + tuple(D.SPLIT_MAIN) + \
-    tuple("DISP%d" % i for i in range(1, 7))
+# nets that carry supply current: 0.8 mm (up to ~1 A) and 0.5 mm (<= 0.5 A) tracks on the 0.5 oz inner layers.
+# Battery / key lines carry little current but up to 100 V: the 0.8 mm class keeps them >= 0.5 mm from other tracks.
+POWER_NETS = ("+5V", "5V_DRV1", "5V_DRV2", "GND_DRV1", "GND_DRV2",
+              "DRV1_BAT", "DRV2_BAT", "DISP_BAT", "DRV1_KEY", "DRV2_KEY", "DISP_KEY")
 MEDIUM_NETS = ("+3V3", "VBUS", "+5V_SENS")
 # no supply-current track within this radius of the magnetometer (+3V3 branch to the sensors is allowed)
 MAG_KEEPOUT = (P["U7"][0], P["U7"][1], 3.5, ("+5V", "VBUS", "+5V_SENS") + POWER_NETS[1:])
 
 # silkscreen (bottom side, next to the pins): terminal names and pin names in pin order
 TERM_LABELS = {
-    "J1": ("DRIVER L", ("5V", "GND", "THR")),
-    "J2": ("DRIVER R", ("5V", "GND", "THR")),
+    "J1": ("DRIVER L", D.DRV_PINS),
+    "J2": ("DRIVER R", D.DRV_PINS),
     "J3": ("PAS", ("5V", "GND", "A", "B")),
     "J4": ("THROTTLE A", ("5V", "GND", "SIG")),
     "J5": ("THROTTLE B", ("5V", "GND", "SIG")),
     "J6": ("BRAKE L", ("5V", "GND", "SW")),
     "J7": ("BRAKE R", ("5V", "GND", "SW")),
-    "J11": ("DISPLAY", ("D1", "D2", "D3", "D4", "D5", "D6")),
-    "J10": ("MAIN CABLE", tuple(D.SPLIT_MAIN)),
+    "J11": ("DISPLAY", D.DISP_PINS),
 }
 
 # hand-made fanout of the vertical USB-C (0.5 mm pitch: the generic fanout cannot fit 0.6 mm vias there)

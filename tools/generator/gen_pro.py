@@ -29,7 +29,7 @@ d["net_settings"]["classes"] = [default, power]
 d["net_settings"]["netclass_assignments"] = None
 d["net_settings"]["netclass_patterns"] = [{"netclass": "Power", "pattern": p} for p in
     ["GND", "+5V", "+3V3", "VBUS", "+5V_SENS", "/Drivers/GND_DRV*", "5V_DRV*", "/*/GND_DRV*",
-     "/Splitter/M*", "/Splitter/DISP*"]]
+     "*DRV1_BAT", "*DRV2_BAT", "*DISP_BAT", "*DRV1_KEY", "*DRV2_KEY", "*DISP_KEY"]]
 d["net_settings"]["net_colors"] = None
 d["schematic"]["bom_export_filename"] = "${PROJECTNAME}.csv"
 d["schematic"]["top_level_sheets"] = [{"filename": D.PROJECT + ".kicad_sch", "name": "Root", "uuid": G.ROOT_UUID}] if "top_level_sheets" in d["schematic"] else None

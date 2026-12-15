@@ -138,11 +138,11 @@ print("power symbols:", POWER_SYMS)
 # ---------------------------------------------------------------- footprints + 3D
 src_fp = {v.split(":")[1]: v.split(":")[0] for v in D.FP.values()}
 models = []
-# Espressif's official ESP32-C6-MINI-1 footprint + STEP (github.com/espressif/kicad-libraries), if downloaded to
+# Espressif's official ESP32-S3-MINI-1 footprint + STEP (github.com/espressif/kicad-libraries), if downloaded to
 # $ESPRESSIF_DIR; otherwise the copy already in Libs/ is kept as is.
 DL = os.environ.get("ESPRESSIF_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dl"))
-OVERRIDE_FP = {"ESP32-C6-MINI-1": os.path.join(DL, "ESP32-C6-MINI-1.kicad_mod")}
-OVERRIDE_STEP = {"ESP32-C6-MINI-1": os.path.join(DL, "ESP32-C6-MINI-1.step")}
+OVERRIDE_FP = {"ESP32-S3-MINI-1": os.path.join(DL, "ESP32-S3-MINI-1.kicad_mod")}
+OVERRIDE_STEP = {"ESP32-S3-MINI-1": os.path.join(DL, "ESP32-S3-MINI-1.step")}
 KEEP = {"BMP581"} | {k for k, v in OVERRIDE_FP.items() if not os.path.exists(v)}
 STANDIN = {"SW_Push_1P1T_XKB_TS-1187A": "Button_Switch_SMD.3dshapes/SW_SPST_TL3342.step"}
 for f in os.listdir(PRETTY):

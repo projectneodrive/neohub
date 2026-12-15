@@ -127,13 +127,6 @@ def add_text(s, x, y, size=1.0, bold=False, layer=pcbnew.F_SilkS, just=0):
     return t
 
 
-# terminal names + pin order (left -> right as seen from the top)
-# ---- splitter matrix (top side): row = main cable line M1..M10, column = output code
-for k, ym in enumerate(PL.M_Y):
-    add_text("M%d" % (k + 1), PL.M_LABEL_X, ym - 1.65, 0.8, just=1)
-for j, (_, code) in enumerate(PL.D.SPLIT_OUT):
-    add_text(code, PL.O_X[j] + 1.0, PL.O_LABEL_Y, 0.8)
-
 obst_b = []
 for fp in board.GetFootprints():
     for pad in fp.Pads():
@@ -160,7 +153,7 @@ def add_btext(s, x, y, size=0.8, angle=0, bold=False, just=0):
     g = to_poly(t, pcbnew.B_SilkS)
     if not inner.contains(g) or g.intersects(obst_b) or any(g.intersects(p) for p in placed_b):
         print("WARNING bottom label collides:", s)
-    placed_b.append(g.buffer(0.15))
+    placed_b.append(g.envelope.buffer(0.15))     # whole text box: thin logo strokes must not slip between glyphs
 
 
 # ---- terminals (bottom side, the butted terminals leave no room on top): pin names next to each pin + name
@@ -184,18 +177,16 @@ for ref, (name, pins) in PL.TERM_LABELS.items():
     else:
         add_btext(name, cx, cyy + uy * 3.5, 1.0, 0, True)
 
-for k, line in enumerate(("neohub v0.1   In1 = X  In2 = Y", "",
-                          "SPLITTER (top side): close ONE jumper",
-                          "per output column; row M1..M10 = J10 pin.",
-                          "0603 pads: solder bridge or 0R.",
-                          "A1 A2 = THROTTLE A / B  SIG",
-                          "BL BR = BRAKE L / R  SW",
-                          "TH GN 5V = DRIVER R  THR / GND / 5V",
-                          "D1..D6 = DISPLAY",
-                          "Factory 0R = Bafang 1T4 cable order:",
-                          "CHECK VOLTAGES BEFORE CONNECTING")):
+NOTES = ("neohub v0.1   In1 = X  In2 = Y", "",
+         "DRIVER L / R: 10 wires, Bafang main-cable order",
+         "S1..S4 / S1..S3: serial or aux, set in firmware",
+         "BAT, KEY: BATTERY VOLTAGE - pot or coat",
+         "JP9 0R: display BAT from L, JP10: from R",
+         "JP11 / JP12 0R: display KEY to driver L / R",
+         "CHECK VOLTAGES BEFORE CONNECTING")
+for k, line in enumerate(NOTES):
     if line:
-        add_btext(line, 44.0, 37.0 + 1.5 * k, 0.8, 0, k in (0, 9, 10))
+        add_btext(line, 43.0, 37.0 + 1.5 * k, 0.8, 0, k in (0, len(NOTES) - 1))
 
 
 # ---- logos (bottom silkscreen, mirrored so they read from the bottom): nearest free spot to the wanted centre
@@ -232,7 +223,7 @@ def add_blogo(name, geom, want):
 
 
 import logos
-add_blogo("Project Neodrive", logos.neodrive(22.0), (15.5, 42.0))
+add_blogo("Project Neodrive", logos.neodrive(22.0), (14.0, 42.0))
 add_blogo("OSHW", logos.oshw("OSHW-Logo2_9.8x8mm_SilkScreen"), (15.5, 56.5))
 
 # reference designators: keep where they fit, else move around the part, else hide (they stay on F.Fab)
@@ -242,7 +233,7 @@ for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
     ref.SetTextSize(pcbnew.VECTOR2I(MM(0.8), MM(0.8)))
     ref.SetTextThickness(MM(0.12))
     ref.SetKeepUpright(True)
-    if fp.GetReference().startswith("H") or (fp.GetReference().startswith("JP") and len(fp.GetReference()) > 3):
+    if fp.GetReference().startswith("H") or (fp.GetReference().startswith("JP") and len(fp.GetReference()) > 4):
         # holes; matrix jumpers are named by the row / column silkscreen
         ref.SetVisible(False)
         continue

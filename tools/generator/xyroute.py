@@ -171,7 +171,7 @@ for net, x, y in PL.MATRIX_VIAS:
     add_via(NID[fullnet[net]], x, y)
     fixed_terms.append((NID[fullnet[net]], x, y))
 for p in pads:
-    if p["ref"] in PL.BOTTOM or (p["ref"].startswith("JP") and len(p["ref"]) > 3):
+    if p["ref"] in PL.BOTTOM or (p["ref"].startswith("JP") and len(p["ref"]) > 4):
         handled.add((p["ref"], p["num"]))
 
 # ------------------------------------------------------------------ fanout
@@ -466,7 +466,24 @@ def route_net(net, pf):
         path = None
         for mg in (12, 40, 400):
             bbox = (max(0, min(allx) - mg), max(0, min(ally) - mg), min(NX - 1, max(allx) + mg), min(NY - 1, max(ally) + mg))
-            path = astar({s: 0.0 for s in tree}, targets, cost, vcost, ownvia, bbox)
+            for _ in range(20):
+                path = astar({s: 0.0 for s in tree}, targets, cost, vcost, ownvia, bbox)
+                if not path:
+                    break
+                # a path may loop back past itself: a new via next to one it placed earlier breaks the
+                # hole-to-hole rule (the A* guard only sees vias of earlier paths). Forbid that spot, search again.
+                pv, clash = set(), None
+                for a, b in zip(path, path[1:]):
+                    if a // NN != b // NN and a % NN not in ownvia:
+                        na = a % NN
+                        if {na - 1, na + 1, na - NX, na + NX} & pv:
+                            clash = na
+                            break
+                        pv.add(na)
+                if clash is None:
+                    break
+                vcost[clash] = INF
+                path = None
             if path:
                 break
         if not path:
@@ -527,13 +544,60 @@ span = {n: (max(t % NX for t in terminals[n]) - min(t % NX for t in terminals[n]
             max(t // NX for t in terminals[n]) - min(t // NX for t in terminals[n])) for n in nets_to_route}
 order = sorted(nets_to_route, key=lambda n: ({1: 0, 3: 1, 0: 2}[ncls[netnames[n]]], span[n]))
 routes = {}
+NEIGH = int(os.environ.get('NEIGH', '0'))               # rip-up radius (grid cells) around late conflicts, 0 = off
+PF_MAX = float(os.environ.get('PF_MAX', 'inf'))         # cap of the present-congestion factor, inf = uncapped
 pf = 0.5
 t0 = time.time()
+
+
+def adjacent_vias(net, rt):
+    """(node, node) pairs of same-net vias 0.5 mm apart where at least one is a router via (hole-to-hole)."""
+    allv = {n: "new" for n in rt.vias}
+    allv.update({n: "fanout" for n, k in via_nodes.items() if k == net})
+    allv.update({n: "term" for n in terminals[net] if n not in allv})
+    return [(n, m) for n, kind in allv.items() for m in (n + 1, n + NX) if m in allv and "new" in (kind, allv[m])]
+
+
+WARM = os.environ.get('WARM')       # start from an earlier routes.json: only its conflicts are rerouted
+bad = []
+if WARM:
+    old = json.load(open(WARM))
+    for Ln, name, w, a, b in old["tracks"]:
+        net = NID[name]
+        rt = routes.setdefault(net, Route(net))
+        L = 0 if Ln == "In1.Cu" else 1
+        na, nb_ = sorted((node_of(*a), node_of(*b)))
+        d = 1 if L == 0 else NX
+        run = list(range(na, nb_ + d, d))
+        for p, q in zip(run, run[1:]):
+            rt.edges[L].add((p, q))
+        rt.nodes[L].update(run)
+        if w == W_SIG and ncls[name] in (1, 3):
+            rt.narrow[L].update(run)
+    for v in old["vias"]:
+        net, n = NID[v[0]], node_of(v[1], v[2])
+        if net in routes and via_nodes.get(n) != net:
+            routes[net].vias.add(n)
+    for rt in routes.values():
+        apply(rt, +1)
+    bad = conflicts(routes)
+    for net, rt in routes.items():
+        for n, m in adjacent_vias(net, rt):
+            bad += [(net, 0, n), (net, 0, m)]
+    print("warm start from %s: %d nets, %d conflicting elements" % (WARM, len(routes), len(bad)))
 for it in range(int(os.environ.get('ITERS', '60'))):
-    redo = order if it == 0 else sorted({b[0] for b in bad} | (set(nets_to_route) - set(routes)), key=lambda n: random.random())
-    if it > 0:
-        # rip up neighbours of conflicts too, so they can move
-        pass
+    redo = order if it == 0 and not WARM else sorted({b[0] for b in bad} | (set(nets_to_route) - set(routes)), key=lambda n: random.random())
+    if (it > 0 or WARM) and NEIGH and 0 < len(bad) <= 40:
+        # few conflicts left: also rip up every net with copper within NEIGH cells, so the clash can be untangled
+        near = set()
+        for _, _, n in bad:
+            x, y = n % NX, n // NX
+            for dy in range(-NEIGH, NEIGH + 1):
+                for dx in range(-NEIGH, NEIGH + 1):
+                    near.add((y + dy) * NX + x + dx)
+        extra = {net for net, rt in routes.items()
+                 if (rt.nodes[0] | rt.nodes[1] | rt.vias) & near}
+        redo = sorted(set(redo) | extra, key=lambda n: random.random())
     for net in redo:
         if net in routes:
             apply(routes[net], -1)
@@ -555,7 +619,11 @@ for it in range(int(os.environ.get('ITERS', '60'))):
             m = n + dy * NX + dx
             if 0 <= m < NN:
                 hist[L][m] += 0.15
-    pf *= 1.6
+    pf = min(pf * 1.6, PF_MAX)
+
+for net, rt in routes.items():     # same-net vias 0.5 mm apart violate the hole-to-hole rule
+    for n, m in adjacent_vias(net, rt):
+        print("ADJ VIAS", netnames[net], nxy(n), nxy(m))
 
 from collections import Counter
 print("conflicts:", sorted(Counter((netnames[a], "In%d" % (L + 1), nxy(n)) for a, L, n in bad)))

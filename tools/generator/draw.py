@@ -289,7 +289,7 @@ def _on_seg(p, a, b):
 
 def title_block(desc):
     return ["title_block", ["title", Q("neohub")], ["date", Q("2026-12-15")], ["rev", Q("0.1")],
-            ["company", Q("PAS / joystick to e-bike throttle adapter")], ["comment", 1, Q(desc)]]
+            ["company", Q("e-bike hub: rider controls, display, two motor drivers")], ["comment", 1, Q(desc)]]
 
 
 def sheet_symbol(name, fname, x, y, w, h, pins, page):

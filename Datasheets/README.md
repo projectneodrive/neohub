@@ -5,7 +5,7 @@ Generic 0603 resistors/capacitors are JLC basic parts; their LCSC numbers are in
 
 | Part | Manufacturer | LCSC | Used as | File |
 |---|---|---|---|---|
-| SMF6.0A | JSMSEMI | [C2857264](https://www.lcsc.com/product-detail/C2857264.html) | D104, D301, D302, D303, D304, D401, D403, D405, D407, D409, D411 | [JSMSEMI_SMF6.0A_C2857264.pdf](JSMSEMI_SMF6.0A_C2857264.pdf) |
+| SMF6.0A | JSMSEMI | [C2857264](https://www.lcsc.com/product-detail/C2857264.html) | D104, D301, D302, D303, D304, D305, D307, D309, D310, D311, D312, D313, D314, D315, D316, D317, D318, D319, D401, D403, D405, D407, D409, D411 | [JSMSEMI_SMF6.0A_C2857264.pdf](JSMSEMI_SMF6.0A_C2857264.pdf) |
 | SS34 | MDD | [C8678](https://www.lcsc.com/product-detail/C8678.html) | D101, D102, D103 | [MDD_SS34_C8678.pdf](MDD_SS34_C8678.pdf) |
 | 1N4148W | ST | [C81598](https://www.lcsc.com/product-detail/C81598.html) | D402, D404, D406, D408, D410, D412 | [ST_1N4148W_C81598.pdf](ST_1N4148W_C81598.pdf) |
 | SMD1206B110TFT | Brightking | [C269119](https://www.lcsc.com/product-detail/C269119.html) | F101, F301, F302 | [Brightking_SMD1206B110TFT_C269119.pdf](Brightking_SMD1206B110TFT_C269119.pdf) |
@@ -16,11 +16,13 @@ Generic 0603 resistors/capacitors are JLC basic parts; their LCSC numbers are in
 | USBLC6-2SC6 | TECH PUBLIC | [C2827654](https://www.lcsc.com/product-detail/C2827654.html) | U3 | [TECH_PUBLIC_USBLC6-2SC6_C2827654.pdf](TECH_PUBLIC_USBLC6-2SC6_C2827654.pdf) |
 | TYPE-C-31-D-06 | Korean Hroparts Elec | [C2689964](https://www.lcsc.com/product-detail/C2689964.html) | J8 | [Korean_Hroparts_Elec_TYPE-C-31-D-06_C2689964.pdf](Korean_Hroparts_Elec_TYPE-C-31-D-06_C2689964.pdf) |
 | MMC5603NJ | MEMSIC | [C404328](https://www.lcsc.com/product-detail/C404328.html) | U7 | [MEMSIC_MMC5603NJ_C404328.pdf](MEMSIC_MMC5603NJ_C404328.pdf) |
-| ESP32-C6-MINI-1-N4 | Espressif Systems | [C5736265](https://www.lcsc.com/product-detail/C5736265.html) | U2 | [Espressif_Systems_ESP32-C6-MINI-1-N4_C5736265.pdf](Espressif_Systems_ESP32-C6-MINI-1-N4_C5736265.pdf) |
+| ESP32-S3-MINI-1-N8 | Espressif Systems | [C2913206](https://www.lcsc.com/product-detail/C2913206.html) | U2 | [Espressif_Systems_ESP32-S3-MINI-1-N8_C2913206.pdf](Espressif_Systems_ESP32-S3-MINI-1-N8_C2913206.pdf) |
+| 2N7002 | Jiangsu Changjing Electronics Technology Co., Ltd. | [C8545](https://www.lcsc.com/product-detail/C8545.html) | Q301, Q302, Q303, Q304, Q305, Q306, Q307, Q308, Q309, Q310, Q311, Q312, Q313 | [Jiangsu_Changjing_Electronics_Technology_Co.__Ltd._2N7002_C8545.pdf](Jiangsu_Changjing_Electronics_Technology_Co.__Ltd._2N7002_C8545.pdf) |
+| LBAT54ALT1G | LRC | [C12743](https://www.lcsc.com/product-detail/C12743.html) | D306, D308 | [LRC_LBAT54ALT1G_C12743.pdf](LRC_LBAT54ALT1G_C12743.pdf) |
 | LSM6DS3TR-C | STMicroelectronics | [C967633](https://www.lcsc.com/product-detail/C967633.html) | U5 | [STMicroelectronics_LSM6DS3TR-C_C967633.pdf](STMicroelectronics_LSM6DS3TR-C_C967633.pdf) |
 | BMP581 | Bosch Sensortec | [C5362283](https://www.lcsc.com/product-detail/C5362283.html) | U6 | [Bosch_Sensortec_BMP581_C5362283.pdf](Bosch_Sensortec_BMP581_C5362283.pdf) |
-| DB125-3.5-3P-GN-S | DORABO | [C466971](https://www.lcsc.com/product-detail/C466971.html) | J1, J2, J4, J5, J6, J7 | [DORABO_DB125-3.5-3P-GN-S_C466971.pdf](DORABO_DB125-3.5-3P-GN-S_C466971.pdf) |
+| DB125-3.5-3P-GN-S | DORABO | [C466971](https://www.lcsc.com/product-detail/C466971.html) | J4, J5, J6, J7 | [DORABO_DB125-3.5-3P-GN-S_C466971.pdf](DORABO_DB125-3.5-3P-GN-S_C466971.pdf) |
 | DB125-3.5-4P-GN-S | DORABO | [C2757925](https://www.lcsc.com/product-detail/C2757925.html) | J3 | [DORABO_DB125-3.5-4P-GN-S_C2757925.pdf](DORABO_DB125-3.5-4P-GN-S_C2757925.pdf) |
 | DB125-3.5-6P-GN-S | DORABO | [C5290323](https://www.lcsc.com/product-detail/C5290323.html) | J11 | [DORABO_DB125-3.5-6P-GN-S_C5290323.pdf](DORABO_DB125-3.5-6P-GN-S_C5290323.pdf) |
-| DB125-3.5-10P-GN-S | DORABO | [C5184956](https://www.lcsc.com/product-detail/C5184956.html) | J10 | [DORABO_DB125-3.5-10P-GN-S_C5184956.pdf](DORABO_DB125-3.5-10P-GN-S_C5184956.pdf) |
-| 0603WAF0000T5E | UNI-ROYAL | [C21189](https://www.lcsc.com/product-detail/C21189.html) | JP1, JP2, JP3, JP4, JP5, JP6, JP7, JP8, JP309, JP409, JP508, JP603, JP707, JP809, JP905, JP1004, JP1103, JP1202, JP1301 | [UNI-ROYAL_0603WAF0000T5E_C21189.pdf](UNI-ROYAL_0603WAF0000T5E_C21189.pdf) |
+| DB125-3.5-10P-GN-S | DORABO | [C5184956](https://www.lcsc.com/product-detail/C5184956.html) | J1, J2 | [DORABO_DB125-3.5-10P-GN-S_C5184956.pdf](DORABO_DB125-3.5-10P-GN-S_C5184956.pdf) |
+| 0603WAF0000T5E | UNI-ROYAL | [C21189](https://www.lcsc.com/product-detail/C21189.html) | JP1, JP2, JP3, JP4, JP5, JP6, JP7, JP8, JP9, JP11, JP12 | [UNI-ROYAL_0603WAF0000T5E_C21189.pdf](UNI-ROYAL_0603WAF0000T5E_C21189.pdf) |

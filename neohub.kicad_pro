@@ -595,11 +595,27 @@
       },
       {
         "netclass": "Power",
-        "pattern": "/Splitter/M*"
+        "pattern": "*DRV1_BAT"
       },
       {
         "netclass": "Power",
-        "pattern": "/Splitter/DISP*"
+        "pattern": "*DRV2_BAT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*DISP_BAT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*DRV1_KEY"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*DRV2_KEY"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*DISP_KEY"
       }
     ]
   },
@@ -901,10 +917,6 @@
     [
       "319344ba-e388-561d-9919-93d352786b7e",
       "Sensors"
-    ],
-    [
-      "0338f68b-70bb-51b8-8282-b26de4db4c61",
-      "Splitter"
     ]
   ],
   "text_variables": {},

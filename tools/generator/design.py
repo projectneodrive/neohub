@@ -1,4 +1,4 @@
-"""neohub: single source of truth for the v0.1 netlist (used to bootstrap the KiCad files)."""
+"""neohub: single source of truth for the v0.1 netlist (dual-driver variant, used to generate the KiCad files)."""
 
 PROJECT = "neohub"
 
@@ -18,7 +18,8 @@ FP = dict(
     SOIC8="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
     USBC="neohub:USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical",
     WLP4="Package_BGA:WLP-4_0.83x0.83mm_P0.4mm",
-    ESP="RF_Module:ESP32-C6-MINI-1",
+    ESP="RF_Module:ESP32-S3-MINI-1",
+    SOT23="Package_TO_SOT_SMD:SOT-23",
     LGA14="Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y",
     BMP581="neohub:BMP581",
     SW="Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
@@ -34,10 +35,10 @@ FP = dict(
 
 # value -> (LCSC, MPN)
 RLCSC = {"10k": "C25804", "22k": "C31850", "20k": "C4184", "15k": "C22809", "5k1": "C23186",
-         "4k7": "C23162", "2k2": "C4190", "1k": "C21190", "220R": "C22962", "100k": "C25803"}
+         "4k7": "C23162", "2k2": "C4190", "1k": "C21190", "220R": "C22962", "100k": "C25803", "330k": "C23137"}
 RMPN = {"10k": "0603WAF1002T5E", "22k": "0603WAF2202T5E", "20k": "0603WAF2002T5E", "15k": "0603WAF1502T5E",
         "5k1": "0603WAF5101T5E", "4k7": "0603WAF4701T5E", "2k2": "0603WAF2201T5E", "1k": "0603WAF1001T5E",
-        "220R": "0603WAF2200T5E", "100k": "0603WAF1003T5E"}
+        "220R": "0603WAF2200T5E", "100k": "0603WAF1003T5E", "330k": "0603WAF3303T5E"}
 CLCSC = {"100n": ("C14663", "CC0603KRX7R9BB104", "C"), "1u": ("C15849", "CL10A105KB8NNNC", "C"),
          "10u": ("C19702", "CL10A106KP8NNNC", "C"), "22u": ("C45783", "CL21A226MAQNNNE", "C0805"),
          "10n": ("C57112", "0603B103K500NT", "C"), "2u2": ("C23630", "CL10A225KO8NNNC", "C"), "100u": ("C15008", "CL31A107MQHNNNE", "C1206")}
@@ -45,11 +46,10 @@ CLCSC = {"100n": ("C14663", "CC0603KRX7R9BB104", "C"), "1u": ("C15849", "CL10A10
 PARTS = []   # list of dicts
 SHEETS = [
     ("Power", "power.kicad_sch", "Power: USB-C, diode-OR of the two driver 5V rails, 3.3V LDO, sensor 5V"),
-    ("MCU", "mcu.kicad_sch", "ESP32-C6-MINI-1, USB, buttons, LEDs, expansion header"),
-    ("Drivers", "drivers.kicad_sch", "Motor driver interface: 5V in, throttle out (PWM -> 2nd order RC -> x1.5 op-amp)"),
+    ("MCU", "mcu.kicad_sch", "ESP32-S3-MINI-1, USB, buttons, LEDs, expansion header"),
+    ("Drivers", "drivers.kicad_sch", "Motor drivers L / R (10-wire cables) + display: 5V in, throttle out, brake out, battery sense, serial lines"),
     ("Inputs", "inputs.kicad_sch", "Protected inputs: PAS (3/4 wire), 2x brake, 2x analog (throttle / joystick / pot)"),
     ("Sensors", "sensors.kicad_sch", "IMU (LSM6DS3TR-C), barometer (BMP581) and magnetometer (MMC5603NJ) on I2C"),
-    ("Splitter", "splitter.kicad_sch", "Cable splitter: 10-wire main cable -> solder-jumper matrix -> display / driver / inputs"),
 ]
 
 _group = None
@@ -77,19 +77,20 @@ def part(ref, lib_id, value, fp, pins, lcsc="", mpn="", unit=1, rot=0, dnp=False
         ref = "%s%d" % (ref, _BASE[_sheet] + _count[k])
     PARTS.append(dict(ref=ref, lib_id=lib_id, value=value, fp=fp, pins=pins, lcsc=lcsc, mpn=mpn, unit=unit,
                       rot=rot, dnp=dnp, sheet=_sheet, group=_group, **kw))
+    return ref
 
 
 def R(ref, val, a, b, **kw):
-    part(ref, "Device:R", val, FP["R"], {"1": a, "2": b}, RLCSC[val], RMPN[val], rot=90, **kw)
+    return part(ref, "Device:R", val, FP["R"], {"1": a, "2": b}, RLCSC[val], RMPN[val], rot=90, **kw)
 
 
 def C(ref, val, a, b="GND", **kw):
     l, m, f = CLCSC[val]
-    part(ref, "Device:C", val, FP[f], {"1": a, "2": b}, l, m, rot=90, **kw)
+    return part(ref, "Device:C", val, FP[f], {"1": a, "2": b}, l, m, rot=90, **kw)
 
 
 def TVS(ref, net, gnd="GND"):  # unidirectional TVS, K on the line
-    part(ref, "Device:D_Zener", "SMF6.0A", FP["SMF"], {"1": net, "2": gnd}, "C2857264", "SMF6.0A")
+    return part(ref, "Device:D_Zener", "SMF6.0A", FP["SMF"], {"1": net, "2": gnd}, "C2857264", "SMF6.0A")
 
 
 def CLAMP(ref, net):  # 1N4148W from the MCU node to +3V3
@@ -106,8 +107,17 @@ def PTC(ref, a, b):
 
 def JP0R(ref, a, b, **kw):
     """0R in 0603 hand-solder pads, fitted: remove it (or cut it) to disconnect a line."""
-    part(ref, "Jumper:SolderJumper_2_Bridged", "0R", FP["R0603HS"], {"1": a, "2": b}, "C21189", "0603WAF0000T5E",
-         jumper="bridged", **kw)
+    return part(ref, "Jumper:SolderJumper_2_Bridged", "0R", FP["R0603HS"], {"1": a, "2": b}, "C21189",
+                "0603WAF0000T5E", jumper="bridged", **kw)
+
+
+def JPOPEN(ref, a, b, **kw):
+    """open jumper on the same 0603 hand-solder pads: bridge with solder or fit a 0R to connect"""
+    return part(ref, "Jumper:SolderJumper_2_Open", "OPEN", FP["SJ"], {"1": a, "2": b}, jumper="open", **kw)
+
+
+def NMOS(ref, g, s, d):
+    return part(ref, "Transistor_FET:2N7002", "2N7002", FP["SOT23"], {"1": g, "2": s, "3": d}, "C8545", "2N7002")
 
 
 def FLAG(ref, net):
@@ -116,7 +126,7 @@ def FLAG(ref, net):
 
 # ======================================================================= POWER
 sheet("Power")
-group("USB-C (power + native USB of the ESP32-C6)")
+group("USB-C (power + native USB of the ESP32-S3)")
 part("J8", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", FP["USBC"],
      {"A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "A4": "VBUS", "A9": "VBUS", "B4": "VBUS", "B9": "VBUS",
       "A5": "CC1", "B5": "CC2", "A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DN", "B7": "USB_DN",
@@ -167,27 +177,35 @@ C("C", "100n", "VBUS_SENSE")
 
 # ========================================================================= MCU
 sheet("MCU")
-group("ESP32")
-part("U2", "RF_Module:ESP32-C6-MINI-1", "ESP32-C6-MINI-1-N4", FP["ESP"],
-     dict({"3": "+3V3", "8": "EN",
-           "12": "AN1", "13": "AN2", "5": "EXP_IO2", "6": "V5_SENSE", "9": "DRV1_SENSE", "10": "DRV2_SENSE",
-           "15": "VBUS_SENSE", "16": "LED_STAT", "22": "I2C_SCL", "23": "BOOT", "17": "USB_DN", "18": "USB_DP",
-           "19": "I2C_SDA", "20": "IMU_INT", "30": "U0RXD", "31": "U0TXD",
-           "24": "PAS_A", "25": "PAS_B", "26": "BRK_L", "27": "BRK_R", "28": "THR1_PWM", "29": "THR2_PWM",
-           "4": None, "7": None, "21": None, "32": None, "33": None, "34": None, "35": None},
-          **{str(n): "GND" for n in [1, 2, 11, 14] + list(range(36, 54))}),
-     "C5736265", "ESP32-C6-MINI-1-N4")
+group("ESP32-S3")
+# GPIO -> net (ADC1 = IO1..IO10).  Strapping: IO0 BOOT (pull-up), IO3 JTAG source (ignored, eFuse not burnt),
+# IO45 VDD_SPI + IO46 boot mode: both must be low at reset -> they drive the throttle PWM (10k pull-down).
+GPIO = {0: "BOOT", 1: "AN1", 2: "AN2", 3: "V5_SENSE", 4: "DRV1_SENSE", 5: "DRV2_SENSE", 6: "VBUS_SENSE",
+        7: "DRV1_BAT_SENSE", 8: "DRV2_BAT_SENSE", 9: "IMU_INT", 10: "LED_STAT", 11: "PAS_A", 12: "PAS_B",
+        13: "BRK_L", 14: "BRK_R", 15: "I2C_SDA", 16: "I2C_SCL", 17: "DRV1_BRK_CMD", 18: "DRV2_BRK_CMD",
+        21: "EXP_IO", 26: None, 47: "DISP_S3_IO", 33: "DRV1_S1_IO", 34: "DRV1_S2_IO", 48: None, 35: "DRV1_S3_IO",
+        36: "DRV1_S4_IO", 37: "DRV2_S1_IO", 38: "DRV2_S2_IO", 39: "DRV2_S3_IO", 40: "DRV2_S4_IO",
+        41: "DISP_S1_IO", 42: "DISP_S2_IO", 43: "U0TXD", 44: "U0RXD", 45: "THR1_PWM", 46: "THR2_PWM"}
+# module pad of each GPIO (ESP32-S3-MINI-1): IO0..IO18 = 4..22, USB D-/D+ = 23/24, then the list below
+_PAD = {n: n + 4 for n in range(19)}
+_PAD.update({21: 25, 26: 26, 47: 27, 33: 28, 34: 29, 48: 30, 35: 31, 36: 32, 37: 33, 38: 34, 39: 35, 40: 36,
+             41: 37, 42: 38, 43: 39, 44: 40, 45: 41, 46: 44})
+part("U2", "RF_Module:ESP32-S3-MINI-1", "ESP32-S3-MINI-1-N8", FP["ESP"],
+     dict({str(_PAD[g]): net for g, net in GPIO.items()},
+          **{"3": "+3V3", "45": "EN", "23": "USB_DN", "24": "USB_DP"},
+          **{str(n): "GND" for n in [1, 2, 42, 43] + list(range(46, 66))}),
+     "C2913206", "ESP32-S3-MINI-1-N8")
 C("C", "22u", "+3V3")
 C("C", "100n", "+3V3")
 
-group("Reset (EN RC delay) and BOOT (IO9 low at reset = download mode)")
+group("Reset (EN RC delay) and BOOT (IO0 low at reset = download mode)")
 R("R", "10k", "+3V3", "EN")
 C("C", "1u", "EN")
 part("SW1", "Switch:SW_Push", "RESET", FP["SW"], {"1": "EN", "2": "GND"}, "C318884", "TS-1187A-B-A-B")
 R("R", "10k", "+3V3", "BOOT")
 part("SW2", "Switch:SW_Push", "BOOT", FP["SW"], {"1": "BOOT", "2": "GND"}, "C318884", "TS-1187A-B-A-B")
 
-group("LEDs: status (IO7) and power")
+group("LEDs: status (IO10) and power")
 R("R", "1k", "LED_STAT", "LED_STAT_A")
 part("D", "Device:LED", "STATUS", FP["LED"], {"1": "GND", "2": "LED_STAT_A"}, "C2286", "KT-0603R")
 R("R", "10k", "+3V3", "LED_PWR_A")
@@ -195,25 +213,31 @@ part("D", "Device:LED", "POWER", FP["LED"], {"1": "GND", "2": "LED_PWR_A"}, "C22
 
 group("Expansion / UART0 header (not fitted)")
 part("J9", "Connector_Generic:Conn_01x05", "EXP", FP["HDR5"],
-     {"1": "+3V3", "2": "U0TXD", "3": "U0RXD", "4": "EXP_IO2", "5": "GND"}, dnp=True)
+     {"1": "+3V3", "2": "U0TXD", "3": "U0RXD", "4": "EXP_IO", "5": "GND"}, dnp=True)
 group("Mounting")
 for i in range(1, 5):
     part("H%d" % i, "Mechanical:MountingHole", "M3", FP["MH"], {}, )
 
 # ===================================================================== DRIVERS
+# Each motor driver cable (Bafang 10-wire main cable, or the separate plugs of a generic controller) lands on a
+# 10-pin terminal in Bafang main-cable order; the display on a 6-pin terminal.  The board sits in the middle:
+# the ESP32 talks to the display and to both drivers on its own UARTs (S lines), drives throttle and brake.
 sheet("Drivers")
-group("Driver L connector: 5V in / GND / throttle out")
-part("J1", "Connector:Screw_Terminal_01x03", "DRV_L", FP["TB3"],
-     {"1": "5V_DRV1", "2": "GND_DRV1", "3": "THR1_OUT"}, "C466971", "DB125-3.5-3P-GN-S")
-TVS("D", "5V_DRV1", "GND_DRV1")
-TVS("D", "THR1_OUT", "GND_DRV1")
-PTC("F", "GND_DRV1", "GND")
-group("Driver R connector: 5V in / GND / throttle out")
-part("J2", "Connector:Screw_Terminal_01x03", "DRV_R", FP["TB3"],
-     {"1": "5V_DRV2", "2": "GND_DRV2", "3": "THR2_OUT"}, "C466971", "DB125-3.5-3P-GN-S")
-TVS("D", "5V_DRV2", "GND_DRV2")
-TVS("D", "THR2_OUT", "GND_DRV2")
-PTC("F", "GND_DRV2", "GND")
+DRV_PINS = ("BAT", "KEY", "GND", "S1", "S2", "S3", "5V", "THR", "BRK", "S4")      # terminal pin 1..10
+DISP_PINS = ("BAT", "KEY", "GND", "S1", "S2", "S3")
+
+
+def drv_net(ch, fn):
+    return {"GND": "GND_DRV%d" % ch, "5V": "5V_DRV%d" % ch, "THR": "THR%d_OUT" % ch}.get(fn, "DRV%d_%s" % (ch, fn))
+
+
+for ch, side in ((1, "L"), (2, "R")):
+    group("Driver %s connector (10 wires, Bafang main-cable order): BAT KEY GND S1 S2 S3 5V THR BRK S4" % side)
+    part("J%d" % ch, "Connector:Screw_Terminal_01x10", "DRV_" + side, FP["TB10"],
+         {str(i + 1): drv_net(ch, fn) for i, fn in enumerate(DRV_PINS)}, "C5184956", "DB125-3.5-10P-GN-S")
+    TVS("D", "5V_DRV%d" % ch, "GND_DRV%d" % ch)
+    TVS("D", "THR%d_OUT" % ch, "GND_DRV%d" % ch)
+    PTC("F", "GND_DRV%d" % ch, "GND")
 
 for ch, pwm, u, pins in ((1, "THR1_PWM", 1, ("3", "2", "1")), (2, "THR2_PWM", 2, ("5", "6", "7"))):
     group("Throttle %d: 20kHz PWM -> 2x RC (fc 160Hz) -> gain 1.5 -> 0..4.6V" % ch)
@@ -234,6 +258,54 @@ group("Op-amp supply")
 part("U4", "Amplifier_Operational:LMV358", "LMV358IDR", FP["SOIC8"], {"8": "+5V", "4": "GND"},
      "C63813", "LMV358IDR", unit=3)
 C("C", "100n", "+5V")
+
+# brake output: the ESP32 pulls the driver's brake wire low through a 2N7002, and the brake levers on J6 / J7 pull
+# it low directly through a BAT54A (common anode on the brake wire): braking never depends on the firmware.
+BRK_CELL = {}
+for ch, side in ((1, "L"), (2, "R")):
+    group("Brake out to driver %s: lever L or lever R (diodes) or ESP32 (2N7002) -> low-level brake" % side)
+    n = "DRV%d_BRK" % ch
+    BRK_CELL[ch] = dict(
+        tvs=TVS("D", n),
+        dio=part("D", "Diode:BAT54A", "BAT54A", FP["SOT23"], {"1": "BRK_L_IN", "2": "BRK_R_IN", "3": n},
+                 "C12743", "LBAT54ALT1G"),
+        q=NMOS("Q3%02d" % ch, "DRV%d_BRK_CMD" % ch, "GND", n),
+        rg=R("R", "100k", "DRV%d_BRK_CMD" % ch, "GND"))
+
+BAT_CELL = {}
+for ch, side in ((1, "L"), (2, "R")):
+    group("Battery voltage of driver %s: 330k / 10k (100 V -> 2.94 V), 100nF" % side)
+    BAT_CELL[ch] = dict(ra=R("R", "330k", "DRV%d_BAT" % ch, "DRV%d_BAT_SENSE" % ch),
+                        rb=R("R", "10k", "DRV%d_BAT_SENSE" % ch, "GND"),
+                        c=C("C", "100n", "DRV%d_BAT_SENSE" % ch))
+
+# S line: universal 5 V signal (UART TX or RX, input, open-drain output), bidirectional MOSFET level shifter:
+# line - SMF6.0A - 4k7 pull-up to the 5V of that cable  |  2N7002 gate +3V3  |  10k pull-up to +3V3 - ESP32 pin
+S_CELL = {}
+_q = [2]
+
+
+def s_line(net, rail):
+    _q[0] += 1
+    S_CELL[net] = dict(tvs=TVS("D", net), rpu=R("R", "4k7", rail, net),
+                       q=NMOS("Q3%02d" % _q[0], "+3V3", net + "_IO", net), rio=R("R", "10k", "+3V3", net + "_IO"))
+
+
+for ch, side in ((1, "L"), (2, "R")):
+    group("Driver %s serial / aux lines S1..S4: 5 V <-> 3.3 V bidirectional (TX, RX, input or pull-low)" % side)
+    for k in range(1, 5):
+        s_line("DRV%d_S%d" % (ch, k), "5V_DRV%d" % ch)
+
+group("Display connector (6 wires, Bafang display order): BAT KEY GND S1 S2 S3")
+part("J11", "Connector:Screw_Terminal_01x06", "DISPLAY", FP["TB6"],
+     {str(i + 1): {"BAT": "DISP_BAT", "KEY": "DISP_KEY", "GND": "GND"}.get(fn, "DISP_" + fn)
+      for i, fn in enumerate(DISP_PINS)}, "C5290323", "DB125-3.5-6P-GN-S")
+group("Display power: battery from driver L (0R fitted) or driver R (bridge JP10); key / power lock to both drivers")
+DISP_JP = dict(bat_l=JP0R("JP9", "DRV1_BAT", "DISP_BAT"), bat_r=JPOPEN("JP10", "DRV2_BAT", "DISP_BAT"),
+               key_l=JP0R("JP11", "DISP_KEY", "DRV1_KEY"), key_r=JP0R("JP12", "DISP_KEY", "DRV2_KEY"))
+group("Display serial / aux lines S1..S3")
+for k in range(1, 4):
+    s_line("DISP_S%d" % k, "+5V")
 
 # ====================================================================== INPUTS
 sheet("Inputs")
@@ -277,10 +349,10 @@ for sig, title in (("AN1", "Analog 1 (throttle A / joystick X / pot)"), ("AN2", 
 
 # ===================================================================== SENSORS
 sheet("Sensors")
-group("I2C pull-ups (IO8 = SCL keeps the strapping pin high, IO14 = SDA)")
+group("I2C pull-ups (IO16 = SCL, IO15 = SDA)")
 R("R", "4k7", "+3V3", "I2C_SCL")
 R("R", "4k7", "+3V3", "I2C_SDA")
-group("IMU LSM6DS3TR-C, I2C address 0x6A, INT1 -> IO15")
+group("IMU LSM6DS3TR-C, I2C address 0x6A, INT1 -> IO9")
 part("U5", "Sensor_Motion:LSM6DS3", "LSM6DS3TR-C", FP["LGA14"],
      {"1": "GND", "2": "GND", "3": "GND", "4": "IMU_INT", "5": "+3V3", "6": "GND", "7": "GND", "8": "+3V3",
       "9": None, "10": None, "11": None, "12": "+3V3", "13": "I2C_SCL", "14": "I2C_SDA"}, "C967633", "LSM6DS3TR-C")
@@ -297,36 +369,6 @@ part("U7", "Sensor_Magnetic:MMC5633NJL", "MMC5603NJ", FP["WLP4"],
      {"A1": "GND", "A2": "I2C_SCL", "B1": "+3V3", "B2": "I2C_SDA"}, "C404328", "MMC5603NJ")
 C("C", "2u2", "+3V3")
 C("C", "100n", "+3V3")
-
-# ==================================================================== SPLITTER
-# Bafang-style 1T4 splitter: every conductor of the 10-wire main cable (J10, M1..M10) can be bridged to every
-# output line by one solder jumper (bottom side).  Outputs: the 6-pin display terminal (J11) and the board's own
-# driver R / throttle / brake terminals.
-sheet("Splitter")
-SPLIT_MAIN = ["M%d" % i for i in range(1, 11)]
-# (net, short silkscreen name) in matrix column order, left -> right on the board
-# (net, 2-character silkscreen code) in matrix column order, left -> right on the board
-SPLIT_OUT = [("AN1_IN", "A1"), ("AN2_IN", "A2"), ("BRK_L_IN", "BL"), ("BRK_R_IN", "BR"),
-             ("THR2_OUT", "TH"), ("GND_DRV2", "GN"), ("5V_DRV2", "5V")] + \
-            [("DISP%d" % i, "D%d" % i) for i in range(6, 0, -1)]
-group("Main cable (controller side, 10 wires)")
-part("J10", "Connector:Screw_Terminal_01x10", "MAIN", FP["TB10"], {str(i): SPLIT_MAIN[i - 1] for i in range(1, 11)},
-     "C5184956", "DB125-3.5-10P-GN-S")
-group("Display cable (6 wires)")
-part("J11", "Connector:Screw_Terminal_01x06", "DISPLAY", FP["TB6"], {str(i): "DISP%d" % i for i in range(1, 7)},
-     "C5290323", "DB125-3.5-6P-GN-S")
-# fitted by JLC (0R): the Bafang 1T4 wiring, main cable wired to J10 in cable order
-# (1 RD power, 2 BL key, 3 BK GND, 4 GR, 5 YL display, 6 BR lamp, 7 PL +5V, 8 GY throttle, 9 WH brake, 10 OR)
-SPLIT_FITTED = {("DISP1", "M1"), ("DISP2", "M2"), ("DISP3", "M3"), ("DISP4", "M4"), ("DISP5", "M5"), ("DISP6", "M9"),
-                ("5V_DRV2", "M7"), ("GND_DRV2", "M3"), ("THR2_OUT", "M8"), ("BRK_L_IN", "M9"), ("BRK_R_IN", "M9")}
-group("Jumper matrix: JP<output><main pin>, pin 1 = main cable conductor, pin 2 = output line, 0603 hand-solder pads")
-for j, (o, _) in enumerate(SPLIT_OUT):
-    for i, m in enumerate(SPLIT_MAIN):
-        ref = "JP%d%02d" % (j + 1, i + 1)
-        if (o, m) in SPLIT_FITTED:
-            JP0R(ref, m, o)
-        else:
-            part(ref, "Jumper:SolderJumper_2_Open", "OPEN", FP["SJ"], {"1": m, "2": o}, jumper="open")
 
 # ============================================================ project library
 # new symbol name -> (source lib_id, footprint name, LCSC, MPN, manufacturer)
@@ -346,7 +388,9 @@ LIBSPEC = {
                        "C2689964", "TYPE-C-31-D-06", "USB-C 2.0 receptacle, 16 pin, vertical (board-perpendicular), SMD"),
     "MMC5603NJ": ("Sensor_Magnetic:MMC5633NJL", "WLP-4_0.83x0.83mm_P0.4mm", "C404328", "MMC5603NJ",
                   "3-axis AMR magnetometer, +-30 G, I2C (0x30), WLP-4 0.8x0.8mm"),
-    "ESP32-C6-MINI-1-N4": ("RF_Module:ESP32-C6-MINI-1", "ESP32-C6-MINI-1", "C5736265", "ESP32-C6-MINI-1-N4", ""),
+    "ESP32-S3-MINI-1-N8": ("RF_Module:ESP32-S3-MINI-1", "ESP32-S3-MINI-1", "C2913206", "ESP32-S3-MINI-1-N8", ""),
+    "2N7002": ("Transistor_FET:2N7002", "SOT-23", "C8545", "2N7002", "N-MOSFET 60V 115mA, SOT-23"),
+    "BAT54A": ("Diode:BAT54A", "SOT-23", "C12743", "LBAT54ALT1G", "Dual Schottky 30V 200mA, common anode, SOT-23"),
     "LSM6DS3TR-C": ("Sensor_Motion:LSM6DS3", "LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y", "C967633", "LSM6DS3TR-C",
                     "6-axis IMU (accelerometer + gyroscope), I2C/SPI"),
     "BMP581": ("neohub:BMP581", "BMP581", "C5362283", "BMP581", ""),

@@ -8,7 +8,7 @@
 		(title "neohub")
 		(date "2026-12-15")
 		(rev "0.1")
-		(company "PAS / joystick to e-bike throttle adapter")
+		(company "e-bike hub: rider controls, display, two motor drivers")
 		(comment 1 "Power: USB-C, diode-OR of the two driver 5V rails, 3.3V LDO, sensor 5V")
 	)
 	(lib_symbols
@@ -3003,7 +3003,7 @@
 		)
 		(uuid "31e412be-3d59-5abe-81b3-f5dbce5b277b")
 	)
-	(text "Sources: 5V throttle supply of driver L and/or driver R and/or USB-C, OR'ed by SS34 Schottky diodes (3 A, Vf ~0.45 V @ 0.5 A).\n  -> plug the USB cable while the drivers are powered: nothing back-feeds the drivers or the PC.\n+5V rail (~4.5 V): 100uF + 2x 22uF + 100nF bulk. Absorbs the Wi-Fi TX bursts (~350 mA peaks) and the cable inductance of the drivers' 5V.\n+3V3: ME6211 500 mA LDO (dropout ~0.25 V @ 400 mA, fine from 4.5 V). 22uF + 100uF at the output + 22uF at the module.\n+5V_SENS: 1.1 A hold / 2.2 A trip PTC -> >= 500 mA for the accessories (PAS ~10-30 mA, hall throttles / brakes ~10 mA each).\n   A shorted accessory cable trips the PTC; the ESP32 keeps running and reports it (V5_SENSE / DRV_SENSE stay valid).\nESP32-C6 draw: ~25-35 mA radio off, BLE ~10-20 mA avg, Wi-Fi TX 350 mA peak -> firmware enables Wi-Fi only when VBUS_SENSE sees USB.\n   Typical e-bike controller 5V throttle supply: 50-200 mA -> BLE on driver power is fine, Wi-Fi only on USB.\nSense dividers 22k/10k: 5 V -> 1.56 V at the ADC (full scale 3.3 V <-> 10.6 V), 100 nF -> fc = 230 Hz."
+	(text "Sources: 5V throttle supply of driver L and/or driver R and/or USB-C, OR'ed by SS34 Schottky diodes (3 A, Vf ~0.45 V @ 0.5 A).\n  -> plug the USB cable while the drivers are powered: nothing back-feeds the drivers or the PC.\n+5V rail (~4.5 V): 100uF + 2x 22uF + 100nF bulk. Absorbs the Wi-Fi TX bursts (~350 mA peaks) and the cable inductance of the drivers' 5V.\n+3V3: ME6211 500 mA LDO (dropout ~0.25 V @ 400 mA, fine from 4.5 V). 22uF + 100uF at the output + 22uF at the module.\n+5V_SENS: 1.1 A hold / 2.2 A trip PTC -> >= 500 mA for the accessories (PAS ~10-30 mA, hall throttles / brakes ~10 mA each).\n   A shorted accessory cable trips the PTC; the ESP32 keeps running and reports it (V5_SENSE / DRV_SENSE stay valid).\nESP32-S3 draw: ~30-60 mA radio off (CPU clock dependent: run at 80 MHz), BLE adds ~20 mA avg, Wi-Fi TX 350 mA peak -> Wi-Fi only on USB.\n   Typical e-bike controller 5V throttle supply: 50-200 mA -> BLE on driver power is fine, Wi-Fi only on USB.\nSense dividers 22k/10k: 5 V -> 1.56 V at the ADC (full scale 3.3 V <-> 10.6 V), 100 nF -> fc = 230 Hz."
 		(exclude_from_sim no)
 		(at 12.7 134.62 0)
 		(effects

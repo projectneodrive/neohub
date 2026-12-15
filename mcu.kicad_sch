@@ -8,8 +8,8 @@
 		(title "neohub")
 		(date "2026-12-15")
 		(rev "0.1")
-		(company "PAS / joystick to e-bike throttle adapter")
-		(comment 1 "ESP32-C6-MINI-1, USB, buttons, LEDs, expansion header")
+		(company "e-bike hub: rider controls, display, two motor drivers")
+		(comment 1 "ESP32-S3-MINI-1, USB, buttons, LEDs, expansion header")
 	)
 	(lib_symbols
 		(symbol "neohub:C"
@@ -392,14 +392,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "neohub:ESP32-C6-MINI-1-N4"
+		(symbol "neohub:ESP32-S3-MINI-1-N8"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -11.43 24.13 0)
+				(at -11.43 29.21 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -408,8 +408,8 @@
 					)
 				)
 			)
-			(property "Value" "ESP32-C6-MINI-1-N4"
-				(at 12.7 24.13 0)
+			(property "Value" "ESP32-S3-MINI-1-N8"
+				(at 12.7 29.21 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -418,19 +418,8 @@
 					)
 				)
 			)
-			(property "Footprint" "neohub:ESP32-C6-MINI-1"
-				(at 17.78 -25.4 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2410301608_Espressif-Systems-ESP32-C6-MINI-1-N4_C5736265.pdf"
-				(at 0 36.83 0)
+			(property "Footprint" "neohub:ESP32-S3-MINI-1"
+				(at 15.24 -29.21 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -440,8 +429,8 @@
 					)
 				)
 			)
-			(property "Description" "RF Module, ESP32-C6 SoC, Wi-Fi 802.11b/g/n/ax, Bluetooth, BLE, Zigbee, Thread, 32-bit, 3.3V, SMD, onboard antenna"
-				(at 0 39.37 0)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411121055_Espressif-Systems-ESP32-S3-MINI-1-N8_C2913206.pdf"
+				(at 0 40.64 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -451,7 +440,18 @@
 					)
 				)
 			)
-			(property "ki_keywords" "Radio BT ESP Espressif"
+			(property "Description" "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna"
+				(at 0 43.18 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "RF Radio BT ESP ESP32-S3 Espressif"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -462,16 +462,7 @@
 					)
 				)
 			)
-			(property "LCSC" "C5736265"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "MPN" "ESP32-C6-MINI-1-N4"
+			(property "LCSC" "C2913206"
 				(at 0 0 0)
 				(effects
 					(font
@@ -480,10 +471,19 @@
 					(hide yes)
 				)
 			)
-			(symbol "ESP32-C6-MINI-1-N4_0_1"
+			(property "MPN" "ESP32-S3-MINI-1-N8"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "ESP32-S3-MINI-1-N8_0_1"
 				(rectangle
-					(start -12.7 22.86)
-					(end 12.7 -22.86)
+					(start -12.7 27.94)
+					(end 12.7 -27.94)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -493,9 +493,9 @@
 					)
 				)
 			)
-			(symbol "ESP32-C6-MINI-1-N4_1_1"
+			(symbol "ESP32-S3-MINI-1-N8_1_1"
 				(pin power_in line
-					(at 0 -25.4 90)
+					(at 0 -30.48 90)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -513,7 +513,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -25.4 90)
+					(at 0 -30.48 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -532,7 +532,7 @@
 					)
 				)
 				(pin power_in line
-					(at 0 25.4 270)
+					(at 0 30.48 270)
 					(length 2.54)
 					(name "3V3"
 						(effects
@@ -549,11 +549,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at 12.7 -15.24 180)
+				(pin bidirectional line
+					(at -15.24 20.32 0)
 					(length 2.54)
-					(hide yes)
-					(name "NC"
+					(name "IO0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -569,9 +568,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at -15.24 10.16 0)
+					(at -15.24 17.78 0)
 					(length 2.54)
-					(name "IO2"
+					(name "IO1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -587,9 +586,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at -15.24 7.62 0)
+					(at -15.24 15.24 0)
 					(length 2.54)
-					(name "IO3"
+					(name "IO2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -604,11 +603,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at 12.7 -17.78 180)
+				(pin bidirectional line
+					(at -15.24 12.7 0)
 					(length 2.54)
-					(hide yes)
-					(name "NC"
+					(name "IO3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -623,10 +621,10 @@
 						)
 					)
 				)
-				(pin input line
-					(at -15.24 20.32 0)
+				(pin bidirectional line
+					(at -15.24 10.16 0)
 					(length 2.54)
-					(name "EN"
+					(name "IO4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -642,9 +640,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at -15.24 5.08 0)
+					(at -15.24 7.62 0)
 					(length 2.54)
-					(name "IO4"
+					(name "IO5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -660,9 +658,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at -15.24 2.54 0)
+					(at -15.24 5.08 0)
 					(length 2.54)
-					(name "IO5"
+					(name "IO6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -677,11 +675,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -25.4 90)
+				(pin bidirectional line
+					(at -15.24 2.54 0)
 					(length 2.54)
-					(hide yes)
-					(name "GND"
+					(name "IO7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -697,9 +694,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at -15.24 15.24 0)
+					(at -15.24 0 0)
 					(length 2.54)
-					(name "IO0"
+					(name "IO8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -715,9 +712,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at -15.24 12.7 0)
+					(at -15.24 -2.54 0)
 					(length 2.54)
-					(name "IO1"
+					(name "IO9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -732,11 +729,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -25.4 90)
+				(pin bidirectional line
+					(at -15.24 -5.08 0)
 					(length 2.54)
-					(hide yes)
-					(name "GND"
+					(name "IO10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -752,9 +748,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at -15.24 0 0)
+					(at -15.24 -7.62 0)
 					(length 2.54)
-					(name "IO6"
+					(name "IO11"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -770,9 +766,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at -15.24 -2.54 0)
+					(at -15.24 -10.16 0)
 					(length 2.54)
-					(name "IO7"
+					(name "IO12"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -788,9 +784,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 15.24 12.7 180)
+					(at -15.24 -12.7 0)
 					(length 2.54)
-					(name "IO12"
+					(name "IO13"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -806,9 +802,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 15.24 10.16 180)
+					(at -15.24 -15.24 0)
 					(length 2.54)
-					(name "IO13"
+					(name "IO14"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -824,9 +820,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 15.24 7.62 180)
+					(at -15.24 -17.78 0)
 					(length 2.54)
-					(name "IO14"
+					(name "IO15"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -842,9 +838,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 15.24 5.08 180)
+					(at -15.24 -20.32 0)
 					(length 2.54)
-					(name "IO15"
+					(name "IO16"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -859,11 +855,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at 12.7 -20.32 180)
+				(pin bidirectional line
+					(at -15.24 -22.86 0)
 					(length 2.54)
-					(hide yes)
-					(name "NC"
+					(name "IO17"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -879,9 +874,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at -15.24 -5.08 0)
+					(at -15.24 -25.4 0)
 					(length 2.54)
-					(name "IO8"
+					(name "IO18"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -897,9 +892,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at -15.24 -7.62 0)
+					(at 15.24 17.78 180)
 					(length 2.54)
-					(name "IO9"
+					(name "USB_D-"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -913,11 +908,12 @@
 							)
 						)
 					)
+					(alternate "IO19" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 15.24 0 180)
+					(at 15.24 15.24 180)
 					(length 2.54)
-					(name "IO18"
+					(name "USB_D+"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -931,11 +927,12 @@
 							)
 						)
 					)
+					(alternate "IO20" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 15.24 -2.54 180)
+					(at 15.24 12.7 180)
 					(length 2.54)
-					(name "IO19"
+					(name "IO21"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -951,9 +948,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 15.24 -5.08 180)
+					(at 15.24 10.16 180)
 					(length 2.54)
-					(name "IO20"
+					(name "IO26"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -969,9 +966,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 15.24 -7.62 180)
+					(at 15.24 -22.86 180)
 					(length 2.54)
-					(name "IO21"
+					(name "IO47"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -987,9 +984,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 15.24 -10.16 180)
+					(at 15.24 7.62 180)
 					(length 2.54)
-					(name "IO22"
+					(name "IO33"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1005,9 +1002,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 15.24 -12.7 180)
+					(at 15.24 5.08 180)
 					(length 2.54)
-					(name "IO23"
+					(name "IO34"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1023,9 +1020,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 15.24 17.78 180)
+					(at 15.24 -25.4 180)
 					(length 2.54)
-					(name "RXD0"
+					(name "IO48"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1041,9 +1038,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 15.24 20.32 180)
+					(at 15.24 2.54 180)
 					(length 2.54)
-					(name "TXD0"
+					(name "IO35"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1058,11 +1055,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at -12.7 -12.7 0)
+				(pin bidirectional line
+					(at 15.24 0 180)
 					(length 2.54)
-					(hide yes)
-					(name "NC"
+					(name "IO36"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1077,11 +1073,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at -12.7 -15.24 0)
+				(pin bidirectional line
+					(at 15.24 -2.54 180)
 					(length 2.54)
-					(hide yes)
-					(name "NC"
+					(name "IO37"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1096,11 +1091,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at -12.7 -17.78 0)
+				(pin bidirectional line
+					(at 15.24 -5.08 180)
 					(length 2.54)
-					(hide yes)
-					(name "NC"
+					(name "IO38"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1115,11 +1109,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at -12.7 -20.32 0)
+				(pin bidirectional line
+					(at 15.24 -7.62 180)
 					(length 2.54)
-					(hide yes)
-					(name "NC"
+					(name "IO39"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1134,11 +1127,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -25.4 90)
+				(pin bidirectional line
+					(at 15.24 -10.16 180)
 					(length 2.54)
-					(hide yes)
-					(name "GND"
+					(name "IO40"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1153,11 +1145,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -25.4 90)
+				(pin bidirectional line
+					(at 15.24 -12.7 180)
 					(length 2.54)
-					(hide yes)
-					(name "GND"
+					(name "IO41"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1172,11 +1163,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -25.4 90)
+				(pin bidirectional line
+					(at 15.24 -15.24 180)
 					(length 2.54)
-					(hide yes)
-					(name "GND"
+					(name "IO42"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1191,11 +1181,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -25.4 90)
+				(pin bidirectional line
+					(at 15.24 25.4 180)
 					(length 2.54)
-					(hide yes)
-					(name "GND"
+					(name "TXD0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1210,11 +1199,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -25.4 90)
+				(pin bidirectional line
+					(at 15.24 22.86 180)
 					(length 2.54)
-					(hide yes)
-					(name "GND"
+					(name "RXD0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1229,11 +1217,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -25.4 90)
+				(pin bidirectional line
+					(at 15.24 -17.78 180)
 					(length 2.54)
-					(hide yes)
-					(name "GND"
+					(name "IO45"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1249,7 +1236,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -25.4 90)
+					(at 0 -30.48 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -1268,7 +1255,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -25.4 90)
+					(at 0 -30.48 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -1286,11 +1273,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -25.4 90)
+				(pin bidirectional line
+					(at 15.24 -20.32 180)
 					(length 2.54)
-					(hide yes)
-					(name "GND"
+					(name "IO46"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1305,11 +1291,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -25.4 90)
+				(pin input line
+					(at -15.24 25.4 0)
 					(length 2.54)
-					(hide yes)
-					(name "GND"
+					(name "EN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1325,7 +1310,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -25.4 90)
+					(at 0 -30.48 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -1344,7 +1329,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -25.4 90)
+					(at 0 -30.48 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -1363,7 +1348,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -25.4 90)
+					(at 0 -30.48 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -1382,7 +1367,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -25.4 90)
+					(at 0 -30.48 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -1401,7 +1386,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -25.4 90)
+					(at 0 -30.48 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -1420,7 +1405,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -25.4 90)
+					(at 0 -30.48 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -1439,7 +1424,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -25.4 90)
+					(at 0 -30.48 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -1458,7 +1443,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -25.4 90)
+					(at 0 -30.48 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -1469,6 +1454,234 @@
 						)
 					)
 					(number "53"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -30.48 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "54"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -30.48 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "55"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -30.48 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "56"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -30.48 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "57"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -30.48 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "58"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -30.48 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "59"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -30.48 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "60"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -30.48 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "61"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -30.48 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "62"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -30.48 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "63"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -30.48 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "64"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -30.48 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "65"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2364,7 +2577,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "ESP32-C6-MINI-1 (Wi-Fi 6 / BLE 5, native USB)"
+	(text "ESP32-S3-MINI-1-N8 (Wi-Fi / BLE 5, native USB, 3 UARTs)"
 		(exclude_from_sim no)
 		(at 12.7 11.43 0)
 		(effects
@@ -2374,9 +2587,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "b476444a-8255-5c41-a4b3-b3a1dcd77715")
+		(uuid "606eef70-c5b5-5600-bbd8-a47998ddc3e9")
 	)
-	(text "PROGRAMMING: plug USB-C, Arduino IDE -> board \"ESP32C6 Dev Module\", \"USB CDC On Boot: Enabled\", Upload.\n  The C6 has a built-in USB Serial/JTAG on IO12 (D-) / IO13 (D+): no USB-UART chip, no driver to install.\n  If a sketch crashes the USB: hold BOOT, tap RESET, release BOOT -> ROM download mode, upload again.\nSTRAPPING: IO9 (BOOT) and IO8 (I2C SCL) must be high at reset -> 10k / 4k7 pull-ups. IO15 (IMU INT1) is low\n  at reset = normal; it only selects the JTAG source.  EN: 10k x 1uF = 10 ms reset delay (Espressif >= 1uF).\nAntenna: module on the board edge, no copper / ground under the antenna area (see module datasheet).\nC201 22uF + C202 100nF right at the 3V3 pin: the Wi-Fi TX current comes from here first."
+	(text "PROGRAMMING: plug USB-C, Arduino IDE -> board \"ESP32S3 Dev Module\", \"USB CDC On Boot: Enabled\", Upload.\n  The S3 has a built-in USB Serial/JTAG on IO19 (D-) / IO20 (D+): no USB-UART chip, no driver to install.\n  If a sketch crashes the USB: hold BOOT, tap RESET, release BOOT -> ROM download mode, upload again.\nSTRAPPING: IO0 (BOOT) high at reset (10k pull-up).  IO45 (VDD_SPI) and IO46 must be low at reset: they drive\n  the throttle PWM, which has a 10k pull-down.  IO3 (V5_SENSE) only matters if the JTAG eFuse is burnt.\nUARTs: display, driver L and driver R each get a hardware UART, routed by the GPIO matrix to any S line.\nAntenna on the board edge, no copper under it.  C201 22uF + C202 100nF right at the 3V3 pin."
 		(exclude_from_sim no)
 		(at 12.7 16.51 0)
 		(effects
@@ -2448,16 +2661,16 @@
 		(uuid "dbbc102b-6c91-5c0b-b3a2-80b2b95e5f9a")
 	)
 	(junction
-		(at 147.32 66.04)
+		(at 147.32 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b988a39d-d4be-5b00-966e-2c77171902d0")
+		(uuid "b2db1ff3-1dea-5401-933a-d36bc64a092e")
 	)
 	(junction
-		(at 157.48 66.04)
+		(at 157.48 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "57b51d68-ebcb-590a-a436-59ae0eaace9a")
+		(uuid "894cd4df-81ad-57a5-981a-c5a0c7aeb868")
 	)
 	(junction
 		(at 25.4 154.94)
@@ -2477,6 +2690,58 @@
 		(color 0 0 0 0)
 		(uuid "146da05a-1a21-58a3-95c0-ddfb6e1c8cd4")
 	)
+	(no_connect
+		(at 162.56 81.28)
+		(uuid "c2806846-5dea-5886-914f-5d56d419bb49")
+	)
+	(no_connect
+		(at 162.56 116.84)
+		(uuid "ffff2bdd-14a3-50aa-8ad8-4749ed5c3e54")
+	)
+	(wire
+		(pts
+			(xy 124.46 71.12)
+			(xy 132.08 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9dd72050-824a-5c13-bda3-5e64b4908480")
+	)
+	(wire
+		(pts
+			(xy 124.46 73.66)
+			(xy 132.08 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02f87fa7-3000-50ab-9c8f-d5e14d1afc0d")
+	)
+	(wire
+		(pts
+			(xy 124.46 76.2)
+			(xy 132.08 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30d055e3-9f6d-52f3-95aa-a554c4ed66b6")
+	)
+	(wire
+		(pts
+			(xy 124.46 78.74)
+			(xy 132.08 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38afbb22-5168-5fb0-bddf-c9f0805cfa37")
+	)
 	(wire
 		(pts
 			(xy 124.46 81.28)
@@ -2487,6 +2752,17 @@
 			(type default)
 		)
 		(uuid "b649f826-4af4-54b7-9ff6-ef7e7daea550")
+	)
+	(wire
+		(pts
+			(xy 124.46 83.82)
+			(xy 132.08 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de90b8af-83d3-55d6-8165-9d5e01cbeb33")
 	)
 	(wire
 		(pts
@@ -2600,6 +2876,83 @@
 	)
 	(wire
 		(pts
+			(xy 124.46 111.76)
+			(xy 132.08 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46c601de-5e67-5d21-ac05-20071af6001a")
+	)
+	(wire
+		(pts
+			(xy 124.46 114.3)
+			(xy 132.08 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87e896e9-400a-59d1-846b-1c103f3fd00d")
+	)
+	(wire
+		(pts
+			(xy 124.46 116.84)
+			(xy 132.08 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "419916ee-6723-5f04-99ac-804351f25d8f")
+	)
+	(wire
+		(pts
+			(xy 162.56 78.74)
+			(xy 170.18 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9576d35b-2925-5fa7-989f-7a989530ddd3")
+	)
+	(wire
+		(pts
+			(xy 162.56 114.3)
+			(xy 170.18 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f02fe133-7911-52cc-bd38-19446c8168a6")
+	)
+	(wire
+		(pts
+			(xy 162.56 83.82)
+			(xy 170.18 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f19ca935-cc2a-5087-989f-11148f7a5ba2")
+	)
+	(wire
+		(pts
+			(xy 162.56 86.36)
+			(xy 170.18 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81a04708-1a15-5a1b-89c7-fa3aa5b877ac")
+	)
+	(wire
+		(pts
 			(xy 162.56 88.9)
 			(xy 170.18 88.9)
 		)
@@ -2644,25 +2997,14 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 83.82)
-			(xy 170.18 83.82)
+			(xy 162.56 99.06)
+			(xy 170.18 99.06)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f19ca935-cc2a-5087-989f-11148f7a5ba2")
-	)
-	(wire
-		(pts
-			(xy 162.56 81.28)
-			(xy 170.18 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "907bd964-7c2c-56bf-a414-60b2ecfd1cf9")
+		(uuid "2d6d7271-5d17-5203-89a4-ed434077f710")
 	)
 	(wire
 		(pts
@@ -2699,6 +3041,28 @@
 	)
 	(wire
 		(pts
+			(xy 162.56 66.04)
+			(xy 170.18 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a8cd3fa7-9a14-59ae-b383-288dd550412a")
+	)
+	(wire
+		(pts
+			(xy 162.56 68.58)
+			(xy 170.18 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "35882f37-4d9e-5a45-ac74-753bc738caeb")
+	)
+	(wire
+		(pts
 			(xy 162.56 109.22)
 			(xy 170.18 109.22)
 		)
@@ -2721,47 +3085,69 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 114.3)
-			(xy 170.18 114.3)
+			(xy 124.46 66.04)
+			(xy 132.08 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f02fe133-7911-52cc-bd38-19446c8168a6")
+		(uuid "c7de827c-13cb-5950-82b1-97e3ac8a967f")
 	)
 	(wire
 		(pts
-			(xy 147.32 66.04)
-			(xy 147.32 76.2)
+			(xy 162.56 73.66)
+			(xy 170.18 73.66)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8a01a713-5088-5cd6-ae09-f1a75515a27e")
+		(uuid "6aa21509-114b-560a-81c8-d9083cc4a434")
 	)
 	(wire
 		(pts
-			(xy 147.32 66.04)
-			(xy 157.48 66.04)
+			(xy 162.56 76.2)
+			(xy 170.18 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "434a5dd2-dfca-53eb-b4e1-e4b9c2ff8540")
+		(uuid "2a32db2f-644e-5369-83cf-5de982b1e5c0")
 	)
 	(wire
 		(pts
-			(xy 157.48 66.04)
-			(xy 167.64 66.04)
+			(xy 147.32 50.8)
+			(xy 147.32 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "06cc7726-64a7-5e5d-8b94-23e283c8e50a")
+		(uuid "56bb958e-0b48-553e-aa9e-17891613ba3c")
+	)
+	(wire
+		(pts
+			(xy 147.32 50.8)
+			(xy 157.48 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "061bf7ee-864e-5427-9bf3-c858f7148c7d")
+	)
+	(wire
+		(pts
+			(xy 157.48 50.8)
+			(xy 167.64 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a1fa461-c1a1-548b-a72b-32e0763dd067")
 	)
 	(wire
 		(pts
@@ -2895,17 +3281,72 @@
 		)
 		(uuid "55515a6e-6f0c-5a69-974d-8090a79dfe03")
 	)
-	(label "EN"
-		(at 124.46 81.28 180)
+	(label "BOOT"
+		(at 124.46 71.12 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "aa95a566-32be-5807-8a16-1f650b84d0da")
+		(uuid "d449d3ba-8088-5791-bcea-7005639cc2c4")
 	)
 	(hierarchical_label "AN1"
+		(shape bidirectional)
+		(at 124.46 73.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a65df96c-aea6-5a9e-809d-addf2d937039")
+	)
+	(hierarchical_label "AN2"
+		(shape bidirectional)
+		(at 124.46 76.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "32afbfb1-0f72-578a-a093-985ac8c1e8b9")
+	)
+	(hierarchical_label "V5_SENSE"
+		(shape bidirectional)
+		(at 124.46 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f270b16e-c38e-501f-b67f-9b66f3505deb")
+	)
+	(hierarchical_label "DRV1_SENSE"
+		(shape bidirectional)
+		(at 124.46 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "191218f1-913c-5df4-9701-9cf5ca71635a")
+	)
+	(hierarchical_label "DRV2_SENSE"
+		(shape bidirectional)
+		(at 124.46 83.82 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7e3ef7f9-1d7b-52d0-97f8-df084b14356a")
+	)
+	(hierarchical_label "VBUS_SENSE"
 		(shape bidirectional)
 		(at 124.46 86.36 180)
 		(effects
@@ -2914,9 +3355,9 @@
 			)
 			(justify right)
 		)
-		(uuid "bbf5d3e5-95e7-5102-b653-a776460228ea")
+		(uuid "ed73c3b8-3a91-5de5-a4b6-0e8770503c02")
 	)
-	(hierarchical_label "AN2"
+	(hierarchical_label "DRV1_BAT_SENSE"
 		(shape bidirectional)
 		(at 124.46 88.9 180)
 		(effects
@@ -2925,19 +3366,20 @@
 			)
 			(justify right)
 		)
-		(uuid "dc44d2bc-2f20-5dc6-8963-73618cb2daf3")
+		(uuid "f82cc124-e538-5867-b777-05c9b88f74a6")
 	)
-	(label "EXP_IO2"
+	(hierarchical_label "DRV2_BAT_SENSE"
+		(shape bidirectional)
 		(at 124.46 91.44 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "fd1e9ecc-34bc-547e-8a9e-dbad1dd40995")
+		(uuid "43984fc0-6f39-5979-b39f-7666460a8627")
 	)
-	(hierarchical_label "V5_SENSE"
+	(hierarchical_label "IMU_INT"
 		(shape bidirectional)
 		(at 124.46 93.98 180)
 		(effects
@@ -2946,20 +3388,19 @@
 			)
 			(justify right)
 		)
-		(uuid "cf4a4b63-2039-53d7-b45a-312804f150c7")
+		(uuid "8c566eba-86cb-5945-8c4f-992601995bcc")
 	)
-	(hierarchical_label "DRV1_SENSE"
-		(shape bidirectional)
+	(label "LED_STAT"
 		(at 124.46 96.52 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify right bottom)
 		)
-		(uuid "9c85c631-9f38-5e27-ad64-56af3d437ed2")
+		(uuid "9251434c-6da5-5a35-a6d2-73e5de3cdfe5")
 	)
-	(hierarchical_label "DRV2_SENSE"
+	(hierarchical_label "PAS_A"
 		(shape bidirectional)
 		(at 124.46 99.06 180)
 		(effects
@@ -2968,9 +3409,9 @@
 			)
 			(justify right)
 		)
-		(uuid "7c13c223-3824-505a-b1e0-be89e4dc5b21")
+		(uuid "bab94e77-b0ed-5685-9f41-56fcd41653eb")
 	)
-	(hierarchical_label "VBUS_SENSE"
+	(hierarchical_label "PAS_B"
 		(shape bidirectional)
 		(at 124.46 101.6 180)
 		(effects
@@ -2979,19 +3420,20 @@
 			)
 			(justify right)
 		)
-		(uuid "df8a78f9-5e6d-5360-8039-000b3deb2e28")
+		(uuid "cae11f9e-d449-546b-bc96-eff2aed6bd17")
 	)
-	(label "LED_STAT"
+	(hierarchical_label "BRK_L"
+		(shape bidirectional)
 		(at 124.46 104.14 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "a4501561-3a6e-5794-a391-2f22c1518e8e")
+		(uuid "3bc4119f-30a2-5e54-a65b-4c1cdea1c079")
 	)
-	(hierarchical_label "I2C_SCL"
+	(hierarchical_label "BRK_R"
 		(shape bidirectional)
 		(at 124.46 106.68 180)
 		(effects
@@ -3000,138 +3442,63 @@
 			)
 			(justify right)
 		)
-		(uuid "841c21ea-afd0-524e-9b5d-40d4889db456")
+		(uuid "1c034631-1015-502e-9588-2a6123e200f2")
 	)
-	(label "BOOT"
+	(hierarchical_label "I2C_SDA"
+		(shape bidirectional)
 		(at 124.46 109.22 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "cdb5adc6-ff57-509f-ae28-2921c85a7d21")
+		(uuid "5d82f4b9-68ed-5a6e-90a9-c749873ad121")
 	)
-	(hierarchical_label "USB_DN"
+	(hierarchical_label "I2C_SCL"
 		(shape bidirectional)
-		(at 170.18 88.9 0)
+		(at 124.46 111.76 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "0e8a75c3-78f0-58b9-ba66-c0cde2747f2f")
+		(uuid "d84d541c-0566-522a-9a59-56c54f37b463")
 	)
-	(hierarchical_label "USB_DP"
+	(hierarchical_label "DRV1_BRK_CMD"
 		(shape bidirectional)
-		(at 170.18 91.44 0)
+		(at 124.46 114.3 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "a5694867-c5eb-5471-a1d0-f478e659ac5d")
+		(uuid "5574675e-b063-50d6-bc36-9b63a2e3248d")
 	)
-	(hierarchical_label "I2C_SDA"
+	(hierarchical_label "DRV2_BRK_CMD"
 		(shape bidirectional)
-		(at 170.18 93.98 0)
+		(at 124.46 116.84 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "259ed370-442d-51a1-9a69-cf401f8216e9")
+		(uuid "491471ab-1678-5409-8d9b-ff5844318bec")
 	)
-	(hierarchical_label "IMU_INT"
-		(shape bidirectional)
-		(at 170.18 96.52 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "165272fb-676a-522b-8b13-ddc943d70755")
-	)
-	(label "U0RXD"
-		(at 170.18 83.82 0)
+	(label "EXP_IO"
+		(at 170.18 78.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "67fb4298-1d02-540c-a0f8-aee469f509fb")
+		(uuid "37d56df9-c103-5e64-81a5-a37e62b4dc33")
 	)
-	(label "U0TXD"
-		(at 170.18 81.28 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d6d5388a-87c5-58d0-8a88-c368e8a68c82")
-	)
-	(hierarchical_label "PAS_A"
-		(shape bidirectional)
-		(at 170.18 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c5abfd17-fd7c-5405-9c1b-cc28181db6e8")
-	)
-	(hierarchical_label "PAS_B"
-		(shape bidirectional)
-		(at 170.18 104.14 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "5580c930-3c21-5f47-bdc4-cff5c6f32de3")
-	)
-	(hierarchical_label "BRK_L"
-		(shape bidirectional)
-		(at 170.18 106.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "64c5c7d4-092b-508d-8123-85a3432d0cd9")
-	)
-	(hierarchical_label "BRK_R"
-		(shape bidirectional)
-		(at 170.18 109.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "08349dcb-2488-5a7a-89eb-d95ffca8ca8e")
-	)
-	(hierarchical_label "THR1_PWM"
-		(shape bidirectional)
-		(at 170.18 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a3721a9a-f6ab-5bf1-911b-7e18253a8c1e")
-	)
-	(hierarchical_label "THR2_PWM"
+	(hierarchical_label "DISP_S3_IO"
 		(shape bidirectional)
 		(at 170.18 114.3 0)
 		(effects
@@ -3140,7 +3507,191 @@
 			)
 			(justify left)
 		)
-		(uuid "bd48badc-6feb-51f1-a8ee-ac96821fcaca")
+		(uuid "67914789-2e0c-51ab-953b-6bbbd3bd8765")
+	)
+	(hierarchical_label "DRV1_S1_IO"
+		(shape bidirectional)
+		(at 170.18 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2bbe809a-755d-5399-a273-a7db2922ca40")
+	)
+	(hierarchical_label "DRV1_S2_IO"
+		(shape bidirectional)
+		(at 170.18 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "24def989-2afb-51c0-84ff-3e697563d080")
+	)
+	(hierarchical_label "DRV1_S3_IO"
+		(shape bidirectional)
+		(at 170.18 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e0741b6e-982a-5527-9738-9248402ac26d")
+	)
+	(hierarchical_label "DRV1_S4_IO"
+		(shape bidirectional)
+		(at 170.18 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "acd74ea9-997a-59d5-b093-446347874b24")
+	)
+	(hierarchical_label "DRV2_S1_IO"
+		(shape bidirectional)
+		(at 170.18 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9291d642-9efa-5f22-97bf-a5fbb0b2bd67")
+	)
+	(hierarchical_label "DRV2_S2_IO"
+		(shape bidirectional)
+		(at 170.18 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6f9cf56f-bcf5-58bf-8877-4e6750bba3d9")
+	)
+	(hierarchical_label "DRV2_S3_IO"
+		(shape bidirectional)
+		(at 170.18 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b4d148c0-1bfa-5c00-afbd-f4c97449b012")
+	)
+	(hierarchical_label "DRV2_S4_IO"
+		(shape bidirectional)
+		(at 170.18 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0cff6c02-f404-57df-94e3-550d9b1c94fb")
+	)
+	(hierarchical_label "DISP_S1_IO"
+		(shape bidirectional)
+		(at 170.18 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "639a8eaf-89c3-5176-b72b-6c683d409e7c")
+	)
+	(hierarchical_label "DISP_S2_IO"
+		(shape bidirectional)
+		(at 170.18 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9d65deb6-890d-5118-ad19-d5abba86844a")
+	)
+	(label "U0TXD"
+		(at 170.18 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "38655067-af5c-521a-a937-f0c5e1f6dd78")
+	)
+	(label "U0RXD"
+		(at 170.18 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "48f4d3f8-4168-5380-950e-4d8ffd2655fa")
+	)
+	(hierarchical_label "THR1_PWM"
+		(shape bidirectional)
+		(at 170.18 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "393f3b97-61eb-5595-ba06-2f57559e83f2")
+	)
+	(hierarchical_label "THR2_PWM"
+		(shape bidirectional)
+		(at 170.18 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "39c910a8-34ec-5e88-9a3e-20696a7a08fb")
+	)
+	(label "EN"
+		(at 124.46 66.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6116ed74-f758-500d-9dbd-329295cd40d5")
+	)
+	(hierarchical_label "USB_DN"
+		(shape bidirectional)
+		(at 170.18 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d1682bd3-f229-5721-aced-0025f1d44757")
+	)
+	(hierarchical_label "USB_DP"
+		(shape bidirectional)
+		(at 170.18 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5cf07fc9-d9e3-5ba7-b6a0-4aa07d0472b0")
 	)
 	(label "EN"
 		(at 17.78 154.94 180)
@@ -3192,7 +3743,7 @@
 		)
 		(uuid "3c5ab38a-c8ff-53a0-bba2-db47b1cbd0c0")
 	)
-	(label "EXP_IO2"
+	(label "EXP_IO"
 		(at 149.86 162.56 180)
 		(effects
 			(font
@@ -3200,11 +3751,11 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "1a328bb6-db85-5eb1-a588-4baf8501c7a9")
+		(uuid "478e966d-3e53-5f6c-991c-d5ea620936fe")
 	)
 	(symbol
-		(lib_id "neohub:ESP32-C6-MINI-1-N4")
-		(at 147.32 101.6 0)
+		(lib_id "neohub:ESP32-S3-MINI-1-N8")
+		(at 147.32 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3212,32 +3763,23 @@
 		(dnp no)
 		(uuid "3be142c0-a591-5d0d-9967-2969822545f8")
 		(property "Reference" "U2"
-			(at 137.16 74.676 0)
+			(at 137.16 64.516 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "ESP32-C6-MINI-1-N4"
-			(at 147.32 120.65 0)
+		(property "Value" "ESP32-S3-MINI-1-N8"
+			(at 147.32 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "neohub:ESP32-C6-MINI-1"
-			(at 147.32 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2410301608_Espressif-Systems-ESP32-C6-MINI-1-N4_C5736265.pdf"
-			(at 147.32 101.6 0)
+		(property "Footprint" "neohub:ESP32-S3-MINI-1"
+			(at 147.32 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3245,8 +3787,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RF Module, ESP32-C6 SoC, Wi-Fi 802.11b/g/n/ax, Bluetooth, BLE, Zigbee, Thread, 32-bit, 3.3V, SMD, onboard antenna"
-			(at 147.32 101.6 0)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411121055_Espressif-Systems-ESP32-S3-MINI-1-N8_C2913206.pdf"
+			(at 147.32 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3254,8 +3796,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5736265"
-			(at 147.32 101.6 0)
+		(property "Description" "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna"
+			(at 147.32 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3263,8 +3805,17 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "ESP32-C6-MINI-1-N4"
-			(at 147.32 101.6 0)
+		(property "LCSC" "C2913206"
+			(at 147.32 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "ESP32-S3-MINI-1-N8"
+			(at 147.32 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3431,6 +3982,42 @@
 		(pin "53"
 			(uuid "9b7fb930-4d09-56c2-be05-a3c3369bfef1")
 		)
+		(pin "54"
+			(uuid "746d7df8-b1a3-5413-9dad-e4adca0019e2")
+		)
+		(pin "55"
+			(uuid "434d6887-51a9-56c8-8176-861e030683b9")
+		)
+		(pin "56"
+			(uuid "825dfcce-2f4d-521c-849a-395a6ab7e7e0")
+		)
+		(pin "57"
+			(uuid "1c90fc78-3c7c-5afc-8e90-05d823832454")
+		)
+		(pin "58"
+			(uuid "383cfe0a-644d-5db8-95b4-c126075fe458")
+		)
+		(pin "59"
+			(uuid "cd955540-9466-5d03-91da-b5ec34200ca1")
+		)
+		(pin "60"
+			(uuid "5d30e7ea-e26c-52ab-9273-379dc698e579")
+		)
+		(pin "61"
+			(uuid "d16c8a66-38df-52cf-82a0-0ae3cb7fd6d4")
+		)
+		(pin "62"
+			(uuid "adc1ab10-6898-5ab8-9042-383dc16a21dd")
+		)
+		(pin "63"
+			(uuid "a9d5deb0-091a-58c5-af60-8634ac314664")
+		)
+		(pin "64"
+			(uuid "a0079598-6aac-58dd-b265-d207e620d1b3")
+		)
+		(pin "65"
+			(uuid "1c3e79fe-d8e7-5f6a-8be3-14270db2f8b2")
+		)
 		(instances
 			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/99c7183e-8624-5e49-910a-c961f2f85dda"
@@ -3442,7 +4029,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 147.32 66.04 0)
+		(at 147.32 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3450,7 +4037,7 @@
 		(dnp no)
 		(uuid "b985c086-78a2-5ae8-978c-5752c8229827")
 		(property "Reference" "#PWR031"
-			(at 147.32 66.04 0)
+			(at 147.32 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3459,7 +4046,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 147.32 62.44 0)
+			(at 147.32 47.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3467,7 +4054,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 147.32 66.04 0)
+			(at 147.32 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3476,7 +4063,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 147.32 66.04 0)
+			(at 147.32 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3485,7 +4072,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 147.32 66.04 0)
+			(at 147.32 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3507,7 +4094,7 @@
 	)
 	(symbol
 		(lib_id "neohub:C")
-		(at 157.48 69.85 0)
+		(at 157.48 54.61 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3515,7 +4102,7 @@
 		(dnp no)
 		(uuid "4ca23b8a-dd72-5d18-8459-a1101cc14c1b")
 		(property "Reference" "C201"
-			(at 160.312 68.58 0)
+			(at 160.312 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3524,7 +4111,7 @@
 			)
 		)
 		(property "Value" "22u"
-			(at 160.312 71.12 0)
+			(at 160.312 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3533,7 +4120,7 @@
 			)
 		)
 		(property "Footprint" "neohub:C_0805_2012Metric"
-			(at 157.48 69.85 0)
+			(at 157.48 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3542,7 +4129,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 157.48 69.85 0)
+			(at 157.48 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3551,7 +4138,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 157.48 69.85 0)
+			(at 157.48 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3560,7 +4147,7 @@
 			)
 		)
 		(property "LCSC" "C45783"
-			(at 157.48 69.85 0)
+			(at 157.48 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3569,7 +4156,7 @@
 			)
 		)
 		(property "MPN" "CL21A226MAQNNNE"
-			(at 157.48 69.85 0)
+			(at 157.48 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3594,7 +4181,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 157.48 73.66 0)
+		(at 157.48 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3602,7 +4189,7 @@
 		(dnp no)
 		(uuid "f84a1d7f-c395-5a4c-9569-ce367e854843")
 		(property "Reference" "#PWR032"
-			(at 157.48 73.66 0)
+			(at 157.48 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3611,7 +4198,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 157.48 77.86 0)
+			(at 157.48 62.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3619,7 +4206,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 157.48 73.66 0)
+			(at 157.48 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3628,7 +4215,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 157.48 73.66 0)
+			(at 157.48 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3637,7 +4224,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 157.48 73.66 0)
+			(at 157.48 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3659,7 +4246,7 @@
 	)
 	(symbol
 		(lib_id "neohub:C")
-		(at 167.64 69.85 0)
+		(at 167.64 54.61 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3667,7 +4254,7 @@
 		(dnp no)
 		(uuid "89f48c8b-a2dc-5928-857e-e650a9be6564")
 		(property "Reference" "C202"
-			(at 170.472 68.58 0)
+			(at 170.472 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3676,7 +4263,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 170.472 71.12 0)
+			(at 170.472 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3685,7 +4272,7 @@
 			)
 		)
 		(property "Footprint" "neohub:C_0603_1608Metric"
-			(at 167.64 69.85 0)
+			(at 167.64 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3694,7 +4281,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 69.85 0)
+			(at 167.64 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3703,7 +4290,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 167.64 69.85 0)
+			(at 167.64 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3712,7 +4299,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 167.64 69.85 0)
+			(at 167.64 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3721,7 +4308,7 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R9BB104"
-			(at 167.64 69.85 0)
+			(at 167.64 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3746,7 +4333,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 167.64 73.66 0)
+		(at 167.64 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3754,7 +4341,7 @@
 		(dnp no)
 		(uuid "ab2de896-add1-5f04-a505-862923745125")
 		(property "Reference" "#PWR033"
-			(at 167.64 73.66 0)
+			(at 167.64 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3763,7 +4350,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 167.64 77.86 0)
+			(at 167.64 62.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3771,7 +4358,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 167.64 73.66 0)
+			(at 167.64 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3780,7 +4367,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 73.66 0)
+			(at 167.64 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3789,7 +4376,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 167.64 73.66 0)
+			(at 167.64 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3811,7 +4398,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 147.32 127 0)
+		(at 147.32 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3819,7 +4406,7 @@
 		(dnp no)
 		(uuid "f79bb79c-d334-583a-a5af-3a6fd344201b")
 		(property "Reference" "#PWR034"
-			(at 147.32 127 0)
+			(at 147.32 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3828,7 +4415,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 147.32 131.2 0)
+			(at 147.32 126.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3836,7 +4423,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 147.32 127 0)
+			(at 147.32 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3845,7 +4432,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 147.32 127 0)
+			(at 147.32 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3854,7 +4441,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 147.32 127 0)
+			(at 147.32 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
