@@ -1,9 +1,9 @@
 (export
 	(version "E")
 	(design
-		(source "/home/runner/work/neohub/neohub/neohub.kicad_sch")
-		(date "2026-12-15T22:12:11")
-		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
+		(source "C:\\Users\\Nathann\\ClawdDrive\\Electronique\\pas2throttle\\neohub.kicad_sch")
+		(date "2026-12-15T23:47:24")
+		(tool "Eeschema 10.0.0")
 		(sheet
 			(number "1")
 			(name "/")
@@ -4183,6 +4183,9 @@
 				(value "drivers.kicad_sch")
 			)
 			(property
+				(name "dnp")
+			)
+			(property
 				(name "ki_keywords")
 				(value "schottky diode")
 			)
@@ -4308,6 +4311,9 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
+			)
+			(property
+				(name "dnp")
 			)
 			(property
 				(name "ki_keywords")
@@ -9125,7 +9131,7 @@
 				(names "/Drivers/")
 				(tstamps "/057edea0-6f48-5c65-bfe4-2ada98228feb/")
 			)
-			(tstamps "b5d01588-38dd-50e2-b8ac-dfde1ef7902d" "641052d1-17c9-5757-8c62-e5cbd5e4e4c1"
+			(tstamps "641052d1-17c9-5757-8c62-e5cbd5e4e4c1" "b5d01588-38dd-50e2-b8ac-dfde1ef7902d"
 				"5283f409-3481-5050-8df1-42edbc4aeac8"
 			)
 			(units

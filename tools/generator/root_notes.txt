@@ -13,7 +13,8 @@ Power: from the 5V throttle supply of one or both drivers and/or USB-C, diode-OR
   Accessories (PAS, hall brakes, hall throttles) on +5V_SENS through a 1.1 A PTC: >= 500 mA available.
   Wi-Fi TX peaks reach ~350 mA: enable Wi-Fi only when VBUS_SENSE shows USB power.
 Display power: battery from driver L (JP9 0R) or driver R (JP10, bridge); key (power lock) to both drivers (JP11/JP12).
-Brakes: each lever pulls both drivers' brake wires low through a BAT54A, independently of the firmware.
+Brakes: the ESP32 reads both levers (IO13/IO14) and brakes each driver on its own (IO17/IO18, 2N7002).
+  BAT54A D306/D308 not fitted: fit them for a hardware path where either lever brakes both drivers.
 Ground: each driver ground goes through a 1.1 A PTC so a ground loop between the two drivers cannot use this board.
 Programming: USB-C to the ESP32-S3 native USB Serial/JTAG (IO19/IO20), Arduino IDE "ESP32S3 Dev Module",
   "USB CDC On Boot: Enabled". BOOT + RESET buttons for the ROM download mode fallback.

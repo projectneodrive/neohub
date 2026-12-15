@@ -259,16 +259,17 @@ part("U4", "Amplifier_Operational:LMV358", "LMV358IDR", FP["SOIC8"], {"8": "+5V"
      "C63813", "LMV358IDR", unit=3)
 C("C", "100n", "+5V")
 
-# brake output: the ESP32 pulls the driver's brake wire low through a 2N7002, and the brake levers on J6 / J7 pull
-# it low directly through a BAT54A (common anode on the brake wire): braking never depends on the firmware.
+# brake output: the ESP32 pulls each driver's brake wire low through its own 2N7002, so the firmware decides which
+# lever (J6 / J7, read on IO13 / IO14) brakes which driver.  The BAT54A (common anode on the brake wire, one cathode
+# per lever) is a not-fitted option: fitted, either lever brakes that driver in hardware, without the firmware.
 BRK_CELL = {}
 for ch, side in ((1, "L"), (2, "R")):
-    group("Brake out to driver %s: lever L or lever R (diodes) or ESP32 (2N7002) -> low-level brake" % side)
+    group("Brake out to driver %s: ESP32 (2N7002) -> low-level brake;  BAT54A not fitted (hardware lever path)" % side)
     n = "DRV%d_BRK" % ch
     BRK_CELL[ch] = dict(
         tvs=TVS("D", n),
         dio=part("D", "Diode:BAT54A", "BAT54A", FP["SOT23"], {"1": "BRK_L_IN", "2": "BRK_R_IN", "3": n},
-                 "C12743", "LBAT54ALT1G"),
+                 "C12743", "LBAT54ALT1G", dnp=True),
         q=NMOS("Q3%02d" % ch, "DRV%d_BRK_CMD" % ch, "GND", n),
         rg=R("R", "100k", "DRV%d_BRK_CMD" % ch, "GND"))
 

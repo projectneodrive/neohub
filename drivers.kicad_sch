@@ -3542,7 +3542,7 @@
 		)
 		(uuid "552d6f3d-0fc5-5e93-88a2-a599972149e1")
 	)
-	(text "BRAKE OUT  (lever L or lever R or ESP32 -> brake wire low)"
+	(text "BRAKE OUT  (ESP32 -> brake wire low;  BAT54A DNP: lever path option)"
 		(exclude_from_sim no)
 		(at 12.7 104.14 0)
 		(effects
@@ -3551,7 +3551,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9ab48ab5-ccdd-5c92-b67c-33fa2bd84770")
+		(uuid "5269e733-7590-5fb1-b460-3a14156e5a01")
 	)
 	(text "S1..S4: serial / aux lines (any function, set in firmware)"
 		(exclude_from_sim no)
@@ -3609,7 +3609,7 @@
 		)
 		(uuid "376a4437-7603-5728-a9df-993fc0d0ea2d")
 	)
-	(text "BRAKE OUT  (lever L or lever R or ESP32 -> brake wire low)"
+	(text "BRAKE OUT  (ESP32 -> brake wire low;  BAT54A DNP: lever path option)"
 		(exclude_from_sim no)
 		(at 152.4 104.14 0)
 		(effects
@@ -3618,7 +3618,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "41228569-e50c-52d3-a139-b31dd8deaa49")
+		(uuid "fe361ed5-738b-506f-bc17-c60e831585fc")
 	)
 	(text "S1..S4: serial / aux lines (any function, set in firmware)"
 		(exclude_from_sim no)
@@ -3689,7 +3689,7 @@
 		)
 		(uuid "75d35dd1-6b5e-53f9-baf4-49be406db26f")
 	)
-	(text "The rider's controls (PAS, brakes, throttles, joystick) stay on their own terminals.\nThe ESP32 sits between the display and the two drivers:\n  - display <-> ESP32 <-> driver L / driver R on three UARTs (any S line,\n    TX / RX order set in firmware: no cable has to be re-pinned),\n  - throttle: PWM -> 2nd-order RC 159 Hz -> LMV358 x1.5 -> 0..4.5 V,\n    10k pull-down: 0 V while the ESP32 boots,\n  - brake: the levers pull both brake wires low through the BAT54A,\n    independently of the firmware; the ESP32 can add a brake (2N7002).\nS line: 2N7002 with the gate on +3V3 = bidirectional 3.3 V <-> 5 V shifter.\n  4k7 pull-up to the 5 V of that cable, 10k to +3V3 on the ESP32 side,\n  SMF6.0A at the terminal.  TX, RX (up to ~50 kbaud), input, or open-drain\n  pull-low (speed limit, reverse, cruise ...).\n!! BAT and KEY carry battery voltage (up to 100 V): never wire them to\n!! another pin.  Pot or coat the board (60 V clearance on the outer layers)."
+	(text "The rider's controls (PAS, brakes, throttles, joystick) stay on their own terminals.\nThe ESP32 sits between the display and the two drivers:\n  - display <-> ESP32 <-> driver L / driver R on three UARTs (any S line,\n    TX / RX order set in firmware: no cable has to be re-pinned),\n  - throttle: PWM -> 2nd-order RC 159 Hz -> LMV358 x1.5 -> 0..4.5 V,\n    10k pull-down: 0 V while the ESP32 boots,\n  - brake: the ESP32 reads both levers and pulls each driver's brake wire\n    low through its own 2N7002 (any lever -> any driver, set in firmware).\n    Fit the BAT54A (DNP) for a hardware path: either lever -> that driver.\nS line: 2N7002 with the gate on +3V3 = bidirectional 3.3 V <-> 5 V shifter.\n  4k7 pull-up to the 5 V of that cable, 10k to +3V3 on the ESP32 side,\n  SMF6.0A at the terminal.  TX, RX (up to ~50 kbaud), input, or open-drain\n  pull-low (speed limit, reverse, cruise ...).\n!! BAT and KEY carry battery voltage (up to 100 V): never wire them to\n!! another pin.  Pot or coat the board (60 V clearance on the outer layers)."
 		(exclude_from_sim no)
 		(at 292.1 210.82 0)
 		(effects
@@ -8718,7 +8718,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "99813875-2727-58e8-86a3-3677b308f05f")
 		(property "Reference" "D306"
 			(at 50.8 109.22 0)
@@ -13389,7 +13389,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "a2acc787-e209-5138-bc33-0366a746a3fa")
 		(property "Reference" "D308"
 			(at 190.5 109.22 0)

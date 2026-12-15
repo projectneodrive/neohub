@@ -74,7 +74,7 @@ board can go in a case filled with potting resin.
 | J11 | DISPLAY | BAT, KEY, GND, S1, S2, S3 | Display, 6 wires in Bafang display order |
 | J3 | PAS | 5V, GND, A, B | 3-wire PAS: leave B open. 4-wire (quadrature) PAS: A + B. |
 | J4 / J5 | THROTTLE_A / _B | 5V, GND, SIG | Hall throttle, joystick X / Y or potentiometer, 0–5 V |
-| J6 / J7 | BRAKE_L / _R | 5V, GND, SIG | Brake switch to GND or 3-wire hall brake sensor. Either lever brakes **both** drivers in hardware. |
+| J6 / J7 | BRAKE_L / _R | 5V, GND, SIG | Brake switch to GND or 3-wire hall brake sensor. Read by the ESP32; the firmware decides which driver(s) each lever brakes. |
 | J8 | USB-C (vertical) | – | Programming, debug and 5V from a charger or PC. Plugged from above, lid open. |
 | J9 | EXP (not fitted) | 3V3, U0TXD, U0RXD, IO21, GND | 2.54 mm header |
 
@@ -129,11 +129,7 @@ on any free S line, and the firmware decides what it is.
 - **5V / GND:** the driver's throttle supply powers the board through the 5V diode-OR. GND reaches board ground
   through a 1.1 A PTC per driver, so a ground loop between the two controllers cannot flow through the board.
 - **THR:** throttle output, 0 to about 4.5 V from the PWM → RC → op-amp chain.
-- **BRK:** low-level brake output. The driver pulls this wire up; the board pulls it low in two ways:
-  - **hardware path:** the J6 and J7 brake levers pull both drivers' BRK low through a BAT54A (one per driver), so
-    braking never depends on the firmware;
-  - **firmware path:** a 2N7002 (Q301 for L, Q302 for R) on IO17 / IO18, with a 100k pull-down that keeps it off
-    during boot.
+- **BRK:** low-level brake output, see [Brake logic](#brake-logic).
 - **BAT:** battery voltage of that driver. A 330k / 10k divider feeds the ADC (100 V → 2.94 V), so the firmware sees
   each pack. It also feeds the display (see below).
 - **S1 … S4 (driver), S1 … S3 (display): universal 5 V lines.** Each has an SMF6.0A TVS, a 4k7 pull-up to that
@@ -151,8 +147,35 @@ separate nets: **every byte goes through the ESP32**, there is no direct path. T
 - **Gateway:** the display talks only to the ESP32; the ESP32 talks to each driver on its own S lines and merges
   both drivers' replies (speed, current, errors) into one display frame.
 
-The display therefore only works while the firmware runs. Without it, a rider still has throttle-off and the
-hardware brake path, but no display.
+The display therefore only works while the firmware runs.
+
+### Brake logic
+
+```
+ lever L (J6) ── protection ── IO13 ─┐                ┌─ IO17 ── 2N7002 Q301 ── BRK driver L (J1 pin 9)
+                                     ├─ firmware ─────┤
+ lever R (J7) ── protection ── IO14 ─┘                └─ IO18 ── 2N7002 Q302 ── BRK driver R (J2 pin 9)
+
+ option (not fitted): D306 / D308 BAT54A, lever L or lever R ──|<── BRK of that driver
+```
+
+- **Input:** each lever (switch to GND or 3-wire hall sensor) is pulled up to 5V by 2k2 and reaches the ESP32 through
+  the 10k / 20k divider and filter: IO13 reads lever L, IO14 lever R. Low = braking.
+- **Output:** a driver's brake input is a low-level brake: the controller pulls its BRK wire up (to 5 V) and brakes
+  when it is pulled to GND. The board pulls it low with one 2N7002 per driver: IO17 high brakes driver L, IO18 high
+  brakes driver R. A 100k pull-down holds each gate low, so a driver is not braked while the ESP32 boots.
+- **Mapping in firmware:** any lever can brake any driver. For example: both levers brake both motors (safest),
+  lever L brakes motor L only (differential braking, torque vectoring), or braking also cuts the throttle output
+  and a regen request over the serial lines.
+- **Firmware must run.** With the diodes not fitted, a lever only brakes a driver through the ESP32. If the ESP32 is
+  in reset or unpowered, the throttle outputs fall to 0 V (10k pull-downs), so the motors coast, but no brake signal
+  reaches the drivers. If the firmware hangs, the throttle PWM may keep its last value: enable the task watchdog,
+  and read the levers in a fast loop or interrupt.
+- **Hardware option, D306 / D308 (BAT54A, not fitted):** each is a dual Schottky with the common anode on that
+  driver's BRK wire and one cathode on each lever line. Fitted, either lever pulls that driver's BRK low directly
+  (about 0.4 V), whatever the firmware does. Fit both for the old "any lever brakes both drivers" behaviour; the
+  firmware can still add braking but can no longer hold off a lever. To give one lever to one driver in hardware,
+  fit the diode with the other lever's cathode pin lifted (pin 1 = lever L, pin 2 = lever R).
 
 The ESP32-S3 has 3 hardware UARTs, and the GPIO matrix can put any of them on any S line. A third bus (two drivers +
 display = 3 RX/TX pairs) uses UART0 remapped away from the EXP header. At 1200 baud a software UART or the RMT

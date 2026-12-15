@@ -70,7 +70,7 @@ def inputs():
             sh.w(con.p(2), P(16, yc - 1))
             gnd_g(sh, 16, yc - 1, r=90)
             start = con.p(3)
-            if j in ("J6", "J7"):   # the lever also pulls the drivers' brake wires (Drivers sheet)
+            if j in ("J6", "J7"):   # to the optional (DNP) hardware brake diodes on the Drivers sheet
                 sh.w(P(17, yc), P(17, yc + 2))
                 sh.hl(sig + "_IN", P(17, yc + 2), 180, "output")
             if j == "J3":
@@ -223,7 +223,7 @@ def drivers():
         sh.w(o.p(2), t.p(1), P(x0 + 46, yc + 1))
         sh.label("THR%d_OUT" % ch, P(x0 + 46, yc + 1))
         # brake out
-        sh.T("BRAKE OUT  (lever L or lever R or ESP32 -> brake wire low)", x0, 41)
+        sh.T("BRAKE OUT  (ESP32 -> brake wire low;  BAT54A DNP: lever path option)", x0, 41)
         brk_cell(sh, ch, x0 + 6, 48)
         # serial / aux lines
         sh.T("S1..S4: serial / aux lines (any function, set in firmware)", x0, 56.5)
@@ -269,8 +269,9 @@ def drivers():
          "    TX / RX order set in firmware: no cable has to be re-pinned),\n"
          "  - throttle: PWM -> 2nd-order RC 159 Hz -> LMV358 x1.5 -> 0..4.5 V,\n"
          "    10k pull-down: 0 V while the ESP32 boots,\n"
-         "  - brake: the levers pull both brake wires low through the BAT54A,\n"
-         "    independently of the firmware; the ESP32 can add a brake (2N7002).\n"
+         "  - brake: the ESP32 reads both levers and pulls each driver's brake wire\n"
+         "    low through its own 2N7002 (any lever -> any driver, set in firmware).\n"
+         "    Fit the BAT54A (DNP) for a hardware path: either lever -> that driver.\n"
          "S line: 2N7002 with the gate on +3V3 = bidirectional 3.3 V <-> 5 V shifter.\n"
          "  4k7 pull-up to the 5 V of that cable, 10k to +3V3 on the ESP32 side,\n"
          "  SMF6.0A at the terminal.  TX, RX (up to ~50 kbaud), input, or open-drain\n"
