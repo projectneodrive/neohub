@@ -1264,6 +1264,204 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "pas2throttle:SolderJumper_2_Bridged"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SolderJumper_2_Bridged"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "solder jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C21189"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "MPN" "0603WAF0000T5E"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SolderJumper_2_Bridged_0_1"
+				(rectangle
+					(start -0.508 0.508)
+					(end 0.508 -0.508)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.254 1.016)
+						(xy -0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.254 -1.016)
+					(mid -1.2656 0)
+					(end -0.254 1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start 0.254 1.016)
+					(mid 1.2656 0)
+					(end 0.254 -1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 1.016)
+						(xy 0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Bridged_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
@@ -1683,69 +1881,69 @@
 	)
 	(text "IO18  PAS signal (3-wire) / PAS channel A (4-wire)"
 		(exclude_from_sim no)
-		(at 137.16 28.956 0)
+		(at 142.24 28.956 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "1c802a0d-de03-505a-8237-2a8d56b4465c")
+		(uuid "b425fa69-8d3f-554e-8c7e-abe7a14dc097")
 	)
 	(text "IO19  PAS channel B (4-wire only, open on 3-wire PAS)"
 		(exclude_from_sim no)
-		(at 137.16 51.816 0)
+		(at 142.24 51.816 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "ad69e088-42a7-5725-87a4-b19b10578e8d")
+		(uuid "4f32e458-951a-5580-9806-0d24d69b3772")
 	)
 	(text "IO20  brake lever L (switch to GND or 3-wire hall)"
 		(exclude_from_sim no)
-		(at 137.16 74.676 0)
+		(at 142.24 74.676 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "3f49cbae-9e9f-589f-800c-a19e3d961ac2")
+		(uuid "de2777c3-56c4-52ab-85c8-cec84bd85730")
 	)
 	(text "IO21  brake lever R (switch to GND or 3-wire hall)"
 		(exclude_from_sim no)
-		(at 137.16 97.536 0)
+		(at 142.24 97.536 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "6bc2eff4-823d-5f47-8fa6-c1981cce945e")
+		(uuid "169720f1-90d1-54c2-8c0a-8d5534cb0c3d")
 	)
 	(text "IO0   throttle A / joystick X / potentiometer"
 		(exclude_from_sim no)
-		(at 137.16 120.396 0)
+		(at 142.24 120.396 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "823cb030-6f1e-52f0-99c8-9eebf6a73897")
+		(uuid "9e932f80-7655-5731-a30a-4eaf3eedd94b")
 	)
 	(text "IO1   throttle B / joystick Y / potentiometer"
 		(exclude_from_sim no)
-		(at 137.16 143.256 0)
+		(at 142.24 143.256 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "bfec7a05-dd47-54ce-82d4-4042a6833f20")
+		(uuid "3ddba4a2-54cb-5608-afd6-073544b1f920")
 	)
 	(text "Why this cell (same as the VELION mainboard inputs, adapted to 5V accessories)"
 		(exclude_from_sim no)
@@ -1759,7 +1957,7 @@
 		)
 		(uuid "58d8bcf3-f549-51bf-a28f-05677628f9cf")
 	)
-	(text "SMF6.0A TVS right at the screw terminal: clamps ESD / harness transients before anything else.\nDigital (PAS, brakes): 2k2 pull-up to fused +5V_SENS -> works with open-collector hall sensors and plain switches to GND.\n   10k / 20k divider: 5V -> 3.33V at the pin.  RC: Rth = 10k || 20k = 6k7, C = 10nF -> fc = 1/(2pi Rth C) = 2.4 kHz (PAS < 100 Hz).\nAnalog (throttles, joystick, pot): 10k / 15k divider: 5V -> 3.0V full scale (hall throttle 0.8..4.2V -> 0.5..2.5V).\n   RC: Rth = 10k || 15k = 6k, C = 100nF -> fc = 265 Hz.  Open input reads 0 V (pull-down) = throttle closed.\n1N4148W to +3V3: last-resort clamp, the 10k series resistor limits the fault current to < 2 mA even at 24 V.\n+5V_SENS is the fused sensor supply (1.1 A PTC on the Power sheet): >= 500 mA for PAS + hall brakes + throttles."
+	(text "SMF6.0A TVS right at the screw terminal: clamps ESD / harness transients before anything else.\nDigital (PAS, brakes): 2k2 pull-up to fused +5V_SENS -> works with open-collector hall sensors and plain switches to GND.\n   10k / 20k divider: 5V -> 3.33V at the pin.  RC: Rth = 10k || 20k = 6k7, C = 10nF -> fc = 1/(2pi Rth C) = 2.4 kHz (PAS < 100 Hz).\nAnalog (throttles, joystick, pot): 10k / 15k divider: 5V -> 3.0V full scale (hall throttle 0.8..4.2V -> 0.5..2.5V).\n   RC: Rth = 10k || 15k = 6k, C = 100nF -> fc = 265 Hz.  Open input reads 0 V (pull-down) = throttle closed.\n1N4148W to +3V3: last-resort clamp, the 10k series resistor limits the fault current to < 2 mA even at 24 V.\n+5V_SENS is the fused sensor supply (1.1 A PTC on the Power sheet): >= 500 mA for PAS + hall brakes + throttles.\nJP1..JP6 (0R, fitted): unsolder one to free its ESP32 pin from that input (e.g. to reuse the pin on the EXP header)."
 		(exclude_from_sim no)
 		(at 12.7 170.18 0)
 		(effects
@@ -2624,25 +2822,25 @@
 	)
 	(hierarchical_label "PAS_A"
 		(shape output)
-		(at 116.84 30.48 0)
+		(at 127 30.48 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "186a6e96-ff67-5af7-8951-0ee00ed9084c")
+		(uuid "1d9ab66f-3482-5eb8-b8cd-59cc36d1c939")
 	)
 	(hierarchical_label "PAS_B"
 		(shape output)
-		(at 116.84 53.34 0)
+		(at 127 53.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "06b5d9e9-1fb6-54ed-b84c-ad87942e2d37")
+		(uuid "cdf4d621-78ef-5280-b4f5-1a1f47a6c00e")
 	)
 	(hierarchical_label "BRK_L_IN"
 		(shape passive)
@@ -2657,14 +2855,14 @@
 	)
 	(hierarchical_label "BRK_L"
 		(shape output)
-		(at 116.84 76.2 0)
+		(at 127 76.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "e3a5b074-9dc4-570c-ae27-32c1de9cc432")
+		(uuid "a8bdd773-acb9-58fc-9338-6ee5d323497d")
 	)
 	(hierarchical_label "BRK_R_IN"
 		(shape passive)
@@ -2679,14 +2877,14 @@
 	)
 	(hierarchical_label "BRK_R"
 		(shape output)
-		(at 116.84 99.06 0)
+		(at 127 99.06 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "4debf4ad-cb14-55bf-a3ee-2b533b986ac8")
+		(uuid "129d276a-141b-5fe9-9c31-aa4d6cee12e0")
 	)
 	(hierarchical_label "AN1_IN"
 		(shape passive)
@@ -2701,14 +2899,14 @@
 	)
 	(hierarchical_label "AN1"
 		(shape output)
-		(at 116.84 121.92 0)
+		(at 127 121.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "9ce539fe-9073-5115-bafc-7ec43d6aae88")
+		(uuid "bb88329b-cd0c-584a-8170-869300a0e054")
 	)
 	(hierarchical_label "AN2_IN"
 		(shape passive)
@@ -2723,14 +2921,14 @@
 	)
 	(hierarchical_label "AN2"
 		(shape output)
-		(at 116.84 144.78 0)
+		(at 127 144.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "344836be-5cba-553c-970b-23847d73a425")
+		(uuid "c61afbdf-9e86-5c2a-88e2-2c71a58337a1")
 	)
 	(symbol
 		(lib_id "pas2throttle:DB125-3.5-4P")
@@ -3803,6 +4001,91 @@
 		)
 	)
 	(symbol
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(at 121.92 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "66bf6d36-d019-545a-a087-1f38bcc18e09")
+		(property "Reference" "JP1"
+			(at 121.92 28.464 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 121.92 33.496 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+			(at 121.92 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
+			(at 121.92 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 121.92 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 121.92 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 121.92 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bbd92cad-7566-5867-852c-e40a8226b2ef")
+		)
+		(pin "2"
+			(uuid "fb9a55c6-37fa-53aa-a855-3d1907da543f")
+		)
+		(instances
+			(project "pas2throttle"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/dcc2f332-fcc5-530b-b9a2-8021a1726f11"
+					(reference "JP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "pas2throttle:SMF6.0A")
 		(at 45.72 57.15 270)
 		(unit 1)
@@ -4642,6 +4925,91 @@
 			(project "pas2throttle"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/dcc2f332-fcc5-530b-b9a2-8021a1726f11"
 					(reference "#PWR069")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(at 121.92 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "af53457a-7474-5adb-a332-0eb9faf165c3")
+		(property "Reference" "JP2"
+			(at 121.92 51.324 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 121.92 56.356 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+			(at 121.92 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
+			(at 121.92 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 121.92 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 121.92 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 121.92 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0a1d5339-f723-5aa1-92a2-4471fa1be4f1")
+		)
+		(pin "2"
+			(uuid "bccbd155-55e4-5e8d-83d8-53c735e9fc4f")
+		)
+		(instances
+			(project "pas2throttle"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/dcc2f332-fcc5-530b-b9a2-8021a1726f11"
+					(reference "JP2")
 					(unit 1)
 				)
 			)
@@ -5715,6 +6083,91 @@
 		)
 	)
 	(symbol
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(at 121.92 76.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e048904a-10b3-55ac-88c3-f7fd19ac98ec")
+		(property "Reference" "JP3"
+			(at 121.92 74.184 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 121.92 79.216 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+			(at 121.92 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
+			(at 121.92 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 121.92 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 121.92 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 121.92 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0581a2e8-c4ac-52af-84f1-c7c1a97fcc58")
+		)
+		(pin "2"
+			(uuid "85676608-2f3c-5522-a45b-1ca9eb1c0f87")
+		)
+		(instances
+			(project "pas2throttle"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/dcc2f332-fcc5-530b-b9a2-8021a1726f11"
+					(reference "JP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "pas2throttle:DB125-3.5-3P")
 		(at 30.48 96.52 0)
 		(mirror y)
@@ -6782,6 +7235,91 @@
 		)
 	)
 	(symbol
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(at 121.92 99.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "117bdff5-eb7e-5486-8b58-7b3574f721ba")
+		(property "Reference" "JP4"
+			(at 121.92 97.044 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 121.92 102.076 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+			(at 121.92 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
+			(at 121.92 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 121.92 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 121.92 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 121.92 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "747243a9-bfdb-5cd7-8e31-0f61463487b6")
+		)
+		(pin "2"
+			(uuid "80f599d9-ef59-5b52-bce9-7228eb36b8ad")
+		)
+		(instances
+			(project "pas2throttle"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/dcc2f332-fcc5-530b-b9a2-8021a1726f11"
+					(reference "JP4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "pas2throttle:DB125-3.5-3P")
 		(at 30.48 119.38 0)
 		(mirror y)
@@ -7697,6 +8235,91 @@
 		)
 	)
 	(symbol
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(at 121.92 121.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b9c4770c-d6ec-5bae-92f2-673db6441440")
+		(property "Reference" "JP5"
+			(at 121.92 119.904 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 121.92 124.936 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+			(at 121.92 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
+			(at 121.92 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 121.92 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 121.92 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 121.92 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "aa804fb6-961b-54c6-b772-f2013284cbe4")
+		)
+		(pin "2"
+			(uuid "1255c479-662e-52a3-88f1-6ca385a235ec")
+		)
+		(instances
+			(project "pas2throttle"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/dcc2f332-fcc5-530b-b9a2-8021a1726f11"
+					(reference "JP5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "pas2throttle:DB125-3.5-3P")
 		(at 30.48 142.24 0)
 		(mirror y)
@@ -8606,6 +9229,91 @@
 			(project "pas2throttle"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/dcc2f332-fcc5-530b-b9a2-8021a1726f11"
 					(reference "#PWR095")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(at 121.92 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f69de734-e9e6-50e8-9fc0-f20c87a4ff67")
+		(property "Reference" "JP6"
+			(at 121.92 142.764 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 121.92 147.796 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+			(at 121.92 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
+			(at 121.92 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 121.92 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 121.92 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 121.92 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6e2987b4-4d3a-538a-a49d-4f6dcc6431dd")
+		)
+		(pin "2"
+			(uuid "4fd644fa-ca34-5aa7-9f01-aaca5a6be3d3")
+		)
+		(instances
+			(project "pas2throttle"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/dcc2f332-fcc5-530b-b9a2-8021a1726f11"
+					(reference "JP6")
 					(unit 1)
 				)
 			)

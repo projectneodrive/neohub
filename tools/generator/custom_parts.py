@@ -85,7 +85,7 @@ def usb_c_vertical():
     for x in (-2.4, 2.4):
         for y in (-2.15, 2.15):
             L.append('\t(pad "SH" thru_hole oval (at %g %g) (size 1.35 1.1) (drill oval 0.85 0.6) '
-                     '(layers "*.Cu" "*.Mask"))' % (x, y))
+                     '(layers "*.Cu" "*.Mask") (zone_connect 2))' % (x, y))   # solid to the GND pour
     L.append('\t(pad "" np_thru_hole circle (at -3.75 0) (size 0.52 0.52) (drill 0.52) (layers "*.Cu" "*.Mask") (clearance 0.35))')
     L.append('\t(pad "" np_thru_hole oval (at 3.75 0) (size 0.72 0.52) (drill oval 0.72 0.52) (layers "*.Cu" "*.Mask") (clearance 0.35))')
 
@@ -112,22 +112,32 @@ def usb_c_vertical():
 
 
 def solder_jumper():
-    """2-pad open solder jumper for the splitter matrix (placed on the bottom side): 1.0 x 0.8 mm pads, 0.5 mm gap,
-    no paste (bridged by hand), no 3D model, excluded from BOM and placement files."""
-    name = "SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
-    pads = "\n".join('\t(pad "%d" smd rect (at 0 %g) (size 1.0 0.8) (layers "F.Cu" "F.Mask"))' % (n, y)
-                     for n, y in ((1, -0.65), (2, 0.65)))
-    txt = ('(footprint "%s"\n\t(version 20241229)\n\t(generator "pcbnew")\n\t(generator_version "9.0")\n\t(layer "F.Cu")\n'
-           '\t(descr "Solder jumper, 2 pads, open, 1.0x0.8 mm pads, 0.5 mm gap (splitter matrix)")\n'
-           '\t(tags "solder jumper open")\n'
-           '\t(property "Reference" "REF**" (at 0 -1.8 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))\n'
-           '\t(property "Value" "%s" (at 0 1.8 0) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.08))))\n'
-           '\t(attr smd exclude_from_pos_files exclude_from_bom)\n'
-           '\t(fp_rect (start -0.5 -1.05) (end 0.5 1.05) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))\n'
-           '\t(fp_rect (start -0.75 -1.3) (end 0.75 1.3) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n'
-           '%s\n)\n' % (name, name, pads))
+    """Open jumper with exactly the pads of KiCad's R_0603_1608Metric_Pad0.98x0.95mm_HandSolder (0.85 mm gap): bridge it
+    with solder, or fit a 0603 0R.  No 3D model, excluded from BOM and placement files (nothing is fitted)."""
+    import os, re
+    ki = os.environ.get("KICAD_SHARE", "C:/Program Files/KiCad/10.0/share/kicad")
+    src = open(ki + "/footprints/Resistor_SMD.pretty/R_0603_1608Metric_Pad0.98x0.95mm_HandSolder.kicad_mod",
+               encoding="utf-8").read()
+    name = "SolderJumper_0603_HandSolder_Open"
+    txt = src.replace('(footprint "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"', '(footprint "%s"' % name, 1)
+    txt = re.sub(r'\(descr "[^"]*"\)', '(descr "Open solder jumper on 0603 hand-solder resistor pads (0.85 mm gap): '
+                 'bridge with solder or fit a 0603 0R")', txt, 1)
+    txt = re.sub(r'\(property "Value" "[^"]*"', '(property "Value" "%s"' % name, txt, 1)
+    txt = re.sub(r'\(attr smd\)', '(attr smd exclude_from_pos_files exclude_from_bom)', txt, 1)
+    k = txt.index("\t(model ")
+    depth, e = 0, k + 1
+    while True:
+        c = txt[e]
+        depth += c == "("
+        depth -= c == ")"
+        e += 1
+        if depth == 0:
+            break
+    txt = txt[:k] + txt[e:].lstrip("\n")
+    txt = txt.replace('(layers "F.Cu" "F.Mask" "F.Paste")', '(layers "F.Cu" "F.Mask")')   # no paste: nothing fitted
+    assert "exclude_from_bom" in txt and "(model" not in txt
     return name, txt, None
 
 
 CUSTOM = {"USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical": usb_c_vertical,
-          "SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical": solder_jumper}
+          "SolderJumper_0603_HandSolder_Open": solder_jumper}

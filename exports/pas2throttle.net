@@ -1,9 +1,9 @@
 (export
 	(version "E")
 	(design
-		(source "/home/runner/work/pas2throttle/pas2throttle/pas2throttle.kicad_sch")
-		(date "2026-12-15T16:43:02")
-		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
+		(source "C:\\Users\\Nathann\\ClawdDrive\\Electronique\\pas2throttle\\pas2throttle.kicad_sch")
+		(date "2026-12-15T18:56:11")
+		(tool "Eeschema 10.0.0")
 		(sheet
 			(number "1")
 			(name "/")
@@ -1452,16 +1452,19 @@
 							(num "SH")
 						)
 						(pin
+							(num "A1")
+						)
+						(pin
+							(num "A12")
+						)
+						(pin
 							(num "B1")
 						)
 						(pin
 							(num "B12")
 						)
 						(pin
-							(num "A1")
-						)
-						(pin
-							(num "A12")
+							(num "A4")
 						)
 						(pin
 							(num "A9")
@@ -1471,9 +1474,6 @@
 						)
 						(pin
 							(num "B9")
-						)
-						(pin
-							(num "A4")
 						)
 						(pin
 							(num "A5")
@@ -3297,6 +3297,39 @@
 							(num "3")
 						)
 						(pin
+							(num "2")
+						)
+						(pin
+							(num "48")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "49")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "50")
+						)
+						(pin
+							(num "51")
+						)
+						(pin
+							(num "52")
+						)
+						(pin
+							(num "53")
+						)
+						(pin
+							(num "47")
+						)
+						(pin
 							(num "36")
 						)
 						(pin
@@ -3315,9 +3348,6 @@
 							(num "41")
 						)
 						(pin
-							(num "47")
-						)
-						(pin
 							(num "42")
 						)
 						(pin
@@ -3331,36 +3361,6 @@
 						)
 						(pin
 							(num "46")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "48")
-						)
-						(pin
-							(num "49")
-						)
-						(pin
-							(num "50")
-						)
-						(pin
-							(num "51")
-						)
-						(pin
-							(num "52")
-						)
-						(pin
-							(num "53")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
-							(num "14")
 						)
 						(pin
 							(num "4")
@@ -4224,6 +4224,130 @@
 			)
 		)
 		(comp
+			(ref "JP7")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			(fields
+				(field
+					(name "LCSC") "C21189")
+				(field
+					(name "MPN") "0603WAF0000T5E")
+				(field
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(libsource
+				(lib "pas2throttle")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Drivers")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drivers.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(sheetpath
+				(names "/Drivers/")
+				(tstamps "/057edea0-6f48-5c65-bfe4-2ada98228feb/")
+			)
+			(tstamps "1d3aa87e-dbff-553c-9ca9-26860e0cbf9c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP8")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			(fields
+				(field
+					(name "LCSC") "C21189")
+				(field
+					(name "MPN") "0603WAF0000T5E")
+				(field
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(libsource
+				(lib "pas2throttle")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Drivers")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drivers.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(sheetpath
+				(names "/Drivers/")
+				(tstamps "/057edea0-6f48-5c65-bfe4-2ada98228feb/")
+			)
+			(tstamps "8020bd9b-83f9-51c5-905e-f79b41ed4db0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "R301")
 			(value "10k")
 			(footprint "pas2throttle:R_0603_1608Metric")
@@ -5014,7 +5138,7 @@
 				(names "/Drivers/")
 				(tstamps "/057edea0-6f48-5c65-bfe4-2ada98228feb/")
 			)
-			(tstamps "b5d01588-38dd-50e2-b8ac-dfde1ef7902d" "641052d1-17c9-5757-8c62-e5cbd5e4e4c1"
+			(tstamps "641052d1-17c9-5757-8c62-e5cbd5e4e4c1" "b5d01588-38dd-50e2-b8ac-dfde1ef7902d"
 				"5283f409-3481-5050-8df1-42edbc4aeac8"
 			)
 			(units
@@ -6498,6 +6622,378 @@
 						)
 						(pin
 							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP1")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			(fields
+				(field
+					(name "LCSC") "C21189")
+				(field
+					(name "MPN") "0603WAF0000T5E")
+				(field
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(libsource
+				(lib "pas2throttle")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Inputs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "inputs.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(sheetpath
+				(names "/Inputs/")
+				(tstamps "/dcc2f332-fcc5-530b-b9a2-8021a1726f11/")
+			)
+			(tstamps "66bf6d36-d019-545a-a087-1f38bcc18e09")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP2")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			(fields
+				(field
+					(name "LCSC") "C21189")
+				(field
+					(name "MPN") "0603WAF0000T5E")
+				(field
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(libsource
+				(lib "pas2throttle")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Inputs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "inputs.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(sheetpath
+				(names "/Inputs/")
+				(tstamps "/dcc2f332-fcc5-530b-b9a2-8021a1726f11/")
+			)
+			(tstamps "af53457a-7474-5adb-a332-0eb9faf165c3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP3")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			(fields
+				(field
+					(name "LCSC") "C21189")
+				(field
+					(name "MPN") "0603WAF0000T5E")
+				(field
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(libsource
+				(lib "pas2throttle")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Inputs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "inputs.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(sheetpath
+				(names "/Inputs/")
+				(tstamps "/dcc2f332-fcc5-530b-b9a2-8021a1726f11/")
+			)
+			(tstamps "e048904a-10b3-55ac-88c3-f7fd19ac98ec")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP4")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			(fields
+				(field
+					(name "LCSC") "C21189")
+				(field
+					(name "MPN") "0603WAF0000T5E")
+				(field
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(libsource
+				(lib "pas2throttle")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Inputs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "inputs.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(sheetpath
+				(names "/Inputs/")
+				(tstamps "/dcc2f332-fcc5-530b-b9a2-8021a1726f11/")
+			)
+			(tstamps "117bdff5-eb7e-5486-8b58-7b3574f721ba")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP5")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			(fields
+				(field
+					(name "LCSC") "C21189")
+				(field
+					(name "MPN") "0603WAF0000T5E")
+				(field
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(libsource
+				(lib "pas2throttle")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Inputs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "inputs.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(sheetpath
+				(names "/Inputs/")
+				(tstamps "/dcc2f332-fcc5-530b-b9a2-8021a1726f11/")
+			)
+			(tstamps "b9c4770c-d6ec-5bae-92f2-673db6441440")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP6")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			(fields
+				(field
+					(name "LCSC") "C21189")
+				(field
+					(name "MPN") "0603WAF0000T5E")
+				(field
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(libsource
+				(lib "pas2throttle")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "Inputs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "inputs.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(sheetpath
+				(names "/Inputs/")
+				(tstamps "/dcc2f332-fcc5-530b-b9a2-8021a1726f11/")
+			)
+			(tstamps "f69de734-e9e6-50e8-9fc0-f20c87a4ff67")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
 						)
 					)
 				)
@@ -8402,21 +8898,21 @@
 		(comp
 			(ref "JP101")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -8458,21 +8954,21 @@
 		(comp
 			(ref "JP102")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -8514,21 +9010,21 @@
 		(comp
 			(ref "JP103")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -8570,21 +9066,21 @@
 		(comp
 			(ref "JP104")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -8626,21 +9122,21 @@
 		(comp
 			(ref "JP105")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -8682,21 +9178,21 @@
 		(comp
 			(ref "JP106")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -8738,21 +9234,21 @@
 		(comp
 			(ref "JP107")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -8794,21 +9290,21 @@
 		(comp
 			(ref "JP108")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -8850,21 +9346,21 @@
 		(comp
 			(ref "JP109")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -8906,21 +9402,21 @@
 		(comp
 			(ref "JP110")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -8962,21 +9458,21 @@
 		(comp
 			(ref "JP201")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9018,21 +9514,21 @@
 		(comp
 			(ref "JP202")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9074,21 +9570,21 @@
 		(comp
 			(ref "JP203")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9130,21 +9626,21 @@
 		(comp
 			(ref "JP204")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9186,21 +9682,21 @@
 		(comp
 			(ref "JP205")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9242,21 +9738,21 @@
 		(comp
 			(ref "JP206")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9298,21 +9794,21 @@
 		(comp
 			(ref "JP207")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9354,21 +9850,21 @@
 		(comp
 			(ref "JP208")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9410,21 +9906,21 @@
 		(comp
 			(ref "JP209")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9466,21 +9962,21 @@
 		(comp
 			(ref "JP210")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9522,21 +10018,21 @@
 		(comp
 			(ref "JP301")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9578,21 +10074,21 @@
 		(comp
 			(ref "JP302")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9634,21 +10130,21 @@
 		(comp
 			(ref "JP303")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9690,21 +10186,21 @@
 		(comp
 			(ref "JP304")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9746,21 +10242,21 @@
 		(comp
 			(ref "JP305")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9802,21 +10298,21 @@
 		(comp
 			(ref "JP306")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9858,21 +10354,21 @@
 		(comp
 			(ref "JP307")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9914,21 +10410,21 @@
 		(comp
 			(ref "JP308")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -9969,22 +10465,34 @@
 		)
 		(comp
 			(ref "JP309")
-			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "LCSC") "C21189")
 				(field
-					(name "Datasheet")
-				)
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			)
 			(libsource
 				(lib "pas2throttle")
-				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "Sheetname")
@@ -9993,12 +10501,6 @@
 			(property
 				(name "Sheetfile")
 				(value "splitter.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "exclude_from_pos_files")
 			)
 			(property
 				(name "ki_keywords")
@@ -10026,21 +10528,21 @@
 		(comp
 			(ref "JP310")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10082,21 +10584,21 @@
 		(comp
 			(ref "JP401")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10138,21 +10640,21 @@
 		(comp
 			(ref "JP402")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10194,21 +10696,21 @@
 		(comp
 			(ref "JP403")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10250,21 +10752,21 @@
 		(comp
 			(ref "JP404")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10306,21 +10808,21 @@
 		(comp
 			(ref "JP405")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10362,21 +10864,21 @@
 		(comp
 			(ref "JP406")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10418,21 +10920,21 @@
 		(comp
 			(ref "JP407")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10474,21 +10976,21 @@
 		(comp
 			(ref "JP408")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10529,22 +11031,34 @@
 		)
 		(comp
 			(ref "JP409")
-			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "LCSC") "C21189")
 				(field
-					(name "Datasheet")
-				)
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			)
 			(libsource
 				(lib "pas2throttle")
-				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "Sheetname")
@@ -10553,12 +11067,6 @@
 			(property
 				(name "Sheetfile")
 				(value "splitter.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "exclude_from_pos_files")
 			)
 			(property
 				(name "ki_keywords")
@@ -10586,21 +11094,21 @@
 		(comp
 			(ref "JP410")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10642,21 +11150,21 @@
 		(comp
 			(ref "JP501")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10698,21 +11206,21 @@
 		(comp
 			(ref "JP502")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10754,21 +11262,21 @@
 		(comp
 			(ref "JP503")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10810,21 +11318,21 @@
 		(comp
 			(ref "JP504")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10866,21 +11374,21 @@
 		(comp
 			(ref "JP505")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10922,21 +11430,21 @@
 		(comp
 			(ref "JP506")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -10978,21 +11486,21 @@
 		(comp
 			(ref "JP507")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11033,22 +11541,34 @@
 		)
 		(comp
 			(ref "JP508")
-			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "LCSC") "C21189")
 				(field
-					(name "Datasheet")
-				)
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			)
 			(libsource
 				(lib "pas2throttle")
-				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "Sheetname")
@@ -11057,12 +11577,6 @@
 			(property
 				(name "Sheetfile")
 				(value "splitter.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "exclude_from_pos_files")
 			)
 			(property
 				(name "ki_keywords")
@@ -11090,21 +11604,21 @@
 		(comp
 			(ref "JP509")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11146,21 +11660,21 @@
 		(comp
 			(ref "JP510")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11202,21 +11716,21 @@
 		(comp
 			(ref "JP601")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11258,21 +11772,21 @@
 		(comp
 			(ref "JP602")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11313,22 +11827,34 @@
 		)
 		(comp
 			(ref "JP603")
-			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "LCSC") "C21189")
 				(field
-					(name "Datasheet")
-				)
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			)
 			(libsource
 				(lib "pas2throttle")
-				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "Sheetname")
@@ -11337,12 +11863,6 @@
 			(property
 				(name "Sheetfile")
 				(value "splitter.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "exclude_from_pos_files")
 			)
 			(property
 				(name "ki_keywords")
@@ -11370,21 +11890,21 @@
 		(comp
 			(ref "JP604")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11426,21 +11946,21 @@
 		(comp
 			(ref "JP605")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11482,21 +12002,21 @@
 		(comp
 			(ref "JP606")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11538,21 +12058,21 @@
 		(comp
 			(ref "JP607")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11594,21 +12114,21 @@
 		(comp
 			(ref "JP608")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11650,21 +12170,21 @@
 		(comp
 			(ref "JP609")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11706,21 +12226,21 @@
 		(comp
 			(ref "JP610")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11762,21 +12282,21 @@
 		(comp
 			(ref "JP701")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11818,21 +12338,21 @@
 		(comp
 			(ref "JP702")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11874,21 +12394,21 @@
 		(comp
 			(ref "JP703")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11930,21 +12450,21 @@
 		(comp
 			(ref "JP704")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -11986,21 +12506,21 @@
 		(comp
 			(ref "JP705")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12042,21 +12562,21 @@
 		(comp
 			(ref "JP706")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12097,22 +12617,34 @@
 		)
 		(comp
 			(ref "JP707")
-			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "LCSC") "C21189")
 				(field
-					(name "Datasheet")
-				)
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			)
 			(libsource
 				(lib "pas2throttle")
-				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "Sheetname")
@@ -12121,12 +12653,6 @@
 			(property
 				(name "Sheetfile")
 				(value "splitter.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "exclude_from_pos_files")
 			)
 			(property
 				(name "ki_keywords")
@@ -12154,21 +12680,21 @@
 		(comp
 			(ref "JP708")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12210,21 +12736,21 @@
 		(comp
 			(ref "JP709")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12266,21 +12792,21 @@
 		(comp
 			(ref "JP710")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12322,21 +12848,21 @@
 		(comp
 			(ref "JP801")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12378,21 +12904,21 @@
 		(comp
 			(ref "JP802")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12434,21 +12960,21 @@
 		(comp
 			(ref "JP803")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12490,21 +13016,21 @@
 		(comp
 			(ref "JP804")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12546,21 +13072,21 @@
 		(comp
 			(ref "JP805")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12602,21 +13128,21 @@
 		(comp
 			(ref "JP806")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12658,21 +13184,21 @@
 		(comp
 			(ref "JP807")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12714,21 +13240,21 @@
 		(comp
 			(ref "JP808")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12769,22 +13295,34 @@
 		)
 		(comp
 			(ref "JP809")
-			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "LCSC") "C21189")
 				(field
-					(name "Datasheet")
-				)
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			)
 			(libsource
 				(lib "pas2throttle")
-				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "Sheetname")
@@ -12793,12 +13331,6 @@
 			(property
 				(name "Sheetfile")
 				(value "splitter.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "exclude_from_pos_files")
 			)
 			(property
 				(name "ki_keywords")
@@ -12826,21 +13358,21 @@
 		(comp
 			(ref "JP810")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12882,21 +13414,21 @@
 		(comp
 			(ref "JP901")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12938,21 +13470,21 @@
 		(comp
 			(ref "JP902")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -12994,21 +13526,21 @@
 		(comp
 			(ref "JP903")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13050,21 +13582,21 @@
 		(comp
 			(ref "JP904")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13105,22 +13637,34 @@
 		)
 		(comp
 			(ref "JP905")
-			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "LCSC") "C21189")
 				(field
-					(name "Datasheet")
-				)
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			)
 			(libsource
 				(lib "pas2throttle")
-				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "Sheetname")
@@ -13129,12 +13673,6 @@
 			(property
 				(name "Sheetfile")
 				(value "splitter.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "exclude_from_pos_files")
 			)
 			(property
 				(name "ki_keywords")
@@ -13162,21 +13700,21 @@
 		(comp
 			(ref "JP906")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13218,21 +13756,21 @@
 		(comp
 			(ref "JP907")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13274,21 +13812,21 @@
 		(comp
 			(ref "JP908")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13330,21 +13868,21 @@
 		(comp
 			(ref "JP909")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13386,21 +13924,21 @@
 		(comp
 			(ref "JP910")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13442,21 +13980,21 @@
 		(comp
 			(ref "JP1001")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13498,21 +14036,21 @@
 		(comp
 			(ref "JP1002")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13554,21 +14092,21 @@
 		(comp
 			(ref "JP1003")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13609,22 +14147,34 @@
 		)
 		(comp
 			(ref "JP1004")
-			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "LCSC") "C21189")
 				(field
-					(name "Datasheet")
-				)
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			)
 			(libsource
 				(lib "pas2throttle")
-				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "Sheetname")
@@ -13633,12 +14183,6 @@
 			(property
 				(name "Sheetfile")
 				(value "splitter.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "exclude_from_pos_files")
 			)
 			(property
 				(name "ki_keywords")
@@ -13666,21 +14210,21 @@
 		(comp
 			(ref "JP1005")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13722,21 +14266,21 @@
 		(comp
 			(ref "JP1006")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13778,21 +14322,21 @@
 		(comp
 			(ref "JP1007")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13834,21 +14378,21 @@
 		(comp
 			(ref "JP1008")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13890,21 +14434,21 @@
 		(comp
 			(ref "JP1009")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -13946,21 +14490,21 @@
 		(comp
 			(ref "JP1010")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14002,21 +14546,21 @@
 		(comp
 			(ref "JP1101")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14058,21 +14602,21 @@
 		(comp
 			(ref "JP1102")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14113,22 +14657,34 @@
 		)
 		(comp
 			(ref "JP1103")
-			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "LCSC") "C21189")
 				(field
-					(name "Datasheet")
-				)
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			)
 			(libsource
 				(lib "pas2throttle")
-				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "Sheetname")
@@ -14137,12 +14693,6 @@
 			(property
 				(name "Sheetfile")
 				(value "splitter.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "exclude_from_pos_files")
 			)
 			(property
 				(name "ki_keywords")
@@ -14170,21 +14720,21 @@
 		(comp
 			(ref "JP1104")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14226,21 +14776,21 @@
 		(comp
 			(ref "JP1105")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14282,21 +14832,21 @@
 		(comp
 			(ref "JP1106")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14338,21 +14888,21 @@
 		(comp
 			(ref "JP1107")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14394,21 +14944,21 @@
 		(comp
 			(ref "JP1108")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14450,21 +15000,21 @@
 		(comp
 			(ref "JP1109")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14506,21 +15056,21 @@
 		(comp
 			(ref "JP1110")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14562,21 +15112,21 @@
 		(comp
 			(ref "JP1201")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14617,22 +15167,34 @@
 		)
 		(comp
 			(ref "JP1202")
-			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "LCSC") "C21189")
 				(field
-					(name "Datasheet")
-				)
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			)
 			(libsource
 				(lib "pas2throttle")
-				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "Sheetname")
@@ -14641,12 +15203,6 @@
 			(property
 				(name "Sheetfile")
 				(value "splitter.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "exclude_from_pos_files")
 			)
 			(property
 				(name "ki_keywords")
@@ -14674,21 +15230,21 @@
 		(comp
 			(ref "JP1203")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14730,21 +15286,21 @@
 		(comp
 			(ref "JP1204")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14786,21 +15342,21 @@
 		(comp
 			(ref "JP1205")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14842,21 +15398,21 @@
 		(comp
 			(ref "JP1206")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14898,21 +15454,21 @@
 		(comp
 			(ref "JP1207")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -14954,21 +15510,21 @@
 		(comp
 			(ref "JP1208")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -15010,21 +15566,21 @@
 		(comp
 			(ref "JP1209")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -15066,21 +15622,21 @@
 		(comp
 			(ref "JP1210")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -15121,22 +15677,34 @@
 		)
 		(comp
 			(ref "JP1301")
-			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(value "0R")
+			(footprint "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "LCSC") "C21189")
 				(field
-					(name "Datasheet")
-				)
+					(name "MPN") "0603WAF0000T5E")
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
 			)
 			(libsource
 				(lib "pas2throttle")
-				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(part "SolderJumper_2_Bridged")
+				(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			)
+			(property
+				(name "LCSC")
+				(value "C21189")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
 			)
 			(property
 				(name "Sheetname")
@@ -15145,12 +15713,6 @@
 			(property
 				(name "Sheetfile")
 				(value "splitter.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "exclude_from_pos_files")
 			)
 			(property
 				(name "ki_keywords")
@@ -15178,21 +15740,21 @@
 		(comp
 			(ref "JP1302")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -15234,21 +15796,21 @@
 		(comp
 			(ref "JP1303")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -15290,21 +15852,21 @@
 		(comp
 			(ref "JP1304")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -15346,21 +15908,21 @@
 		(comp
 			(ref "JP1305")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -15402,21 +15964,21 @@
 		(comp
 			(ref "JP1306")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -15458,21 +16020,21 @@
 		(comp
 			(ref "JP1307")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -15514,21 +16076,21 @@
 		(comp
 			(ref "JP1308")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -15570,21 +16132,21 @@
 		(comp
 			(ref "JP1309")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -15626,21 +16188,21 @@
 		(comp
 			(ref "JP1310")
 			(value "OPEN")
-			(footprint "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(footprint "pas2throttle:SolderJumper_0603_HandSolder_Open")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(libsource
 				(lib "pas2throttle")
 				(part "SolderJumper_2_Open")
-				(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+				(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(property
 				(name "Sheetname")
@@ -16819,20 +17381,54 @@
 		)
 		(libpart
 			(lib "pas2throttle")
+			(part "SolderJumper_2_Bridged")
+			(description "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+			(fields
+				(field
+					(name "Reference") "JP")
+				(field
+					(name "Value") "SolderJumper_2_Bridged")
+				(field
+					(name "Footprint") "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf")
+				(field
+					(name "Description") "0R 0603 jumper on hand-solder pads: unsolder to disconnect")
+				(field
+					(name "LCSC") "C21189")
+				(field
+					(name "MPN") "0603WAF0000T5E")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "B")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "pas2throttle")
 			(part "SolderJumper_2_Open")
-			(description "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+			(description "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			(fields
 				(field
 					(name "Reference") "JP")
 				(field
 					(name "Value") "SolderJumper_2_Open")
 				(field
-					(name "Footprint") "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical")
+					(name "Footprint") "pas2throttle:SolderJumper_0603_HandSolder_Open")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Solder jumper, 2 pads, open (bridge with solder to close), bottom side")
+					(name "Description") "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603")
 			)
 			(pins
 				(pin
@@ -17055,7 +17651,7 @@
 		(net
 			(code "1")
 			(name "+3V3")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "C106")
 				(pin "1")
@@ -17231,7 +17827,7 @@
 		(net
 			(code "2")
 			(name "+5V")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "C102")
 				(pin "1")
@@ -17307,7 +17903,7 @@
 		(net
 			(code "3")
 			(name "+5V_SENS")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "C108")
 				(pin "1")
@@ -17494,7 +18090,7 @@
 		(net
 			(code "6")
 			(name "/Drivers/GND_DRV1")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "D301")
 				(pin "2")
@@ -17612,13 +18208,9 @@
 			(name "/Drivers/THR1_PWM")
 			(class "Default")
 			(node
-				(ref "R301")
+				(ref "JP7")
 				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R302")
-				(pin "1")
+				(pinfunction "A_1")
 				(pintype "passive")
 			)
 			(node
@@ -17715,13 +18307,9 @@
 			(name "/Drivers/THR2_PWM")
 			(class "Default")
 			(node
-				(ref "R307")
+				(ref "JP8")
 				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R308")
-				(pin "1")
+				(pinfunction "A_1")
 				(pintype "passive")
 			)
 			(node
@@ -17736,24 +18324,9 @@
 			(name "/Inputs/AN1")
 			(class "Default")
 			(node
-				(ref "C405")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D410")
+				(ref "JP5")
 				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R413")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R414")
-				(pin "1")
+				(pinfunction "B_2")
 				(pintype "passive")
 			)
 			(node
@@ -17850,24 +18423,9 @@
 			(name "/Inputs/AN2")
 			(class "Default")
 			(node
-				(ref "C406")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D412")
+				(ref "JP6")
 				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R415")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R416")
-				(pin "1")
+				(pinfunction "B_2")
 				(pintype "passive")
 			)
 			(node
@@ -17964,24 +18522,9 @@
 			(name "/Inputs/BRK_L")
 			(class "Default")
 			(node
-				(ref "C403")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D406")
+				(ref "JP3")
 				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R408")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R409")
-				(pin "1")
+				(pinfunction "B_2")
 				(pintype "passive")
 			)
 			(node
@@ -18083,24 +18626,9 @@
 			(name "/Inputs/BRK_R")
 			(class "Default")
 			(node
-				(ref "C404")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D408")
+				(ref "JP4")
 				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R411")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R412")
-				(pin "1")
+				(pinfunction "B_2")
 				(pintype "passive")
 			)
 			(node
@@ -18202,24 +18730,9 @@
 			(name "/Inputs/PAS_A")
 			(class "Default")
 			(node
-				(ref "C401")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D402")
+				(ref "JP1")
 				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R402")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R403")
-				(pin "1")
+				(pinfunction "B_2")
 				(pintype "passive")
 			)
 			(node
@@ -18234,24 +18747,9 @@
 			(name "/Inputs/PAS_B")
 			(class "Default")
 			(node
-				(ref "C402")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D404")
+				(ref "JP2")
 				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R405")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R406")
-				(pin "1")
+				(pinfunction "B_2")
 				(pintype "passive")
 			)
 			(node
@@ -18671,7 +19169,7 @@
 		(net
 			(code "38")
 			(name "/Splitter/DISP1")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J11")
 				(pin "1")
@@ -18742,7 +19240,7 @@
 		(net
 			(code "39")
 			(name "/Splitter/DISP2")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J11")
 				(pin "2")
@@ -18813,7 +19311,7 @@
 		(net
 			(code "40")
 			(name "/Splitter/DISP3")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J11")
 				(pin "3")
@@ -18884,7 +19382,7 @@
 		(net
 			(code "41")
 			(name "/Splitter/DISP4")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J11")
 				(pin "4")
@@ -18955,7 +19453,7 @@
 		(net
 			(code "42")
 			(name "/Splitter/DISP5")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J11")
 				(pin "5")
@@ -19026,7 +19524,7 @@
 		(net
 			(code "43")
 			(name "/Splitter/DISP6")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J11")
 				(pin "6")
@@ -19097,7 +19595,7 @@
 		(net
 			(code "44")
 			(name "/Splitter/M1")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J10")
 				(pin "1")
@@ -19186,7 +19684,7 @@
 		(net
 			(code "45")
 			(name "/Splitter/M2")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J10")
 				(pin "2")
@@ -19275,7 +19773,7 @@
 		(net
 			(code "46")
 			(name "/Splitter/M3")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J10")
 				(pin "3")
@@ -19364,7 +19862,7 @@
 		(net
 			(code "47")
 			(name "/Splitter/M4")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J10")
 				(pin "4")
@@ -19453,7 +19951,7 @@
 		(net
 			(code "48")
 			(name "/Splitter/M5")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J10")
 				(pin "5")
@@ -19542,7 +20040,7 @@
 		(net
 			(code "49")
 			(name "/Splitter/M6")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J10")
 				(pin "6")
@@ -19631,7 +20129,7 @@
 		(net
 			(code "50")
 			(name "/Splitter/M7")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J10")
 				(pin "7")
@@ -19720,7 +20218,7 @@
 		(net
 			(code "51")
 			(name "/Splitter/M8")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J10")
 				(pin "8")
@@ -19809,7 +20307,7 @@
 		(net
 			(code "52")
 			(name "/Splitter/M9")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J10")
 				(pin "9")
@@ -19898,7 +20396,7 @@
 		(net
 			(code "53")
 			(name "/Splitter/M10")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "J10")
 				(pin "10")
@@ -19987,7 +20485,7 @@
 		(net
 			(code "54")
 			(name "GND")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "C101")
 				(pin "2")
@@ -20704,6 +21202,38 @@
 		)
 		(net
 			(code "61")
+			(name "Net-(D402-A)")
+			(class "Default")
+			(node
+				(ref "C401")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D402")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R402")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R403")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "62")
 			(name "Net-(D403-K)")
 			(class "Default")
 			(node
@@ -20730,7 +21260,209 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "63")
+			(name "Net-(D404-A)")
+			(class "Default")
+			(node
+				(ref "C402")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D404")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R405")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R406")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "64")
+			(name "Net-(D406-A)")
+			(class "Default")
+			(node
+				(ref "C403")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D406")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP3")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R408")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R409")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "65")
+			(name "Net-(D408-A)")
+			(class "Default")
+			(node
+				(ref "C404")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D408")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP4")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R411")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R412")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "66")
+			(name "Net-(D410-A)")
+			(class "Default")
+			(node
+				(ref "C405")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D410")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP5")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R413")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R414")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "67")
+			(name "Net-(D412-A)")
+			(class "Default")
+			(node
+				(ref "C406")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D412")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP6")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R415")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R416")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "68")
+			(name "Net-(JP7-B)")
+			(class "Default")
+			(node
+				(ref "JP7")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R301")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R302")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "69")
+			(name "Net-(JP8-B)")
+			(class "Default")
+			(node
+				(ref "JP8")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R307")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R308")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "70")
 			(name "Net-(R304-Pad2)")
 			(class "Default")
 			(node
@@ -20750,7 +21482,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "71")
 			(name "Net-(R310-Pad2)")
 			(class "Default")
 			(node
@@ -20770,7 +21502,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "72")
 			(name "Net-(U4A-+)")
 			(class "Default")
 			(node
@@ -20791,7 +21523,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "73")
 			(name "Net-(U4A--)")
 			(class "Default")
 			(node
@@ -20812,7 +21544,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "74")
 			(name "Net-(U4B-+)")
 			(class "Default")
 			(node
@@ -20833,7 +21565,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "75")
 			(name "Net-(U4B--)")
 			(class "Default")
 			(node
@@ -20854,9 +21586,9 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "76")
 			(name "VBUS")
-			(class "Power")
+			(class "Default")
 			(node
 				(ref "C101")
 				(pin "1")
@@ -20905,7 +21637,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "77")
 			(name "unconnected-(J8-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -20916,7 +21648,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "78")
 			(name "unconnected-(J8-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -20927,7 +21659,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "79")
 			(name "unconnected-(U1-NC-Pad4)")
 			(class "Default")
 			(node
@@ -20938,7 +21670,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "80")
 			(name "unconnected-(U2-NC-Pad4)")
 			(class "Default")
 			(node
@@ -20949,7 +21681,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "81")
 			(name "unconnected-(U2-NC-Pad7)")
 			(class "Default")
 			(node
@@ -20960,7 +21692,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "82")
 			(name "unconnected-(U2-NC-Pad21)")
 			(class "Default")
 			(node
@@ -20971,7 +21703,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "83")
 			(name "unconnected-(U2-NC-Pad32)")
 			(class "Default")
 			(node
@@ -20982,7 +21714,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "84")
 			(name "unconnected-(U2-NC-Pad33)")
 			(class "Default")
 			(node
@@ -20993,7 +21725,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "85")
 			(name "unconnected-(U2-NC-Pad34)")
 			(class "Default")
 			(node
@@ -21004,7 +21736,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "86")
 			(name "unconnected-(U2-NC-Pad35)")
 			(class "Default")
 			(node
@@ -21015,7 +21747,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "87")
 			(name "unconnected-(U5-INT2-Pad9)")
 			(class "Default")
 			(node
@@ -21026,7 +21758,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "88")
 			(name "unconnected-(U5-NC-Pad10)")
 			(class "Default")
 			(node
@@ -21037,7 +21769,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "89")
 			(name "unconnected-(U5-NC-Pad11)")
 			(class "Default")
 			(node
@@ -21048,7 +21780,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "90")
 			(name "unconnected-(U6-INT-Pad7)")
 			(class "Default")
 			(node

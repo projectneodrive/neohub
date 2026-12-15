@@ -162,18 +162,16 @@ for p in pads:
     if p["ref"] == "J8" or (p["ref"], p["num"]) in (("R101", "1"), ("R102", "1")):
         handled.add((p["ref"], p["num"]))
 fixed_terms = [(NID[usbnet[a]], ux + b, uy + c) for a, b, c in PL.USB_VIAS]
-# ---- hand-made splitter matrix: bottom-side solder jumpers, B.Cu stubs, one via per jumper pad
-# (B.Cu items are kept in the F.Cu obstacle sets too: conservative, nothing else sits there on F.Cu)
+# ---- hand-made splitter matrix: 0603 jumper pads on F.Cu, one via per pad
 fullnet = {short(p["net"]): p["net"] for p in pads if p["net"]}
 bstubs = []
 for net, w, pts in PL.MATRIX_STUBS:
     add_stub(NID[fullnet[net]], w, pts)
-    bstubs.append(stubs.pop())
 for net, x, y in PL.MATRIX_VIAS:
     add_via(NID[fullnet[net]], x, y)
     fixed_terms.append((NID[fullnet[net]], x, y))
 for p in pads:
-    if p["ref"] in PL.BOTTOM:
+    if p["ref"] in PL.BOTTOM or (p["ref"].startswith("JP") and len(p["ref"]) > 3):
         handled.add((p["ref"], p["num"]))
 
 # ------------------------------------------------------------------ fanout
@@ -564,7 +562,7 @@ print("conflicts:", sorted(Counter((netnames[a], "In%d" % (L + 1), nxy(n)) for a
 # ------------------------------------------------------------------ GND stitching vias in free space
 allvias = [(x, y) for _, x, y in vias] + [nxy(n) for rt in routes.values() for n in rt.vias]
 stitch = []
-for iy in range(2, NY - 2, 5):
+for iy in (range(2, NY - 2, 5) if os.environ.get("STITCH") else ()):     # no F.Cu <-> B.Cu stitching vias
     for ix in range(2, NX - 2, 5):
         n = nid(ix, iy)
         if stat[2][n] not in (-1, GND) or statF[n] not in (-1, GND) or occ[2, 0][n] or occ[2, 1][n]:

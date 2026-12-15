@@ -144,8 +144,8 @@ class Sheet:
         if mirror:
             blk.append(["mirror", "y"])
         blk += [["unit", unit], ["exclude_from_sim", "no"],
-                ["in_bom", "no" if virtual or "MountingHole" in p["lib_id"] or p.get("jumper") else "yes"],
-                ["on_board", "no" if virtual else "yes"]] + ([["in_pos_files", "no"]] if p.get("jumper") else []) + [
+                ["in_bom", "no" if virtual or "MountingHole" in p["lib_id"] or p.get("jumper") == "open" else "yes"],
+                ["on_board", "no" if virtual else "yes"]] + ([["in_pos_files", "no"]] if p.get("jumper") == "open" else []) + [
                 ["dnp", "yes" if p["dnp"] else "no"],
                 ["uuid", Q(uid("sym", ref, unit))]] + props
         for n in nums:

@@ -1106,6 +1106,204 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "pas2throttle:SolderJumper_2_Bridged"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SolderJumper_2_Bridged"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "solder jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C21189"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "MPN" "0603WAF0000T5E"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SolderJumper_2_Bridged_0_1"
+				(rectangle
+					(start -0.508 0.508)
+					(end 0.508 -0.508)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.254 1.016)
+						(xy -0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.254 -1.016)
+					(mid -1.2656 0)
+					(end -0.254 1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start 0.254 1.016)
+					(mid 1.2656 0)
+					(end 0.254 -1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 1.016)
+						(xy 0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Bridged_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "pas2throttle:SolderJumper_2_Open"
 			(pin_numbers
 				(hide yes)
@@ -1139,7 +1337,7 @@
 					)
 				)
 			)
-			(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+			(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1161,7 +1359,7 @@
 					)
 				)
 			)
-			(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+			(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1276,7 +1474,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "CABLE SPLITTER  -  10-wire main cable to any output, one solder jumper per connection (bottom side)"
+	(text "CABLE SPLITTER  -  10-wire main cable to any output, one 0603 jumper per connection (top side)"
 		(exclude_from_sim no)
 		(at 12.7 11.43 0)
 		(effects
@@ -1322,7 +1520,7 @@
 		)
 		(uuid "326e89cb-34a0-5a2d-857e-7aec43068418")
 	)
-	(text "Replaces a Bafang-style 1T4 cable splitter.  The main cable from the controller lands on J10 (any wire order),\neach output line is a row above.  Bridge ONE jumper per used output: JP<row><main pin>, e.g. JP1301 = D1 <- M1.\nA main conductor may feed several outputs (bridge several jumpers in its column), never bridge two main\nconductors to the same output.  All jumpers are open as delivered.\n\nOutputs (rows):\n  D1..D6         J11 display terminal (pure pass-through, nothing else on these nets)\n  5V R / GND R   driver R supply input (J2 pins 1-2): the main cable can power the board\n  THR R          driver R throttle output (J2 pin 3): the board drives the controller's throttle wire\n  BRK L / BRK R  brake inputs (J6 / J7 SW pin): lever on J6/J7 brakes the controller AND is seen by the ESP32\n  AN1 / AN2      analog inputs (J4 / J5 SIG pin): read a main-cable signal, or pass a throttle through\n\n!! The main cable carries battery voltage (up to 60 V on the display power wire).  A jumper from a battery\n!! wire to 5V R, THR R, BRK or AN destroys the 5 V / 3.3 V parts.  Check each wire with a meter first.\nEach matrix line is rated 1 A (0.8 mm inner-layer track): lamp / display power only, never motor current."
+	(text "Replaces a Bafang-style 1T4 cable splitter.  The main cable from the controller lands on J10 (any wire order),\neach output line is a row above.  Close ONE jumper per used output: JP<row><main pin>, e.g. JP1301 = D1 <- M1.\nEvery position is a 0603 footprint with hand-solder pads (0.85 mm gap): bridge it with solder or fit a 0R.\nA main conductor may feed several outputs (close several jumpers in its column), never close two main\nconductors onto the same output.  As delivered, the 11 jumpers of the example below are fitted (0R),\nall others are open: unsolder / add 0R to match another harness.\n\nOutputs (rows):\n  D1..D6         J11 display terminal (pure pass-through, nothing else on these nets)\n  5V R / GND R   driver R supply input (J2 pins 1-2): the main cable can power the board\n  THR R          driver R throttle output (J2 pin 3): the board drives the controller's throttle wire\n  BRK L / BRK R  brake inputs (J6 / J7 SW pin): lever on J6/J7 brakes the controller AND is seen by the ESP32\n  AN1 / AN2      analog inputs (J4 / J5 SIG pin): read a main-cable signal, or pass a throttle through\n\n!! The main cable carries battery voltage (up to 60 V on the display power wire).  A jumper from a battery\n!! wire to 5V R, THR R, BRK or AN destroys the 5 V / 3.3 V parts.  Check each wire with a meter first.\nEach matrix line is rated 1 A (0.8 mm inner-layer track): lamp / display power only, never motor current."
 		(exclude_from_sim no)
 		(at 218.44 27.94 0)
 		(effects
@@ -1333,7 +1531,7 @@
 		)
 		(uuid "fba87a65-709c-52af-9aac-78084a293d3e")
 	)
-	(text "EXAMPLE: BAFANG 1T4 MAIN CABLE, wired to J10 in pin order"
+	(text "FITTED AT THE FACTORY: BAFANG 1T4 MAIN CABLE, wired to J10 in pin order"
 		(exclude_from_sim no)
 		(at 218.44 104.14 0)
 		(effects
@@ -1343,7 +1541,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "d08f19b1-4121-5ef1-be8e-ce743fcafa65")
+		(uuid "f76a3e8f-45d6-55d7-b903-ee31e2cb3ddd")
 	)
 	(text "M1 RD power   M2 BL key   M3 BK GND   M4 GR display   M5 YL display\nM6 BR lamp    M7 PL +5V   M8 GY throttle   M9 WH brake   M10 OR reverse\n\nDisplay 6-pin (RD BL BK GR YL WH):  JP1301 JP1202 JP1103 JP1004 JP905 JP809\nBoard power from the controller:     JP707 (5V R <- PL +5V)   JP603 (GND R <- BK GND)\nBoard drives the throttle wire:      JP508 (THR R -> GY throttle)\nBrake levers on J6 / J7 (SW - GND):  JP309 JP409 (both -> WH brake, like the 2 e-brake plugs)\nHandlebar throttle on J4 (5V GND SIG) is read by the ESP32 only: leave row AN1 open.\nM6 lamp and M10 reverse are not used by this board: leave them open (or bridge to a D row for an accessory)."
 		(exclude_from_sim no)
@@ -7880,7 +8078,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 40.64 0)
 			(effects
 				(font
@@ -7898,7 +8096,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 81.28 40.64 0)
 			(effects
 				(font
@@ -7949,7 +8147,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 40.64 0)
 			(effects
 				(font
@@ -7967,7 +8165,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 93.98 40.64 0)
 			(effects
 				(font
@@ -8018,7 +8216,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 40.64 0)
 			(effects
 				(font
@@ -8036,7 +8234,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 106.68 40.64 0)
 			(effects
 				(font
@@ -8087,7 +8285,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 40.64 0)
 			(effects
 				(font
@@ -8105,7 +8303,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 119.38 40.64 0)
 			(effects
 				(font
@@ -8156,7 +8354,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 40.64 0)
 			(effects
 				(font
@@ -8174,7 +8372,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 132.08 40.64 0)
 			(effects
 				(font
@@ -8225,7 +8423,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 40.64 0)
 			(effects
 				(font
@@ -8243,7 +8441,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 144.78 40.64 0)
 			(effects
 				(font
@@ -8294,7 +8492,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 40.64 0)
 			(effects
 				(font
@@ -8312,7 +8510,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 157.48 40.64 0)
 			(effects
 				(font
@@ -8363,7 +8561,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 40.64 0)
 			(effects
 				(font
@@ -8381,7 +8579,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 170.18 40.64 0)
 			(effects
 				(font
@@ -8432,7 +8630,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 40.64 0)
 			(effects
 				(font
@@ -8450,7 +8648,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 182.88 40.64 0)
 			(effects
 				(font
@@ -8501,7 +8699,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 40.64 0)
 			(effects
 				(font
@@ -8519,7 +8717,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 195.58 40.64 0)
 			(effects
 				(font
@@ -8570,7 +8768,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 50.8 0)
 			(effects
 				(font
@@ -8588,7 +8786,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 81.28 50.8 0)
 			(effects
 				(font
@@ -8639,7 +8837,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 50.8 0)
 			(effects
 				(font
@@ -8657,7 +8855,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 93.98 50.8 0)
 			(effects
 				(font
@@ -8708,7 +8906,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 50.8 0)
 			(effects
 				(font
@@ -8726,7 +8924,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 106.68 50.8 0)
 			(effects
 				(font
@@ -8777,7 +8975,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 50.8 0)
 			(effects
 				(font
@@ -8795,7 +8993,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 119.38 50.8 0)
 			(effects
 				(font
@@ -8846,7 +9044,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 50.8 0)
 			(effects
 				(font
@@ -8864,7 +9062,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 132.08 50.8 0)
 			(effects
 				(font
@@ -8915,7 +9113,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 50.8 0)
 			(effects
 				(font
@@ -8933,7 +9131,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 144.78 50.8 0)
 			(effects
 				(font
@@ -8984,7 +9182,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 50.8 0)
 			(effects
 				(font
@@ -9002,7 +9200,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 157.48 50.8 0)
 			(effects
 				(font
@@ -9053,7 +9251,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 50.8 0)
 			(effects
 				(font
@@ -9071,7 +9269,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 170.18 50.8 0)
 			(effects
 				(font
@@ -9122,7 +9320,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 50.8 0)
 			(effects
 				(font
@@ -9140,7 +9338,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 182.88 50.8 0)
 			(effects
 				(font
@@ -9191,7 +9389,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 50.8 0)
 			(effects
 				(font
@@ -9209,7 +9407,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 195.58 50.8 0)
 			(effects
 				(font
@@ -9260,7 +9458,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 60.96 0)
 			(effects
 				(font
@@ -9278,7 +9476,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 81.28 60.96 0)
 			(effects
 				(font
@@ -9329,7 +9527,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 60.96 0)
 			(effects
 				(font
@@ -9347,7 +9545,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 93.98 60.96 0)
 			(effects
 				(font
@@ -9398,7 +9596,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 60.96 0)
 			(effects
 				(font
@@ -9416,7 +9614,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 106.68 60.96 0)
 			(effects
 				(font
@@ -9467,7 +9665,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 60.96 0)
 			(effects
 				(font
@@ -9485,7 +9683,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 119.38 60.96 0)
 			(effects
 				(font
@@ -9536,7 +9734,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 60.96 0)
 			(effects
 				(font
@@ -9554,7 +9752,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 132.08 60.96 0)
 			(effects
 				(font
@@ -9605,7 +9803,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 60.96 0)
 			(effects
 				(font
@@ -9623,7 +9821,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 144.78 60.96 0)
 			(effects
 				(font
@@ -9674,7 +9872,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 60.96 0)
 			(effects
 				(font
@@ -9692,7 +9890,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 157.48 60.96 0)
 			(effects
 				(font
@@ -9743,7 +9941,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 60.96 0)
 			(effects
 				(font
@@ -9761,7 +9959,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 170.18 60.96 0)
 			(effects
 				(font
@@ -9786,13 +9984,12 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
 		(at 182.88 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
 		(dnp no)
 		(uuid "f3e2674a-55d1-5e12-b9b4-31588eaa3527")
 		(property "Reference" "JP309"
@@ -9803,7 +10000,7 @@
 				)
 			)
 		)
-		(property "Value" "OPEN"
+		(property "Value" "0R"
 			(at 182.88 63.976 0)
 			(effects
 				(font
@@ -9812,7 +10009,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 182.88 60.96 0)
 			(effects
 				(font
@@ -9821,7 +10018,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
 			(at 182.88 60.96 0)
 			(effects
 				(font
@@ -9830,7 +10027,25 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 182.88 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 182.88 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
 			(at 182.88 60.96 0)
 			(effects
 				(font
@@ -9881,7 +10096,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 60.96 0)
 			(effects
 				(font
@@ -9899,7 +10114,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 195.58 60.96 0)
 			(effects
 				(font
@@ -9950,7 +10165,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 71.12 0)
 			(effects
 				(font
@@ -9968,7 +10183,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 81.28 71.12 0)
 			(effects
 				(font
@@ -10019,7 +10234,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 71.12 0)
 			(effects
 				(font
@@ -10037,7 +10252,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 93.98 71.12 0)
 			(effects
 				(font
@@ -10088,7 +10303,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 71.12 0)
 			(effects
 				(font
@@ -10106,7 +10321,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 106.68 71.12 0)
 			(effects
 				(font
@@ -10157,7 +10372,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 71.12 0)
 			(effects
 				(font
@@ -10175,7 +10390,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 119.38 71.12 0)
 			(effects
 				(font
@@ -10226,7 +10441,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 71.12 0)
 			(effects
 				(font
@@ -10244,7 +10459,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 132.08 71.12 0)
 			(effects
 				(font
@@ -10295,7 +10510,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 71.12 0)
 			(effects
 				(font
@@ -10313,7 +10528,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 144.78 71.12 0)
 			(effects
 				(font
@@ -10364,7 +10579,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 71.12 0)
 			(effects
 				(font
@@ -10382,7 +10597,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 157.48 71.12 0)
 			(effects
 				(font
@@ -10433,7 +10648,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 71.12 0)
 			(effects
 				(font
@@ -10451,7 +10666,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 170.18 71.12 0)
 			(effects
 				(font
@@ -10476,13 +10691,12 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
 		(at 182.88 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
 		(dnp no)
 		(uuid "b5e70fba-57fc-54c1-892d-0a5753e95430")
 		(property "Reference" "JP409"
@@ -10493,7 +10707,7 @@
 				)
 			)
 		)
-		(property "Value" "OPEN"
+		(property "Value" "0R"
 			(at 182.88 74.136 0)
 			(effects
 				(font
@@ -10502,7 +10716,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 182.88 71.12 0)
 			(effects
 				(font
@@ -10511,7 +10725,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
 			(at 182.88 71.12 0)
 			(effects
 				(font
@@ -10520,7 +10734,25 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 182.88 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 182.88 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
 			(at 182.88 71.12 0)
 			(effects
 				(font
@@ -10571,7 +10803,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 71.12 0)
 			(effects
 				(font
@@ -10589,7 +10821,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 195.58 71.12 0)
 			(effects
 				(font
@@ -10640,7 +10872,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 81.28 0)
 			(effects
 				(font
@@ -10658,7 +10890,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 81.28 81.28 0)
 			(effects
 				(font
@@ -10709,7 +10941,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 81.28 0)
 			(effects
 				(font
@@ -10727,7 +10959,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 93.98 81.28 0)
 			(effects
 				(font
@@ -10778,7 +11010,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 81.28 0)
 			(effects
 				(font
@@ -10796,7 +11028,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 106.68 81.28 0)
 			(effects
 				(font
@@ -10847,7 +11079,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 81.28 0)
 			(effects
 				(font
@@ -10865,7 +11097,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 119.38 81.28 0)
 			(effects
 				(font
@@ -10916,7 +11148,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 81.28 0)
 			(effects
 				(font
@@ -10934,7 +11166,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 132.08 81.28 0)
 			(effects
 				(font
@@ -10985,7 +11217,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 81.28 0)
 			(effects
 				(font
@@ -11003,7 +11235,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 144.78 81.28 0)
 			(effects
 				(font
@@ -11054,7 +11286,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 81.28 0)
 			(effects
 				(font
@@ -11072,7 +11304,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 157.48 81.28 0)
 			(effects
 				(font
@@ -11097,13 +11329,12 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
 		(at 170.18 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
 		(dnp no)
 		(uuid "92b8f845-524f-5d57-84a3-b680f57db12a")
 		(property "Reference" "JP508"
@@ -11114,7 +11345,7 @@
 				)
 			)
 		)
-		(property "Value" "OPEN"
+		(property "Value" "0R"
 			(at 170.18 84.296 0)
 			(effects
 				(font
@@ -11123,7 +11354,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 170.18 81.28 0)
 			(effects
 				(font
@@ -11132,7 +11363,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
 			(at 170.18 81.28 0)
 			(effects
 				(font
@@ -11141,7 +11372,25 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 170.18 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 170.18 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
 			(at 170.18 81.28 0)
 			(effects
 				(font
@@ -11192,7 +11441,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 81.28 0)
 			(effects
 				(font
@@ -11210,7 +11459,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 182.88 81.28 0)
 			(effects
 				(font
@@ -11261,7 +11510,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 81.28 0)
 			(effects
 				(font
@@ -11279,7 +11528,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 195.58 81.28 0)
 			(effects
 				(font
@@ -11330,7 +11579,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 91.44 0)
 			(effects
 				(font
@@ -11348,7 +11597,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 81.28 91.44 0)
 			(effects
 				(font
@@ -11399,7 +11648,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 91.44 0)
 			(effects
 				(font
@@ -11417,7 +11666,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 93.98 91.44 0)
 			(effects
 				(font
@@ -11442,13 +11691,12 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
 		(at 106.68 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
 		(dnp no)
 		(uuid "488defe3-adba-534d-bddd-fb6aa8bb3b58")
 		(property "Reference" "JP603"
@@ -11459,7 +11707,7 @@
 				)
 			)
 		)
-		(property "Value" "OPEN"
+		(property "Value" "0R"
 			(at 106.68 94.456 0)
 			(effects
 				(font
@@ -11468,7 +11716,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 106.68 91.44 0)
 			(effects
 				(font
@@ -11477,7 +11725,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
 			(at 106.68 91.44 0)
 			(effects
 				(font
@@ -11486,7 +11734,25 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 106.68 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 106.68 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
 			(at 106.68 91.44 0)
 			(effects
 				(font
@@ -11537,7 +11803,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 91.44 0)
 			(effects
 				(font
@@ -11555,7 +11821,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 119.38 91.44 0)
 			(effects
 				(font
@@ -11606,7 +11872,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 91.44 0)
 			(effects
 				(font
@@ -11624,7 +11890,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 132.08 91.44 0)
 			(effects
 				(font
@@ -11675,7 +11941,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 91.44 0)
 			(effects
 				(font
@@ -11693,7 +11959,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 144.78 91.44 0)
 			(effects
 				(font
@@ -11744,7 +12010,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 91.44 0)
 			(effects
 				(font
@@ -11762,7 +12028,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 157.48 91.44 0)
 			(effects
 				(font
@@ -11813,7 +12079,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 91.44 0)
 			(effects
 				(font
@@ -11831,7 +12097,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 170.18 91.44 0)
 			(effects
 				(font
@@ -11882,7 +12148,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 91.44 0)
 			(effects
 				(font
@@ -11900,7 +12166,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 182.88 91.44 0)
 			(effects
 				(font
@@ -11951,7 +12217,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 91.44 0)
 			(effects
 				(font
@@ -11969,7 +12235,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 195.58 91.44 0)
 			(effects
 				(font
@@ -12020,7 +12286,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 101.6 0)
 			(effects
 				(font
@@ -12038,7 +12304,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 81.28 101.6 0)
 			(effects
 				(font
@@ -12089,7 +12355,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 101.6 0)
 			(effects
 				(font
@@ -12107,7 +12373,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 93.98 101.6 0)
 			(effects
 				(font
@@ -12158,7 +12424,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 101.6 0)
 			(effects
 				(font
@@ -12176,7 +12442,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 106.68 101.6 0)
 			(effects
 				(font
@@ -12227,7 +12493,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 101.6 0)
 			(effects
 				(font
@@ -12245,7 +12511,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 119.38 101.6 0)
 			(effects
 				(font
@@ -12296,7 +12562,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 101.6 0)
 			(effects
 				(font
@@ -12314,7 +12580,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 132.08 101.6 0)
 			(effects
 				(font
@@ -12365,7 +12631,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 101.6 0)
 			(effects
 				(font
@@ -12383,7 +12649,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 144.78 101.6 0)
 			(effects
 				(font
@@ -12408,13 +12674,12 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
 		(at 157.48 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
 		(dnp no)
 		(uuid "18a365a5-419c-5ed0-ac5e-bd7d0ac16f2a")
 		(property "Reference" "JP707"
@@ -12425,7 +12690,7 @@
 				)
 			)
 		)
-		(property "Value" "OPEN"
+		(property "Value" "0R"
 			(at 157.48 104.616 0)
 			(effects
 				(font
@@ -12434,7 +12699,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 157.48 101.6 0)
 			(effects
 				(font
@@ -12443,7 +12708,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
 			(at 157.48 101.6 0)
 			(effects
 				(font
@@ -12452,7 +12717,25 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 157.48 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 157.48 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
 			(at 157.48 101.6 0)
 			(effects
 				(font
@@ -12503,7 +12786,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 101.6 0)
 			(effects
 				(font
@@ -12521,7 +12804,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 170.18 101.6 0)
 			(effects
 				(font
@@ -12572,7 +12855,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 101.6 0)
 			(effects
 				(font
@@ -12590,7 +12873,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 182.88 101.6 0)
 			(effects
 				(font
@@ -12641,7 +12924,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 101.6 0)
 			(effects
 				(font
@@ -12659,7 +12942,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 195.58 101.6 0)
 			(effects
 				(font
@@ -12710,7 +12993,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 111.76 0)
 			(effects
 				(font
@@ -12728,7 +13011,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 81.28 111.76 0)
 			(effects
 				(font
@@ -12779,7 +13062,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 111.76 0)
 			(effects
 				(font
@@ -12797,7 +13080,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 93.98 111.76 0)
 			(effects
 				(font
@@ -12848,7 +13131,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 111.76 0)
 			(effects
 				(font
@@ -12866,7 +13149,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 106.68 111.76 0)
 			(effects
 				(font
@@ -12917,7 +13200,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 111.76 0)
 			(effects
 				(font
@@ -12935,7 +13218,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 119.38 111.76 0)
 			(effects
 				(font
@@ -12986,7 +13269,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 111.76 0)
 			(effects
 				(font
@@ -13004,7 +13287,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 132.08 111.76 0)
 			(effects
 				(font
@@ -13055,7 +13338,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 111.76 0)
 			(effects
 				(font
@@ -13073,7 +13356,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 144.78 111.76 0)
 			(effects
 				(font
@@ -13124,7 +13407,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 111.76 0)
 			(effects
 				(font
@@ -13142,7 +13425,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 157.48 111.76 0)
 			(effects
 				(font
@@ -13193,7 +13476,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 111.76 0)
 			(effects
 				(font
@@ -13211,7 +13494,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 170.18 111.76 0)
 			(effects
 				(font
@@ -13236,13 +13519,12 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
 		(at 182.88 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
 		(dnp no)
 		(uuid "fd506396-5fde-5c94-8c3e-e23f82c7262f")
 		(property "Reference" "JP809"
@@ -13253,7 +13535,7 @@
 				)
 			)
 		)
-		(property "Value" "OPEN"
+		(property "Value" "0R"
 			(at 182.88 114.776 0)
 			(effects
 				(font
@@ -13262,7 +13544,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 182.88 111.76 0)
 			(effects
 				(font
@@ -13271,7 +13553,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
 			(at 182.88 111.76 0)
 			(effects
 				(font
@@ -13280,7 +13562,25 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 182.88 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 182.88 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
 			(at 182.88 111.76 0)
 			(effects
 				(font
@@ -13331,7 +13631,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 111.76 0)
 			(effects
 				(font
@@ -13349,7 +13649,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 195.58 111.76 0)
 			(effects
 				(font
@@ -13400,7 +13700,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 121.92 0)
 			(effects
 				(font
@@ -13418,7 +13718,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 81.28 121.92 0)
 			(effects
 				(font
@@ -13469,7 +13769,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 121.92 0)
 			(effects
 				(font
@@ -13487,7 +13787,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 93.98 121.92 0)
 			(effects
 				(font
@@ -13538,7 +13838,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 121.92 0)
 			(effects
 				(font
@@ -13556,7 +13856,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 106.68 121.92 0)
 			(effects
 				(font
@@ -13607,7 +13907,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 121.92 0)
 			(effects
 				(font
@@ -13625,7 +13925,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 119.38 121.92 0)
 			(effects
 				(font
@@ -13650,13 +13950,12 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
 		(at 132.08 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
 		(dnp no)
 		(uuid "290f2482-90cc-507f-81f4-5fbe577f588e")
 		(property "Reference" "JP905"
@@ -13667,7 +13966,7 @@
 				)
 			)
 		)
-		(property "Value" "OPEN"
+		(property "Value" "0R"
 			(at 132.08 124.936 0)
 			(effects
 				(font
@@ -13676,7 +13975,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 132.08 121.92 0)
 			(effects
 				(font
@@ -13685,7 +13984,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
 			(at 132.08 121.92 0)
 			(effects
 				(font
@@ -13694,7 +13993,25 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 132.08 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 132.08 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
 			(at 132.08 121.92 0)
 			(effects
 				(font
@@ -13745,7 +14062,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 121.92 0)
 			(effects
 				(font
@@ -13763,7 +14080,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 144.78 121.92 0)
 			(effects
 				(font
@@ -13814,7 +14131,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 121.92 0)
 			(effects
 				(font
@@ -13832,7 +14149,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 157.48 121.92 0)
 			(effects
 				(font
@@ -13883,7 +14200,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 121.92 0)
 			(effects
 				(font
@@ -13901,7 +14218,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 170.18 121.92 0)
 			(effects
 				(font
@@ -13952,7 +14269,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 121.92 0)
 			(effects
 				(font
@@ -13970,7 +14287,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 182.88 121.92 0)
 			(effects
 				(font
@@ -14021,7 +14338,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 121.92 0)
 			(effects
 				(font
@@ -14039,7 +14356,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 195.58 121.92 0)
 			(effects
 				(font
@@ -14090,7 +14407,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 132.08 0)
 			(effects
 				(font
@@ -14108,7 +14425,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 81.28 132.08 0)
 			(effects
 				(font
@@ -14159,7 +14476,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 132.08 0)
 			(effects
 				(font
@@ -14177,7 +14494,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 93.98 132.08 0)
 			(effects
 				(font
@@ -14228,7 +14545,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 132.08 0)
 			(effects
 				(font
@@ -14246,7 +14563,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 106.68 132.08 0)
 			(effects
 				(font
@@ -14271,13 +14588,12 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
 		(at 119.38 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
 		(dnp no)
 		(uuid "5ed6d329-6955-5e10-afcf-3b7e964db602")
 		(property "Reference" "JP1004"
@@ -14288,7 +14604,7 @@
 				)
 			)
 		)
-		(property "Value" "OPEN"
+		(property "Value" "0R"
 			(at 119.38 135.096 0)
 			(effects
 				(font
@@ -14297,7 +14613,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 119.38 132.08 0)
 			(effects
 				(font
@@ -14306,7 +14622,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
 			(at 119.38 132.08 0)
 			(effects
 				(font
@@ -14315,7 +14631,25 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 119.38 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 119.38 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
 			(at 119.38 132.08 0)
 			(effects
 				(font
@@ -14366,7 +14700,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 132.08 0)
 			(effects
 				(font
@@ -14384,7 +14718,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 132.08 132.08 0)
 			(effects
 				(font
@@ -14435,7 +14769,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 132.08 0)
 			(effects
 				(font
@@ -14453,7 +14787,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 144.78 132.08 0)
 			(effects
 				(font
@@ -14504,7 +14838,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 132.08 0)
 			(effects
 				(font
@@ -14522,7 +14856,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 157.48 132.08 0)
 			(effects
 				(font
@@ -14573,7 +14907,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 132.08 0)
 			(effects
 				(font
@@ -14591,7 +14925,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 170.18 132.08 0)
 			(effects
 				(font
@@ -14642,7 +14976,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 132.08 0)
 			(effects
 				(font
@@ -14660,7 +14994,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 182.88 132.08 0)
 			(effects
 				(font
@@ -14711,7 +15045,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 132.08 0)
 			(effects
 				(font
@@ -14729,7 +15063,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 195.58 132.08 0)
 			(effects
 				(font
@@ -14780,7 +15114,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 142.24 0)
 			(effects
 				(font
@@ -14798,7 +15132,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 81.28 142.24 0)
 			(effects
 				(font
@@ -14849,7 +15183,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 142.24 0)
 			(effects
 				(font
@@ -14867,7 +15201,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 93.98 142.24 0)
 			(effects
 				(font
@@ -14892,13 +15226,12 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
 		(at 106.68 142.24 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
 		(dnp no)
 		(uuid "d85c6229-39c3-5480-bc4e-f8759aff7ebd")
 		(property "Reference" "JP1103"
@@ -14909,7 +15242,7 @@
 				)
 			)
 		)
-		(property "Value" "OPEN"
+		(property "Value" "0R"
 			(at 106.68 145.256 0)
 			(effects
 				(font
@@ -14918,7 +15251,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 106.68 142.24 0)
 			(effects
 				(font
@@ -14927,7 +15260,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
 			(at 106.68 142.24 0)
 			(effects
 				(font
@@ -14936,7 +15269,25 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 106.68 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 106.68 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
 			(at 106.68 142.24 0)
 			(effects
 				(font
@@ -14987,7 +15338,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 142.24 0)
 			(effects
 				(font
@@ -15005,7 +15356,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 119.38 142.24 0)
 			(effects
 				(font
@@ -15056,7 +15407,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 142.24 0)
 			(effects
 				(font
@@ -15074,7 +15425,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 132.08 142.24 0)
 			(effects
 				(font
@@ -15125,7 +15476,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 142.24 0)
 			(effects
 				(font
@@ -15143,7 +15494,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 144.78 142.24 0)
 			(effects
 				(font
@@ -15194,7 +15545,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 142.24 0)
 			(effects
 				(font
@@ -15212,7 +15563,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 157.48 142.24 0)
 			(effects
 				(font
@@ -15263,7 +15614,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 142.24 0)
 			(effects
 				(font
@@ -15281,7 +15632,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 170.18 142.24 0)
 			(effects
 				(font
@@ -15332,7 +15683,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 142.24 0)
 			(effects
 				(font
@@ -15350,7 +15701,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 182.88 142.24 0)
 			(effects
 				(font
@@ -15401,7 +15752,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 142.24 0)
 			(effects
 				(font
@@ -15419,7 +15770,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 195.58 142.24 0)
 			(effects
 				(font
@@ -15470,7 +15821,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 152.4 0)
 			(effects
 				(font
@@ -15488,7 +15839,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 81.28 152.4 0)
 			(effects
 				(font
@@ -15513,13 +15864,12 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
 		(at 93.98 152.4 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
 		(dnp no)
 		(uuid "92a1a616-1b48-59f6-8ab9-be882d7073a1")
 		(property "Reference" "JP1202"
@@ -15530,7 +15880,7 @@
 				)
 			)
 		)
-		(property "Value" "OPEN"
+		(property "Value" "0R"
 			(at 93.98 155.416 0)
 			(effects
 				(font
@@ -15539,7 +15889,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 93.98 152.4 0)
 			(effects
 				(font
@@ -15548,7 +15898,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
 			(at 93.98 152.4 0)
 			(effects
 				(font
@@ -15557,7 +15907,25 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 93.98 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 93.98 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
 			(at 93.98 152.4 0)
 			(effects
 				(font
@@ -15608,7 +15976,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 152.4 0)
 			(effects
 				(font
@@ -15626,7 +15994,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 106.68 152.4 0)
 			(effects
 				(font
@@ -15677,7 +16045,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 152.4 0)
 			(effects
 				(font
@@ -15695,7 +16063,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 119.38 152.4 0)
 			(effects
 				(font
@@ -15746,7 +16114,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 152.4 0)
 			(effects
 				(font
@@ -15764,7 +16132,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 132.08 152.4 0)
 			(effects
 				(font
@@ -15815,7 +16183,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 152.4 0)
 			(effects
 				(font
@@ -15833,7 +16201,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 144.78 152.4 0)
 			(effects
 				(font
@@ -15884,7 +16252,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 152.4 0)
 			(effects
 				(font
@@ -15902,7 +16270,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 157.48 152.4 0)
 			(effects
 				(font
@@ -15953,7 +16321,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 152.4 0)
 			(effects
 				(font
@@ -15971,7 +16339,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 170.18 152.4 0)
 			(effects
 				(font
@@ -16022,7 +16390,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 152.4 0)
 			(effects
 				(font
@@ -16040,7 +16408,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 182.88 152.4 0)
 			(effects
 				(font
@@ -16091,7 +16459,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 152.4 0)
 			(effects
 				(font
@@ -16109,7 +16477,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 195.58 152.4 0)
 			(effects
 				(font
@@ -16134,13 +16502,12 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "pas2throttle:SolderJumper_2_Bridged")
 		(at 81.28 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files no)
 		(dnp no)
 		(uuid "aadb46aa-75c3-5c68-89ce-b053c2fe431d")
 		(property "Reference" "JP1301"
@@ -16151,7 +16518,7 @@
 				)
 			)
 		)
-		(property "Value" "OPEN"
+		(property "Value" "0R"
 			(at 81.28 165.576 0)
 			(effects
 				(font
@@ -16160,7 +16527,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 81.28 162.56 0)
 			(effects
 				(font
@@ -16169,7 +16536,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
 			(at 81.28 162.56 0)
 			(effects
 				(font
@@ -16178,7 +16545,25 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "0R 0603 jumper on hand-solder pads: unsolder to disconnect"
+			(at 81.28 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 81.28 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
 			(at 81.28 162.56 0)
 			(effects
 				(font
@@ -16229,7 +16614,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 162.56 0)
 			(effects
 				(font
@@ -16247,7 +16632,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 93.98 162.56 0)
 			(effects
 				(font
@@ -16298,7 +16683,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 162.56 0)
 			(effects
 				(font
@@ -16316,7 +16701,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 106.68 162.56 0)
 			(effects
 				(font
@@ -16367,7 +16752,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 162.56 0)
 			(effects
 				(font
@@ -16385,7 +16770,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 119.38 162.56 0)
 			(effects
 				(font
@@ -16436,7 +16821,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 162.56 0)
 			(effects
 				(font
@@ -16454,7 +16839,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 132.08 162.56 0)
 			(effects
 				(font
@@ -16505,7 +16890,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 162.56 0)
 			(effects
 				(font
@@ -16523,7 +16908,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 144.78 162.56 0)
 			(effects
 				(font
@@ -16574,7 +16959,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 162.56 0)
 			(effects
 				(font
@@ -16592,7 +16977,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 157.48 162.56 0)
 			(effects
 				(font
@@ -16643,7 +17028,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 162.56 0)
 			(effects
 				(font
@@ -16661,7 +17046,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 170.18 162.56 0)
 			(effects
 				(font
@@ -16712,7 +17097,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 162.56 0)
 			(effects
 				(font
@@ -16730,7 +17115,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 182.88 162.56 0)
 			(effects
 				(font
@@ -16781,7 +17166,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 162.56 0)
 			(effects
 				(font
@@ -16799,7 +17184,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
 			(at 195.58 162.56 0)
 			(effects
 				(font

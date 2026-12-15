@@ -95,8 +95,9 @@ def inputs():
         dc = sh.pl(cl, 40, yc - 1.5, r=270)
         sh.pwr("+3V3", dc.p(1))
         sh.w(rser.p(2), rdn.p(1), cc.p(1), dc.p(2), P(46, yc))
-        sh.hl(sig, P(46, yc), 0, "output")
-        sh.T(note, 54, yc - 0.6)
+        jp = sh.pl(D.IOJP[sig], 48, yc, fields="above", hide_val=False)      # 0R: unsolder to free the ESP32 pin
+        sh.hl(sig, jp.p(2), 0, "output")
+        sh.T(note, 56, yc - 0.6)
     sh.title("Why this cell (same as the VELION mainboard inputs, adapted to 5V accessories)", 5, 65)
     sh.T("SMF6.0A TVS right at the screw terminal: clamps ESD / harness transients before anything else.\n"
          "Digital (PAS, brakes): 2k2 pull-up to fused +5V_SENS -> works with open-collector hall sensors and plain switches to GND.\n"
@@ -104,7 +105,8 @@ def inputs():
          "Analog (throttles, joystick, pot): 10k / 15k divider: 5V -> 3.0V full scale (hall throttle 0.8..4.2V -> 0.5..2.5V).\n"
          "   RC: Rth = 10k || 15k = 6k, C = 100nF -> fc = 265 Hz.  Open input reads 0 V (pull-down) = throttle closed.\n"
          "1N4148W to +3V3: last-resort clamp, the 10k series resistor limits the fault current to < 2 mA even at 24 V.\n"
-         "+5V_SENS is the fused sensor supply (1.1 A PTC on the Power sheet): >= 500 mA for PAS + hall brakes + throttles.",
+         "+5V_SENS is the fused sensor supply (1.1 A PTC on the Power sheet): >= 500 mA for PAS + hall brakes + throttles.\n"
+         "JP1..JP6 (0R, fitted): unsolder one to free its ESP32 pin from that input (e.g. to reuse the pin on the EXP header).",
          5, 67)
     sh.write(5)
     return sh
@@ -130,7 +132,8 @@ def drivers():
         cB = sh.pl(c2, 29, yc + 1.5, fields="left")
         gnd_g(sh, 29, yc + 3)
         u = sh.pl("U4", 35, yc + 1, unit=unit)
-        sh.w(P(10, yc), a.p(1), b.p(1))
+        sh.pl("JP%d" % (6 + ch), 12, yc, fields="above")      # 0R: unsolder to free the ESP32 pin
+        sh.w(a.p(1), b.p(1))
         sh.w(b.p(2), cA.p(1), d.p(1))
         sh.w(d.p(2), cB.p(1), u.p({1: 3, 2: 5}[unit]))
         minus = u.p({1: 2, 2: 6}[unit])
@@ -473,7 +476,7 @@ def sensors():
 # ============================================================================= SPLITTER
 def splitter():
     sh = S("Splitter", "splitter.kicad_sch", "A3", D.SHEETS[5][2])
-    sh.title("CABLE SPLITTER  -  10-wire main cable to any output, one solder jumper per connection (bottom side)", 5, 4.5)
+    sh.title("CABLE SPLITTER  -  10-wire main cable to any output, one 0603 jumper per connection (top side)", 5, 4.5)
     # main cable terminal + display terminal: labels
     j10 = sh.pl("J10", 8, 18, mirror=True, fields="left")
     for i, m in enumerate(D.SPLIT_MAIN):
@@ -507,9 +510,11 @@ def splitter():
             sh.w(jp.p(2), P(XS[i] + 4, y))
     sh.title("HOW TO USE", 86, 9)
     sh.T("Replaces a Bafang-style 1T4 cable splitter.  The main cable from the controller lands on J10 (any wire order),\n"
-         "each output line is a row above.  Bridge ONE jumper per used output: JP<row><main pin>, e.g. JP1301 = D1 <- M1.\n"
-         "A main conductor may feed several outputs (bridge several jumpers in its column), never bridge two main\n"
-         "conductors to the same output.  All jumpers are open as delivered.\n\n"
+         "each output line is a row above.  Close ONE jumper per used output: JP<row><main pin>, e.g. JP1301 = D1 <- M1.\n"
+         "Every position is a 0603 footprint with hand-solder pads (0.85 mm gap): bridge it with solder or fit a 0R.\n"
+         "A main conductor may feed several outputs (close several jumpers in its column), never close two main\n"
+         "conductors onto the same output.  As delivered, the 11 jumpers of the example below are fitted (0R),\n"
+         "all others are open: unsolder / add 0R to match another harness.\n\n"
          "Outputs (rows):\n"
          "  D1..D6         J11 display terminal (pure pass-through, nothing else on these nets)\n"
          "  5V R / GND R   driver R supply input (J2 pins 1-2): the main cable can power the board\n"
@@ -519,7 +524,7 @@ def splitter():
          "!! The main cable carries battery voltage (up to 60 V on the display power wire).  A jumper from a battery\n"
          "!! wire to 5V R, THR R, BRK or AN destroys the 5 V / 3.3 V parts.  Check each wire with a meter first.\n"
          "Each matrix line is rated 1 A (0.8 mm inner-layer track): lamp / display power only, never motor current.", 86, 11)
-    sh.title("EXAMPLE: BAFANG 1T4 MAIN CABLE, wired to J10 in pin order", 86, 41)
+    sh.title("FITTED AT THE FACTORY: BAFANG 1T4 MAIN CABLE, wired to J10 in pin order", 86, 41)
     sh.T("M1 RD power   M2 BL key   M3 BK GND   M4 GR display   M5 YL display\n"
          "M6 BR lamp    M7 PL +5V   M8 GY throttle   M9 WH brake   M10 OR reverse\n\n"
          "Display 6-pin (RD BL BK GR YL WH):  JP1301 JP1202 JP1103 JP1004 JP905 JP809\n"

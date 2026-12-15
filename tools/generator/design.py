@@ -26,7 +26,8 @@ FP = dict(
     TB4="TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal",
     TB6="TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-6-3.5-H_1x06_P3.50mm_Horizontal",
     TB10="TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal",
-    SJ="pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical",
+    R0603HS="Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    SJ="pas2throttle:SolderJumper_0603_HandSolder_Open",
     HDR5="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
     MH="MountingHole:MountingHole_3.2mm_M3",
 )
@@ -101,6 +102,12 @@ def SCHOTTKY(ref, a, k):
 
 def PTC(ref, a, b):
     part(ref, "Device:Polyfuse_Small", "1.1A", FP["PTC"], {"1": a, "2": b}, "C269119", "SMD1206B110TFT", rot=90)
+
+
+def JP0R(ref, a, b, **kw):
+    """0R in 0603 hand-solder pads, fitted: remove it (or cut it) to disconnect a line."""
+    part(ref, "Jumper:SolderJumper_2_Bridged", "0R", FP["R0603HS"], {"1": a, "2": b}, "C21189", "0603WAF0000T5E",
+         jumper="bridged", **kw)
 
 
 def FLAG(ref, net):
@@ -211,8 +218,9 @@ PTC("F", "GND_DRV2", "GND")
 for ch, pwm, u, pins in ((1, "THR1_PWM", 1, ("3", "2", "1")), (2, "THR2_PWM", 2, ("5", "6", "7"))):
     group("Throttle %d: 20kHz PWM -> 2x RC (fc 160Hz) -> gain 1.5 -> 0..4.6V" % ch)
 
-    R("R", "10k", pwm, "GND")
-    R("R", "10k", pwm, "THR%d_F1" % ch)
+    JP0R("JP%d" % (6 + ch), pwm, pwm + "_C")
+    R("R", "10k", pwm + "_C", "GND")
+    R("R", "10k", pwm + "_C", "THR%d_F1" % ch)
     C("C", "100n", "THR%d_F1" % ch)
     R("R", "10k", "THR%d_F1" % ch, "THR%d_F2" % ch)
     C("C", "100n", "THR%d_F2" % ch)
@@ -244,23 +252,27 @@ part("J7", "Connector:Screw_Terminal_01x03", "BRAKE_R", FP["TB3"],
 
 
 
+# 0R per MCU input (fitted): unsolder it to free the ESP32 pin from that function
+IOJP = {"PAS_A": "JP1", "PAS_B": "JP2", "BRK_L": "JP3", "BRK_R": "JP4", "AN1": "JP5", "AN2": "JP6"}
 for sig, title in (("PAS_A", "PAS A (3-wire PAS signal / 4-wire PAS channel A)"), ("PAS_B", "PAS B (4-wire PAS channel B, leave open on 3-wire PAS)"),
                    ("BRK_L", "Brake L (switch to GND or 3-wire hall brake)"), ("BRK_R", "Brake R (switch to GND or 3-wire hall brake)")):
     group("Digital input %s: TVS, 2k2 pull-up to 5V, 10k/20k divider (5V -> 3.33V), 10nF, clamp to 3V3" % title)
     TVS("D", sig + "_IN")
     R("R", "2k2", "+5V_SENS", sig + "_IN")
-    R("R", "10k", sig + "_IN", sig)
-    R("R", "20k", sig, "GND")
-    C("C", "10n", sig)
-    CLAMP("D", sig)
+    R("R", "10k", sig + "_IN", sig + "_C")
+    R("R", "20k", sig + "_C", "GND")
+    C("C", "10n", sig + "_C")
+    CLAMP("D", sig + "_C")
+    JP0R(IOJP[sig], sig + "_C", sig)
 
 for sig, title in (("AN1", "Analog 1 (throttle A / joystick X / pot)"), ("AN2", "Analog 2 (throttle B / joystick Y / pot)")):
     group("%s: TVS, 10k/15k divider (5V -> 3.0V), 100nF, clamp to 3V3" % title)
     TVS("D", sig + "_IN")
-    R("R", "10k", sig + "_IN", sig)
-    R("R", "15k", sig, "GND")
-    C("C", "100n", sig)
-    CLAMP("D", sig)
+    R("R", "10k", sig + "_IN", sig + "_C")
+    R("R", "15k", sig + "_C", "GND")
+    C("C", "100n", sig + "_C")
+    CLAMP("D", sig + "_C")
+    JP0R(IOJP[sig], sig + "_C", sig)
 
 
 # ===================================================================== SENSORS
@@ -293,8 +305,9 @@ C("C", "100n", "+3V3")
 sheet("Splitter")
 SPLIT_MAIN = ["M%d" % i for i in range(1, 11)]
 # (net, short silkscreen name) in matrix column order, left -> right on the board
-SPLIT_OUT = [("AN1_IN", "AN1"), ("AN2_IN", "AN2"), ("BRK_L_IN", "BRK L"), ("BRK_R_IN", "BRK R"),
-             ("THR2_OUT", "THR R"), ("GND_DRV2", "GND R"), ("5V_DRV2", "5V R")] + \
+# (net, 2-character silkscreen code) in matrix column order, left -> right on the board
+SPLIT_OUT = [("AN1_IN", "A1"), ("AN2_IN", "A2"), ("BRK_L_IN", "BL"), ("BRK_R_IN", "BR"),
+             ("THR2_OUT", "TH"), ("GND_DRV2", "GN"), ("5V_DRV2", "5V")] + \
             [("DISP%d" % i, "D%d" % i) for i in range(6, 0, -1)]
 group("Main cable (controller side, 10 wires)")
 part("J10", "Connector:Screw_Terminal_01x10", "MAIN", FP["TB10"], {str(i): SPLIT_MAIN[i - 1] for i in range(1, 11)},
@@ -302,10 +315,18 @@ part("J10", "Connector:Screw_Terminal_01x10", "MAIN", FP["TB10"], {str(i): SPLIT
 group("Display cable (6 wires)")
 part("J11", "Connector:Screw_Terminal_01x06", "DISPLAY", FP["TB6"], {str(i): "DISP%d" % i for i in range(1, 7)},
      "C5290323", "DB125-3.5-6P-GN-S")
-group("Jumper matrix: JP<output><main pin>, pin 1 = main cable conductor, pin 2 = output line")
+# fitted by JLC (0R): the Bafang 1T4 wiring, main cable wired to J10 in cable order
+# (1 RD power, 2 BL key, 3 BK GND, 4 GR, 5 YL display, 6 BR lamp, 7 PL +5V, 8 GY throttle, 9 WH brake, 10 OR)
+SPLIT_FITTED = {("DISP1", "M1"), ("DISP2", "M2"), ("DISP3", "M3"), ("DISP4", "M4"), ("DISP5", "M5"), ("DISP6", "M9"),
+                ("5V_DRV2", "M7"), ("GND_DRV2", "M3"), ("THR2_OUT", "M8"), ("BRK_L_IN", "M9"), ("BRK_R_IN", "M9")}
+group("Jumper matrix: JP<output><main pin>, pin 1 = main cable conductor, pin 2 = output line, 0603 hand-solder pads")
 for j, (o, _) in enumerate(SPLIT_OUT):
     for i, m in enumerate(SPLIT_MAIN):
-        part("JP%d%02d" % (j + 1, i + 1), "Jumper:SolderJumper_2_Open", "OPEN", FP["SJ"], {"1": m, "2": o}, jumper=True)
+        ref = "JP%d%02d" % (j + 1, i + 1)
+        if (o, m) in SPLIT_FITTED:
+            JP0R(ref, m, o)
+        else:
+            part(ref, "Jumper:SolderJumper_2_Open", "OPEN", FP["SJ"], {"1": m, "2": o}, jumper="open")
 
 # ============================================================ project library
 # new symbol name -> (source lib_id, footprint name, LCSC, MPN, manufacturer)
@@ -337,8 +358,10 @@ LIBSPEC = {
                      "C5290323", "DB125-3.5-6P-GN-S", "Screw terminal 6 pin, 3.5mm pitch, horizontal wire entry"),
     "DB125-3.5-10P": ("Connector:Screw_Terminal_01x10", "TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal",
                       "C5184956", "DB125-3.5-10P-GN-S", "Screw terminal 10 pin, 3.5mm pitch, horizontal wire entry"),
-    "SolderJumper_2_Open": ("Jumper:SolderJumper_2_Open", "SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical", "", "",
-                            "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"),
+    "SolderJumper_2_Open": ("Jumper:SolderJumper_2_Open", "SolderJumper_0603_HandSolder_Open", "", "",
+                            "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"),
+    "SolderJumper_2_Bridged": ("Jumper:SolderJumper_2_Bridged", "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder", "C21189",
+                               "0603WAF0000T5E", "0R 0603 jumper on hand-solder pads: unsolder to disconnect"),
     "Conn_01x05": ("Connector_Generic:Conn_01x05", "PinHeader_1x05_P2.54mm_Vertical", "", "", ""),
     "MountingHole": ("Mechanical:MountingHole", "MountingHole_3.2mm_M3", "", "", ""),
 }

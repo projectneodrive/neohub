@@ -128,21 +128,11 @@ def add_text(s, x, y, size=1.0, bold=False, layer=pcbnew.F_SilkS, just=0):
 
 
 # terminal names + pin order (left -> right as seen from the top)
-LABEL_AT = {"J4": (33.5, 11.0), "J5": (58.0, 11.0), "J6": (82.0, 11.0), "J7": (104.0, 11.0),
-            "J1": (43.0, 39.5), "J3": (72.5, 39.5), "J2": (95.0, 42.5), "J11": (132.0, 10.2)}
-for ref, (name, pins) in PL.TERM_LABELS.items():
-    x0, rot = PL.P[ref][0], PL.P[ref][2]
-    order = list(pins) if rot == 0 else list(reversed(pins))
-    x, y = LABEL_AT[ref]
-    add_text(name, x, y, 1.0, True)
-    add_text(" ".join(order), x, y + 1.6, 0.8)
-    add_text("<- " + ("wire entry: wall" if rot == 0 else "wire entry: wall"), x, y + 3.0, 0.8) if False else None
-# splitter: main cable pin names next to J10, note over the matrix
+# ---- splitter matrix (top side): row = main cable line M1..M10, column = output code
 for k, ym in enumerate(PL.M_Y):
-    add_text("M%d" % (k + 1), 142.8, ym, 0.8, just=1)
-add_text("MAIN", 140.5, 46.8, 1.0, True)
-add_text("SPLITTER\nsolder jumpers\non the bottom", 128.0, 28.0, 1.0, True)
-
+    add_text("M%d" % (k + 1), PL.M_LABEL_X, ym - 1.65, 0.8, just=1)
+for j, (_, code) in enumerate(PL.D.SPLIT_OUT):
+    add_text(code, PL.O_X[j] + 1.0, PL.O_LABEL_Y, 0.8)
 
 obst_b = []
 for fp in board.GetFootprints():
@@ -155,7 +145,7 @@ obst_b = unary_union(obst_b)
 placed_b = []
 
 
-def add_btext(s, x, y, size=0.8, angle=0, bold=False):
+def add_btext(s, x, y, size=0.8, angle=0, bold=False, just=0):
     t = pcbnew.PCB_TEXT(board)
     t.SetText(s)
     t.SetLayer(pcbnew.B_SilkS)
@@ -164,6 +154,8 @@ def add_btext(s, x, y, size=0.8, angle=0, bold=False):
     t.SetTextThickness(MM(0.2 if bold else 0.15))
     t.SetTextAngleDegrees(angle)
     t.SetPosition(pt(x, y))
+    if just:    # as read from the bottom: -1 = text grows to the left of x on the top view, +1 = to the right
+        t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT if just > 0 else pcbnew.GR_TEXT_H_ALIGN_RIGHT)
     board.Add(t)
     g = to_poly(t, pcbnew.B_SilkS)
     if not inner.contains(g) or g.intersects(obst_b) or any(g.intersects(p) for p in placed_b):
@@ -171,16 +163,39 @@ def add_btext(s, x, y, size=0.8, angle=0, bold=False):
     placed_b.append(g.buffer(0.15))
 
 
-# bottom side: output names under the matrix columns, main cable pins beside the rows
-for j, (_, nm) in enumerate(PL.D.SPLIT_OUT):
-    add_btext(nm, PL.O_X[j], 49.0, 0.8, 90)
-for k, ym in enumerate(PL.M_Y):
-    add_btext("M%d" % (k + 1), 143.5, ym, 0.8)
-add_btext("SPLITTER: bridge ONE jumper per output column", 112.4, 28.0, 0.8, 90, True)
-add_btext("row = main cable pin (J10)  CHECK VOLTS", 114.3, 28.0, 0.8, 90)
+# ---- terminals (bottom side, the butted terminals leave no room on top): pin names next to each pin + name
+for ref, (name, pins) in PL.TERM_LABELS.items():
+    fp = board.FindFootprintByReference(ref)
+    pp = {int(p.GetNumber()): (pcbnew.ToMM(p.GetPosition().x) - PL.OX, pcbnew.ToMM(p.GetPosition().y) - PL.OY)
+          for p in fp.Pads()}
+    rot = PL.P[ref][2]
+    ux, uy = {0: (0, -1), 180: (0, 1), 90: (-1, 0)}[rot]          # towards the board inside
+    for n, nm in enumerate(pins, 1):
+        x, y = pp[n]
+        if rot == 90:
+            add_btext(nm, x - 2.6, y, 0.8, 0, just=0)
+        else:
+            add_btext(nm, x, y + uy * 2.2, 0.8)
+    xs = [v[0] for v in pp.values()]
+    ys = [v[1] for v in pp.values()]
+    cx, cyy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    if rot == 90:
+        add_btext(name, cx - 4.6, cyy, 1.0, 90, True)
+    else:
+        add_btext(name, cx, cyy + uy * 3.5, 1.0, 0, True)
 
-add_text("pas2throttle v0.1", 38.0, 32.0, 1.2, True)
-add_text("In1 = X  In2 = Y", 38.0, 34.0, 0.8)
+for k, line in enumerate(("pas2throttle v0.1   In1 = X  In2 = Y", "",
+                          "SPLITTER (top side): close ONE jumper",
+                          "per output column; row M1..M10 = J10 pin.",
+                          "0603 pads: solder bridge or 0R.",
+                          "A1 A2 = THROTTLE A / B  SIG",
+                          "BL BR = BRAKE L / R  SW",
+                          "TH GN 5V = DRIVER R  THR / GND / 5V",
+                          "D1..D6 = DISPLAY",
+                          "Factory 0R = Bafang 1T4 cable order:",
+                          "CHECK VOLTAGES BEFORE CONNECTING")):
+    if line:
+        add_btext(line, 44.0, 37.0 + 1.5 * k, 0.8, 0, k in (0, 9, 10))
 
 # reference designators: keep where they fit, else move around the part, else hide (they stay on F.Fab)
 hidden = []
@@ -189,7 +204,8 @@ for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
     ref.SetTextSize(pcbnew.VECTOR2I(MM(0.8), MM(0.8)))
     ref.SetTextThickness(MM(0.12))
     ref.SetKeepUpright(True)
-    if fp.GetReference().startswith(("H", "JP")):   # holes; jumpers are named by the bottom matrix silkscreen
+    if fp.GetReference().startswith("H") or (fp.GetReference().startswith("JP") and len(fp.GetReference()) > 3):
+        # holes; matrix jumpers are named by the row / column silkscreen
         ref.SetVisible(False)
         continue
     fp.BuildCourtyardCaches()

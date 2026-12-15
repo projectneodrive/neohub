@@ -23,3 +23,4 @@ Generic 0603 resistors/capacitors are JLC basic parts; their LCSC numbers are in
 | DB125-3.5-4P-GN-S | DORABO | [C2757925](https://www.lcsc.com/product-detail/C2757925.html) | J3 | [DORABO_DB125-3.5-4P-GN-S_C2757925.pdf](DORABO_DB125-3.5-4P-GN-S_C2757925.pdf) |
 | DB125-3.5-6P-GN-S | DORABO | [C5290323](https://www.lcsc.com/product-detail/C5290323.html) | J11 | [DORABO_DB125-3.5-6P-GN-S_C5290323.pdf](DORABO_DB125-3.5-6P-GN-S_C5290323.pdf) |
 | DB125-3.5-10P-GN-S | DORABO | [C5184956](https://www.lcsc.com/product-detail/C5184956.html) | J10 | [DORABO_DB125-3.5-10P-GN-S_C5184956.pdf](DORABO_DB125-3.5-10P-GN-S_C5184956.pdf) |
+| 0603WAF0000T5E | UNI-ROYAL | [C21189](https://www.lcsc.com/product-detail/C21189.html) | JP1, JP2, JP3, JP4, JP5, JP6, JP7, JP8, JP309, JP409, JP508, JP603, JP707, JP809, JP905, JP1004, JP1103, JP1202, JP1301 | [UNI-ROYAL_0603WAF0000T5E_C21189.pdf](UNI-ROYAL_0603WAF0000T5E_C21189.pdf) |
