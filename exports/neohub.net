@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/runner/work/neohub/neohub/neohub.kicad_sch")
-		(date "2026-12-15T22:49:57")
+		(date "2026-12-15T22:54:23")
 		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
 		(sheet
 			(number "1")
