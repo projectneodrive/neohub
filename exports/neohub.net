@@ -1,9 +1,9 @@
 (export
 	(version "E")
 	(design
-		(source "C:\\Users\\Nathann\\ClawdDrive\\Electronique\\pas2throttle\\neohub.kicad_sch")
-		(date "2026-12-15T23:09:36")
-		(tool "Eeschema 10.0.0")
+		(source "/home/runner/work/neohub/neohub/neohub.kicad_sch")
+		(date "2026-12-15T22:12:11")
+		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
 		(sheet
 			(number "1")
 			(name "/")
@@ -1404,19 +1404,16 @@
 							(num "SH")
 						)
 						(pin
-							(num "A1")
-						)
-						(pin
-							(num "A12")
-						)
-						(pin
 							(num "B1")
 						)
 						(pin
 							(num "B12")
 						)
 						(pin
-							(num "A4")
+							(num "A1")
+						)
+						(pin
+							(num "A12")
 						)
 						(pin
 							(num "A9")
@@ -1426,6 +1423,9 @@
 						)
 						(pin
 							(num "B9")
+						)
+						(pin
+							(num "A4")
 						)
 						(pin
 							(num "A5")
@@ -3264,46 +3264,10 @@
 							(num "3")
 						)
 						(pin
-							(num "2")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "56")
-						)
-						(pin
-							(num "58")
-						)
-						(pin
-							(num "59")
-						)
-						(pin
-							(num "60")
-						)
-						(pin
-							(num "61")
-						)
-						(pin
-							(num "62")
-						)
-						(pin
-							(num "63")
-						)
-						(pin
-							(num "64")
+							(num "55")
 						)
 						(pin
 							(num "65")
-						)
-						(pin
-							(num "57")
-						)
-						(pin
-							(num "42")
-						)
-						(pin
-							(num "43")
 						)
 						(pin
 							(num "46")
@@ -3333,7 +3297,43 @@
 							(num "54")
 						)
 						(pin
-							(num "55")
+							(num "56")
+						)
+						(pin
+							(num "57")
+						)
+						(pin
+							(num "58")
+						)
+						(pin
+							(num "59")
+						)
+						(pin
+							(num "60")
+						)
+						(pin
+							(num "61")
+						)
+						(pin
+							(num "62")
+						)
+						(pin
+							(num "63")
+						)
+						(pin
+							(num "64")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "42")
+						)
+						(pin
+							(num "43")
 						)
 						(pin
 							(num "39")
@@ -14270,7 +14270,7 @@
 		(net
 			(code "1")
 			(name "+3V3")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C106")
 				(pin "1")
@@ -14567,7 +14567,7 @@
 		(net
 			(code "2")
 			(name "+5V")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C102")
 				(pin "1")
@@ -14658,7 +14658,7 @@
 		(net
 			(code "3")
 			(name "+5V_SENS")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C108")
 				(pin "1")
@@ -14899,7 +14899,7 @@
 		(net
 			(code "8")
 			(name "/Drivers/DISP_BAT")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J11")
 				(pin "1")
@@ -14922,7 +14922,7 @@
 		(net
 			(code "9")
 			(name "/Drivers/DISP_KEY")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J11")
 				(pin "2")
@@ -15095,7 +15095,7 @@
 		(net
 			(code "16")
 			(name "/Drivers/DRV1_BAT")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J1")
 				(pin "1")
@@ -15193,7 +15193,7 @@
 		(net
 			(code "20")
 			(name "/Drivers/DRV1_KEY")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J1")
 				(pin "2")
@@ -15410,7 +15410,7 @@
 		(net
 			(code "29")
 			(name "/Drivers/DRV2_BAT")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J2")
 				(pin "1")
@@ -15508,7 +15508,7 @@
 		(net
 			(code "33")
 			(name "/Drivers/DRV2_KEY")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J2")
 				(pin "2")
@@ -15725,7 +15725,7 @@
 		(net
 			(code "42")
 			(name "/Drivers/GND_DRV1")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "D301")
 				(pin "2")
@@ -15753,7 +15753,7 @@
 		(net
 			(code "43")
 			(name "/Drivers/GND_DRV2")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "D303")
 				(pin "2")
@@ -16368,7 +16368,7 @@
 		(net
 			(code "71")
 			(name "GND")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C101")
 				(pin "2")
@@ -17631,7 +17631,7 @@
 		(net
 			(code "94")
 			(name "VBUS")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C101")
 				(pin "1")
