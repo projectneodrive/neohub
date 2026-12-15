@@ -1,9 +1,9 @@
 (export
 	(version "E")
 	(design
-		(source "C:\\Users\\Nathann\\ClawdDrive\\Electronique\\pas2throttle\\pas2throttle.kicad_sch")
-		(date "2026-12-15T17:40:46")
-		(tool "Eeschema 10.0.0")
+		(source "/home/runner/work/pas2throttle/pas2throttle/pas2throttle.kicad_sch")
+		(date "2026-12-15T16:43:02")
+		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
 		(sheet
 			(number "1")
 			(name "/")
@@ -1452,19 +1452,16 @@
 							(num "SH")
 						)
 						(pin
-							(num "A1")
-						)
-						(pin
-							(num "A12")
-						)
-						(pin
 							(num "B1")
 						)
 						(pin
 							(num "B12")
 						)
 						(pin
-							(num "A4")
+							(num "A1")
+						)
+						(pin
+							(num "A12")
 						)
 						(pin
 							(num "A9")
@@ -1474,6 +1471,9 @@
 						)
 						(pin
 							(num "B9")
+						)
+						(pin
+							(num "A4")
 						)
 						(pin
 							(num "A5")
@@ -3297,39 +3297,6 @@
 							(num "3")
 						)
 						(pin
-							(num "2")
-						)
-						(pin
-							(num "48")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
-							(num "49")
-						)
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "50")
-						)
-						(pin
-							(num "51")
-						)
-						(pin
-							(num "52")
-						)
-						(pin
-							(num "53")
-						)
-						(pin
-							(num "47")
-						)
-						(pin
 							(num "36")
 						)
 						(pin
@@ -3348,6 +3315,9 @@
 							(num "41")
 						)
 						(pin
+							(num "47")
+						)
+						(pin
 							(num "42")
 						)
 						(pin
@@ -3361,6 +3331,36 @@
 						)
 						(pin
 							(num "46")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "48")
+						)
+						(pin
+							(num "49")
+						)
+						(pin
+							(num "50")
+						)
+						(pin
+							(num "51")
+						)
+						(pin
+							(num "52")
+						)
+						(pin
+							(num "53")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "14")
 						)
 						(pin
 							(num "4")
@@ -17055,7 +17055,7 @@
 		(net
 			(code "1")
 			(name "+3V3")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C106")
 				(pin "1")
@@ -17231,7 +17231,7 @@
 		(net
 			(code "2")
 			(name "+5V")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C102")
 				(pin "1")
@@ -17307,7 +17307,7 @@
 		(net
 			(code "3")
 			(name "+5V_SENS")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C108")
 				(pin "1")
@@ -17494,7 +17494,7 @@
 		(net
 			(code "6")
 			(name "/Drivers/GND_DRV1")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "D301")
 				(pin "2")
@@ -18671,7 +18671,7 @@
 		(net
 			(code "38")
 			(name "/Splitter/DISP1")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J11")
 				(pin "1")
@@ -18742,7 +18742,7 @@
 		(net
 			(code "39")
 			(name "/Splitter/DISP2")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J11")
 				(pin "2")
@@ -18813,7 +18813,7 @@
 		(net
 			(code "40")
 			(name "/Splitter/DISP3")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J11")
 				(pin "3")
@@ -18884,7 +18884,7 @@
 		(net
 			(code "41")
 			(name "/Splitter/DISP4")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J11")
 				(pin "4")
@@ -18955,7 +18955,7 @@
 		(net
 			(code "42")
 			(name "/Splitter/DISP5")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J11")
 				(pin "5")
@@ -19026,7 +19026,7 @@
 		(net
 			(code "43")
 			(name "/Splitter/DISP6")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J11")
 				(pin "6")
@@ -19097,7 +19097,7 @@
 		(net
 			(code "44")
 			(name "/Splitter/M1")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J10")
 				(pin "1")
@@ -19186,7 +19186,7 @@
 		(net
 			(code "45")
 			(name "/Splitter/M2")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J10")
 				(pin "2")
@@ -19275,7 +19275,7 @@
 		(net
 			(code "46")
 			(name "/Splitter/M3")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J10")
 				(pin "3")
@@ -19364,7 +19364,7 @@
 		(net
 			(code "47")
 			(name "/Splitter/M4")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J10")
 				(pin "4")
@@ -19453,7 +19453,7 @@
 		(net
 			(code "48")
 			(name "/Splitter/M5")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J10")
 				(pin "5")
@@ -19542,7 +19542,7 @@
 		(net
 			(code "49")
 			(name "/Splitter/M6")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J10")
 				(pin "6")
@@ -19631,7 +19631,7 @@
 		(net
 			(code "50")
 			(name "/Splitter/M7")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J10")
 				(pin "7")
@@ -19720,7 +19720,7 @@
 		(net
 			(code "51")
 			(name "/Splitter/M8")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J10")
 				(pin "8")
@@ -19809,7 +19809,7 @@
 		(net
 			(code "52")
 			(name "/Splitter/M9")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J10")
 				(pin "9")
@@ -19898,7 +19898,7 @@
 		(net
 			(code "53")
 			(name "/Splitter/M10")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "J10")
 				(pin "10")
@@ -19987,7 +19987,7 @@
 		(net
 			(code "54")
 			(name "GND")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C101")
 				(pin "2")
@@ -20856,7 +20856,7 @@
 		(net
 			(code "68")
 			(name "VBUS")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C101")
 				(pin "1")
