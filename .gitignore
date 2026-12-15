@@ -1,0 +1,28 @@
+# KiCad lock files (created while a project/file is open)
+*.lck
+
+# KiCad per-user view settings (open sheets, layer visibility, zoom)
+*.kicad_prl
+
+# KiCad automatic backups and local history (machine-local, large)
+*-backups/
+.history/
+.history
+
+# KiCad caches, autosaves and editor backups
+fp-info-cache
+_autosave-*
+\#auto_saved_files\#
+*.bak
+*-bak
+
+# Local tool / OS / editor clutter
+.claude/
+__pycache__/
+.DS_Store
+Thumbs.db
+*~
+
+# Generator build output
+tools/generator/build/
+tools/generator/dl/

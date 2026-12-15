@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "pas2throttle") (type "KiCad") (uri "${KIPRJMOD}/Libs/pas2throttle.pretty") (options "") (descr "Project footprints not in the KiCad library"))
+)

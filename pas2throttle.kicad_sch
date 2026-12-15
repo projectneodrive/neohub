@@ -1,0 +1,947 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "f9254d0d-c5ff-502f-af4d-aa3d7de3b563")
+	(paper "A3")
+	(title_block
+		(title "pas2throttle")
+		(date "2026-12-15")
+		(rev "0.1")
+		(company "PAS / joystick to e-bike throttle adapter")
+		(comment 1 "Overview, design notes and pin map")
+	)
+	(lib_symbols)
+	(text "5V from motor driver L / R (throttle supply) -> diode-OR on the Power sheet"
+		(exclude_from_sim no)
+		(at 101.6 34.544 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "3d51d25f-a0aa-5c2e-9af6-06df01fe3c2a")
+	)
+	(text "pas2throttle v0.1  -  PAS / joystick to e-bike throttle adapter, ESP32-C6"
+		(exclude_from_sim no)
+		(at 25.4 15.24 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "4a2a653e-a2f8-5ad8-8998-9201ed9015ee")
+	)
+	(text "DESIGN NOTES (v0.1)\n\nPower: the board runs from the 5V throttle supply of one or both motor drivers and/or USB-C.\n  The three sources are diode-OR'ed (SS34, 3 A) so they never back-feed each other (USB plugged while riding is safe).\n  +5V bulk 100uF + 2x22uF, +3V3 22uF + 100uF (LDO) + 22uF at the module: covers the Wi-Fi TX bursts.\n  Budget: ESP32-C6 radio off ~25-35 mA, BLE ~10-20 mA avg, op-amp + LEDs + IMU + baro ~5 mA.\n  Accessories (PAS, hall brakes, hall throttles) on +5V_SENS through a 1.1 A PTC: >= 500 mA available.\n  Wi-Fi TX peaks reach ~350 mA: firmware should enable Wi-Fi only when VBUS_SENSE shows USB power.\nProgramming: USB-C straight to the ESP32-C6 native USB Serial/JTAG (IO12/IO13), Arduino IDE \"ESP32C6 Dev Module\",\n  \"USB CDC On Boot: Enabled\". BOOT + RESET buttons for the ROM download mode fallback.\nGround: each driver ground goes through a 1.1 A PTC so a ground loop between the two drivers cannot flow through this board.\nInput protection (same cell as the VELION mainboard, adapted to 5V accessories):\n  connector -> SMF6.0A TVS -> (2k2 pull-up to fused 5V for digital) -> 10k series -> divider + RC -> 1N4148W clamp to 3V3 -> MCU.\nThrottle outputs: PWM -> 10k/100n -> 10k/100n -> LMV358 x1.5 -> 220R -> TVS -> connector. 10k pull-down keeps the output at 0V while the MCU is in reset.\n\nESP32-C6 PIN MAP\n  IO0  AN1 (throttle A / joystick X)     IO1  AN2 (throttle B / joystick Y)     IO2  EXP header (ADC)\n  IO3  V5_SENSE (rail, 22k/10k)         IO4  DRV1_SENSE (22k/10k)              IO5  DRV2_SENSE (22k/10k)\n  IO6  VBUS_SENSE (22k/10k)             IO7  status LED                        IO8  I2C SCL (strap, pulled up)\n  IO9  BOOT button                      IO12 USB D-    IO13 USB D+            IO14 I2C SDA\n  IO15 IMU INT1                         IO16/17 UART0 TX/RX (EXP header)\n  IO18 PAS_A     IO19 PAS_B     IO20 BRAKE_L     IO21 BRAKE_R     IO22 THROTTLE_L PWM     IO23 THROTTLE_R PWM\n  I2C: LSM6DS3TR-C @0x6A, BMP581 @0x46, MMC5603NJ @0x30"
+		(exclude_from_sim no)
+		(at 25.4 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "aa04417e-2dc6-510d-a5e7-2bb23f6886e0")
+	)
+	(sheet
+		(at 152.4 50.8)
+		(size 55.88 63.5)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "99c7183e-8624-5e49-910a-c961f2f85dda")
+		(property "Sheetname" "MCU"
+			(at 152.4 50.088 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 152.4 114.885 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "USB_DN" bidirectional
+			(at 152.4 55.88 180)
+			(uuid "9c383bbf-d565-517a-9747-eb1083cf78f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB_DP" bidirectional
+			(at 152.4 58.42 180)
+			(uuid "ae062283-6e11-56a9-a543-13c26e0a05f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "V5_SENSE" bidirectional
+			(at 152.4 63.5 180)
+			(uuid "ef45c35b-3f1d-5771-a0e1-adf5f2cef487")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "DRV1_SENSE" bidirectional
+			(at 152.4 66.04 180)
+			(uuid "bef94ab8-7e95-553a-ac8d-7061d6b4cebd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "DRV2_SENSE" bidirectional
+			(at 152.4 68.58 180)
+			(uuid "d7948090-a09e-5582-819d-25bde51ab102")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VBUS_SENSE" bidirectional
+			(at 152.4 71.12 180)
+			(uuid "00e72739-2a60-59e7-bf47-15708a4f8e11")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PAS_A" bidirectional
+			(at 208.28 55.88 0)
+			(uuid "e995c89d-d389-563f-9275-9f2ca5708181")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PAS_B" bidirectional
+			(at 208.28 58.42 0)
+			(uuid "ed96e51c-4890-553c-8386-53cabf769584")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BRK_L" bidirectional
+			(at 208.28 60.96 0)
+			(uuid "9129d380-7ffd-5237-956c-c98a27a3c6ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BRK_R" bidirectional
+			(at 208.28 63.5 0)
+			(uuid "a43e5367-073f-532c-bbbc-e5b9a2c9b1a9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "AN1" bidirectional
+			(at 208.28 66.04 0)
+			(uuid "1afbfae5-216b-58ca-8698-2a8813ce87b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "AN2" bidirectional
+			(at 208.28 68.58 0)
+			(uuid "f8b9cbe4-1ad2-5d67-85b0-fc1f3817c830")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "THR1_PWM" bidirectional
+			(at 208.28 81.28 0)
+			(uuid "d1322cf5-8244-518e-ae06-857dd283eb5c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "THR2_PWM" bidirectional
+			(at 208.28 83.82 0)
+			(uuid "db7a9741-1ce9-59dd-9a87-03737456818a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C_SCL" bidirectional
+			(at 208.28 101.6 0)
+			(uuid "a69ce221-ece5-5f8a-b79d-c3e2ea4bacfd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C_SDA" bidirectional
+			(at 208.28 104.14 0)
+			(uuid "c85ee069-1204-504e-b93e-21df050579df")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "IMU_INT" bidirectional
+			(at 208.28 106.68 0)
+			(uuid "1aa98c11-d058-58b9-980e-c84b78f6c239")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "pas2throttle"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 50.8 50.8)
+		(size 50.8 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "4373db73-6c28-5a57-a62b-375a1ee91a94")
+		(property "Sheetname" "Power"
+			(at 50.8 50.088 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 50.8 81.865 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "USB_DN" bidirectional
+			(at 101.6 55.88 0)
+			(uuid "2213b2ee-1fe8-542b-9250-edc72a4a3fca")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "USB_DP" bidirectional
+			(at 101.6 58.42 0)
+			(uuid "45cc118f-c709-5a26-a70d-f34695b5064b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "V5_SENSE" bidirectional
+			(at 101.6 63.5 0)
+			(uuid "fec71f94-9621-518a-9e85-4855804f3fb1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DRV1_SENSE" bidirectional
+			(at 101.6 66.04 0)
+			(uuid "1beb4900-a8cd-54b1-b001-1cb8d7daaf4c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DRV2_SENSE" bidirectional
+			(at 101.6 68.58 0)
+			(uuid "5f6b3223-c419-5538-80ce-4524d5d6f1da")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "VBUS_SENSE" bidirectional
+			(at 101.6 71.12 0)
+			(uuid "a8180fe8-67fa-505c-97aa-99b57e4b295b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "5V_DRV1" bidirectional
+			(at 50.8 55.88 180)
+			(uuid "da3e9146-1699-527d-bd7c-244db0c11597")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "5V_DRV2" bidirectional
+			(at 50.8 58.42 180)
+			(uuid "7276aff0-9e54-540f-b7bf-0479af5833aa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "pas2throttle"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 259.08 50.8)
+		(size 55.88 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "dcc2f332-fcc5-530b-b9a2-8021a1726f11")
+		(property "Sheetname" "Inputs"
+			(at 259.08 50.088 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "inputs.kicad_sch"
+			(at 259.08 71.705 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "PAS_A" output
+			(at 259.08 55.88 180)
+			(uuid "a7c96944-6b01-5daf-9198-1b01ab2db4d6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PAS_B" output
+			(at 259.08 58.42 180)
+			(uuid "bb148d9a-733e-5df7-9a8b-b10e8a2a1124")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BRK_L" output
+			(at 259.08 60.96 180)
+			(uuid "7513d509-8f44-5f1b-9e3c-1b46fe64e239")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BRK_R" output
+			(at 259.08 63.5 180)
+			(uuid "f0a7c85a-8102-5bd7-8f0b-fc3467afd3ea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "AN1" output
+			(at 259.08 66.04 180)
+			(uuid "5f730340-271b-516d-bd31-74d6dab7c033")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "AN2" output
+			(at 259.08 68.58 180)
+			(uuid "5df2aa42-e2fa-5bf9-b428-6ec1292fa6ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "pas2throttle"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 259.08 76.2)
+		(size 55.88 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "057edea0-6f48-5c65-bfe4-2ada98228feb")
+		(property "Sheetname" "Drivers"
+			(at 259.08 75.488 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "drivers.kicad_sch"
+			(at 259.08 92.025 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "THR1_PWM" input
+			(at 259.08 81.28 180)
+			(uuid "8b2a4d2e-50c5-5d92-bb90-24613e976650")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "THR2_PWM" input
+			(at 259.08 83.82 180)
+			(uuid "98336688-7d85-53e2-8f3a-e8abd1013e5e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "5V_DRV1" output
+			(at 314.96 81.28 0)
+			(uuid "9986a5b0-bdb0-5c31-9b11-b0313777216f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "5V_DRV2" output
+			(at 314.96 83.82 0)
+			(uuid "0162e220-d165-58d2-8085-9193478ab466")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "pas2throttle"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 259.08 96.52)
+		(size 55.88 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "319344ba-e388-561d-9919-93d352786b7e")
+		(property "Sheetname" "Sensors"
+			(at 259.08 95.808 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sensors.kicad_sch"
+			(at 259.08 114.885 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "I2C_SCL" bidirectional
+			(at 259.08 101.6 180)
+			(uuid "fd7bfd0e-2e66-56a4-aafe-916938f2d44c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C_SDA" bidirectional
+			(at 259.08 104.14 180)
+			(uuid "ddf53d8c-faca-5504-808f-f73cfc6248bf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "IMU_INT" output
+			(at 259.08 106.68 180)
+			(uuid "7df48a62-b923-5861-bfd7-e487e7c04d20")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "pas2throttle"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
+					(page "6")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 101.6 55.88)
+			(xy 152.4 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c1d6e16-85ba-5e40-a94a-5764e9e1c602")
+	)
+	(wire
+		(pts
+			(xy 101.6 58.42)
+			(xy 152.4 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a24e02d3-632a-5b5a-ae10-7cf1e1b6b578")
+	)
+	(wire
+		(pts
+			(xy 101.6 63.5)
+			(xy 152.4 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b4ae64d-8dec-5b30-ad6a-6380eb69f4d1")
+	)
+	(wire
+		(pts
+			(xy 101.6 66.04)
+			(xy 152.4 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3bb9b82-77f0-5b16-8141-df850a305509")
+	)
+	(wire
+		(pts
+			(xy 101.6 68.58)
+			(xy 152.4 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c993f34f-0147-5808-9279-8fb9079ace22")
+	)
+	(wire
+		(pts
+			(xy 101.6 71.12)
+			(xy 152.4 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "419cca5b-5c15-5f12-b11c-7fc01feb6d5f")
+	)
+	(wire
+		(pts
+			(xy 208.28 55.88)
+			(xy 259.08 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "48e25cbe-f088-521d-be2a-489768642be4")
+	)
+	(wire
+		(pts
+			(xy 208.28 58.42)
+			(xy 259.08 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9b206a23-ecc8-53e7-86d9-4ad49457f5c8")
+	)
+	(wire
+		(pts
+			(xy 208.28 60.96)
+			(xy 259.08 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe1af2fc-2741-5105-ae3b-d93a25e235a0")
+	)
+	(wire
+		(pts
+			(xy 208.28 63.5)
+			(xy 259.08 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22eba8c2-a8e2-5852-aec3-71510f80f1b6")
+	)
+	(wire
+		(pts
+			(xy 208.28 66.04)
+			(xy 259.08 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4d69239-8536-55f4-96ed-72a7a7778253")
+	)
+	(wire
+		(pts
+			(xy 208.28 68.58)
+			(xy 259.08 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a651d8b-8b06-5e57-b942-3e1f8f1e6440")
+	)
+	(wire
+		(pts
+			(xy 208.28 81.28)
+			(xy 259.08 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef539f64-343a-549d-a28a-733a74fb7f6a")
+	)
+	(wire
+		(pts
+			(xy 208.28 83.82)
+			(xy 259.08 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e619f6fb-d235-5c42-b2bd-35a45608becf")
+	)
+	(wire
+		(pts
+			(xy 208.28 101.6)
+			(xy 259.08 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dcba8e13-94e9-5659-b213-7dfe79ca79d6")
+	)
+	(wire
+		(pts
+			(xy 208.28 104.14)
+			(xy 259.08 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5224d3f-b722-509e-81f8-1d8fd49ab744")
+	)
+	(wire
+		(pts
+			(xy 208.28 106.68)
+			(xy 259.08 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "239c6c35-3310-531d-a48d-810e7e2fe331")
+	)
+	(wire
+		(pts
+			(xy 45.72 55.88)
+			(xy 50.8 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d20ff049-8b00-5b0d-9701-053deb6f0d7e")
+	)
+	(wire
+		(pts
+			(xy 45.72 40.64)
+			(xy 45.72 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed5c8f09-fa48-5c7f-ba50-b8a159ae2433")
+	)
+	(wire
+		(pts
+			(xy 45.72 40.64)
+			(xy 322.58 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27727f6a-c175-5da7-938e-5e88be2a4e9a")
+	)
+	(wire
+		(pts
+			(xy 322.58 40.64)
+			(xy 322.58 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "708a163a-2cef-5500-8776-5c3ec06ce461")
+	)
+	(wire
+		(pts
+			(xy 314.96 81.28)
+			(xy 322.58 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a48a8d3c-b7f8-5731-af9b-b0ff90274ca1")
+	)
+	(wire
+		(pts
+			(xy 40.64 58.42)
+			(xy 50.8 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78d537a5-e308-5ae6-a409-95b9b3c59dac")
+	)
+	(wire
+		(pts
+			(xy 40.64 38.1)
+			(xy 40.64 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0809d887-3ba9-5566-9850-208b5c0be4b7")
+	)
+	(wire
+		(pts
+			(xy 40.64 38.1)
+			(xy 325.12 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79029e24-dbc4-566f-b97e-5b70c3348dae")
+	)
+	(wire
+		(pts
+			(xy 325.12 38.1)
+			(xy 325.12 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9a42181-5931-5c13-8e5a-2a3a2ea93762")
+	)
+	(wire
+		(pts
+			(xy 314.96 83.82)
+			(xy 325.12 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40d36d96-1347-567e-892e-fb0e69fb6f0a")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
