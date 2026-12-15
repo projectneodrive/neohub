@@ -111,4 +111,23 @@ def usb_c_vertical():
     return name, txt, step
 
 
-CUSTOM = {"USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical": usb_c_vertical}
+def solder_jumper():
+    """2-pad open solder jumper for the splitter matrix (placed on the bottom side): 1.0 x 0.8 mm pads, 0.5 mm gap,
+    no paste (bridged by hand), no 3D model, excluded from BOM and placement files."""
+    name = "SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical"
+    pads = "\n".join('\t(pad "%d" smd rect (at 0 %g) (size 1.0 0.8) (layers "F.Cu" "F.Mask"))' % (n, y)
+                     for n, y in ((1, -0.65), (2, 0.65)))
+    txt = ('(footprint "%s"\n\t(version 20241229)\n\t(generator "pcbnew")\n\t(generator_version "9.0")\n\t(layer "F.Cu")\n'
+           '\t(descr "Solder jumper, 2 pads, open, 1.0x0.8 mm pads, 0.5 mm gap (splitter matrix)")\n'
+           '\t(tags "solder jumper open")\n'
+           '\t(property "Reference" "REF**" (at 0 -1.8 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))\n'
+           '\t(property "Value" "%s" (at 0 1.8 0) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.08))))\n'
+           '\t(attr smd exclude_from_pos_files exclude_from_bom)\n'
+           '\t(fp_rect (start -0.5 -1.05) (end 0.5 1.05) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))\n'
+           '\t(fp_rect (start -0.75 -1.3) (end 0.75 1.3) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n'
+           '%s\n)\n' % (name, name, pads))
+    return name, txt, None
+
+
+CUSTOM = {"USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical": usb_c_vertical,
+          "SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical": solder_jumper}

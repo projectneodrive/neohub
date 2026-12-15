@@ -477,6 +477,46 @@
 				(justify left)
 			)
 		)
+		(pin "AN1_IN" passive
+			(at 314.96 55.88 0)
+			(uuid "2223ac46-7cf8-5a9a-88ca-55d3b248f0b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "AN2_IN" passive
+			(at 314.96 58.42 0)
+			(uuid "4643342b-606f-5a2e-b7de-7578ce3067f4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BRK_L_IN" passive
+			(at 314.96 60.96 0)
+			(uuid "48807528-b757-5794-a800-3c6136bfa48b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BRK_R_IN" passive
+			(at 314.96 63.5 0)
+			(uuid "51baeabe-8498-5fa8-b14f-eeba332d0ec6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "pas2throttle"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
@@ -560,10 +600,143 @@
 				(justify right)
 			)
 		)
+		(pin "GND_DRV2" passive
+			(at 314.96 86.36 0)
+			(uuid "5fbd0eae-ea9c-514e-a944-7c77b93bd222")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "THR2_OUT" passive
+			(at 314.96 88.9 0)
+			(uuid "54101f0f-a9f8-54a6-8081-972cd4672e4a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "pas2throttle"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
 					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 340.36 50.8)
+		(size 55.88 43.18)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "0338f68b-70bb-51b8-8282-b26de4db4c61")
+		(property "Sheetname" "Splitter"
+			(at 340.36 50.088 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "splitter.kicad_sch"
+			(at 340.36 94.565 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "AN1_IN" passive
+			(at 340.36 55.88 180)
+			(uuid "4327fbf4-e4b8-52da-8d10-4b3bb03f7ada")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "AN2_IN" passive
+			(at 340.36 58.42 180)
+			(uuid "78ad4c9d-3eec-5692-b383-a96a37f4741b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BRK_L_IN" passive
+			(at 340.36 60.96 180)
+			(uuid "3c28bc4c-d5c8-5139-990b-163665495d68")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BRK_R_IN" passive
+			(at 340.36 63.5 180)
+			(uuid "e07935c0-2d1e-5155-aa5a-5d28fc51f934")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "5V_DRV2" passive
+			(at 340.36 83.82 180)
+			(uuid "d18d93c0-4adb-5020-aae6-1a5b67866d3d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GND_DRV2" passive
+			(at 340.36 86.36 180)
+			(uuid "99463cd1-25b9-51fa-971d-4818f991702d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "THR2_OUT" passive
+			(at 340.36 88.9 180)
+			(uuid "c63deff7-b057-56fd-8d8c-97ef0ae23bdf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "pas2throttle"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
+					(page "7")
 				)
 			)
 		)
@@ -640,6 +813,12 @@
 				)
 			)
 		)
+	)
+	(junction
+		(at 325.12 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8c6fffa7-ad45-5bad-8c3d-037c993f2608")
 	)
 	(wire
 		(pts
@@ -937,6 +1116,83 @@
 			(type default)
 		)
 		(uuid "40d36d96-1347-567e-892e-fb0e69fb6f0a")
+	)
+	(wire
+		(pts
+			(xy 314.96 55.88)
+			(xy 340.36 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ebe5d56f-095a-5087-b3e9-956cc4735ec3")
+	)
+	(wire
+		(pts
+			(xy 314.96 58.42)
+			(xy 340.36 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec9b5db3-da2c-5abb-9e55-6c33e1beb97b")
+	)
+	(wire
+		(pts
+			(xy 314.96 60.96)
+			(xy 340.36 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f26b33e-9cf6-5806-98a5-44772757a5ca")
+	)
+	(wire
+		(pts
+			(xy 314.96 63.5)
+			(xy 340.36 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9506996e-2566-570b-a051-b6924bd563b9")
+	)
+	(wire
+		(pts
+			(xy 325.12 83.82)
+			(xy 340.36 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c61d352f-6004-5607-80e7-c8f0b9555abd")
+	)
+	(wire
+		(pts
+			(xy 314.96 86.36)
+			(xy 340.36 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3e6a98c-a195-5617-8c5f-e58851749528")
+	)
+	(wire
+		(pts
+			(xy 314.96 88.9)
+			(xy 340.36 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4c6ffec-7e0e-53b6-b1e2-3a632b670bf9")
 	)
 	(sheet_instances
 		(path "/"

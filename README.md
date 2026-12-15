@@ -13,6 +13,9 @@ A small, cheap board that sits between the sensors of an e-bike and one or two c
 - Designed to be **fully assembled by JLCPCB**. Every part has an LCSC number and is in stock, at about $11 of parts
   per board.
 
+> Branch `splitter`: the board also replaces a Bafang-style 1T4 cable splitter (see [Cable splitter](#cable-splitter-branch-splitter)).
+> The board grows from 110 × 54 to 152 × 54 mm. `main` keeps the plain 110 × 54 mm board.
+
 > Status: **v0.1 schematic + 4-layer layout.** DRC: 0 errors, 0 warnings, 0 unconnected, schematic parity clean.
 > ERC: 0 errors, 0 warnings. No check is set to *ignore*. Not yet built: check it before ordering.
 
@@ -21,12 +24,13 @@ A small, cheap board that sits between the sensors of an e-bike and one or two c
 | Path | Content |
 |---|---|
 | `pas2throttle.kicad_pro` / `.kicad_sch` | KiCad 10 project. The root sheet holds the block diagram, design notes and pin map. |
-| `pas2throttle.kicad_pcb` | 110 × 54 mm, 4-layer board (see [PCB layout](#pcb-layout)) |
+| `pas2throttle.kicad_pcb` | 152 × 54 mm, 4-layer board (see [PCB layout](#pcb-layout)) |
 | `power.kicad_sch` | USB-C, the 5V diode-OR of the drivers and USB, the 3.3V LDO, the fused sensor 5V and supply monitoring |
 | `mcu.kicad_sch` | ESP32-C6-MINI-1, RESET/BOOT buttons, LEDs, UART/expansion header (not fitted), mounting holes |
 | `drivers.kicad_sch` | The two driver connectors: 5V in, throttle out (PWM → 2nd-order RC → x1.5 op-amp) |
 | `inputs.kicad_sch` | Protected inputs: PAS A/B, brake L/R, analog 1/2 |
 | `sensors.kicad_sch` | IMU + barometer + magnetometer on I2C |
+| `splitter.kicad_sch` | Main cable (10 wires) → 130 solder jumpers → display terminal / driver R / brake / throttle inputs |
 | `Libs/` | Self-contained project library: `pas2throttle.kicad_sym`, `pas2throttle.pretty/`, `3dshapes/` |
 | `Datasheets/` | Datasheet of every non-generic part (see [Datasheets/README.md](Datasheets/README.md)) |
 | `scripts/export.sh` | Builds everything in `exports/` (used by CI, also runs locally) |
@@ -49,8 +53,8 @@ To run it locally on Windows (Git Bash):
 
 ## Connectors
 
-All connectors are 3.5 mm screw terminals (DORABO DB125-3.5, C466971 / C2757925), so the board can go in a case
-filled with potting resin.
+All connectors are 3.5 mm screw terminals (DORABO DB125-3.5: C466971 / C2757925 / C5290323 / C5184956), so the
+board can go in a case filled with potting resin.
 
 | Ref | Name | Pins | Note |
 |---|---|---|---|
@@ -61,6 +65,8 @@ filled with potting resin.
 | J6 / J7 | BRAKE_L / _R | 5V, GND, SIG | Brake switch to GND or 3-wire hall brake sensor |
 | J8 | USB-C (vertical) | – | Programming, debug and 5V from a charger or PC. Plugged from above, lid open. |
 | J9 | EXP (not fitted) | 3V3, U0TXD, U0RXD, IO2, GND | 2.54 mm header |
+| J10 | MAIN | M1 … M10 | Splitter: the 10-wire main cable from the controller (any wire order) |
+| J11 | DISPLAY | D1 … D6 | Splitter: 6-wire display cable (or any 6-wire accessory), pass-through |
 
 The 5V on the accessory terminals is **+5V_SENS**: a 1.1 A PTC plus TVS after the diode-OR. It provides
 **≥ 500 mA** for the PAS, brakes and throttles. A shorted accessory cable trips the PTC without resetting the ESP32.
@@ -88,21 +94,22 @@ USB VBUS    ──SS34──┘          │
 
 ## PCB layout
 
-110 × 54 mm, 4 layers, every part on the top side.
+152 × 54 mm, 4 layers. Every assembled part is on the top side; the bottom side carries only the bare-copper solder
+jumpers of the splitter matrix.
 
 | Layer | Use |
 |---|---|
 | F.Cu | Components, short orthogonal fanout stubs (pad → via), **GND pour** |
 | In1.Cu | Signals and supplies, **horizontal (X) tracks only** |
 | In2.Cu | Signals and supplies, **vertical (Y) tracks only** |
-| B.Cu | **GND pour**, nothing else |
+| B.Cu | **GND pour** + the splitter solder jumpers and their short stubs |
 
 - **Strict XY routing.**
   - Every SMD pad gets a via, every GND pad gets its own via to the planes, and every change of direction is a via.
-  - About 1 000 vias in total, including about 480 GND stitching vias on a 2.5 mm grid.
+  - About 1 500 vias in total: 260 in the splitter matrix, about 600 GND stitching vias on a 2.5 mm grid.
   - In1 sits against the F.Cu GND and In2 against the B.Cu GND, so every track has a reference plane next to it.
 - **Track widths.**
-  - 0.8 mm (about 1 A on 0.5 oz inner copper): +5V, 5V_DRV1/2, GND_DRV1/2.
+  - 0.8 mm (about 1 A on 0.5 oz inner copper): +5V, 5V_DRV1/2, GND_DRV1/2, splitter lines M1–M10 and D1–D6.
   - 0.5 mm: +3V3, VBUS, +5V_SENS.
   - 0.2 mm: signals.
   - Supply tracks narrow to 0.2 mm only in the last 2 mm before a fine-pitch pad.
@@ -113,34 +120,78 @@ USB VBUS    ──SS34──┘          │
 
 ### Case, glands and cable routing
 
-The board is designed for a generic IP65 ABS box of about **158 × 90 × 60 mm** (inner about 150 × 82 mm) with
-**7 M12 cable glands** and 10 cm Higo / Julet extension stubs.
+The splitter variant needs a generic IP65 ABS box with **at least 175 × 85 mm inside**. 200 × 120 × 75 mm is a
+common size. It also needs **9 M12 cable glands** plus the vent, and 10 cm Higo / Julet extension stubs. The plain
+board on `main` (110 × 54 mm) fits a 158 × 90 × 60 mm box with 7 glands.
 
 ```
-          gland     gland     gland     gland            top wall (handlebar side)
-   ┌────────┼─────────┼─────────┼─────────┼──────────┐
-   │ H1  [ J4 THR A][ J5 THR B][ J6 BRK L][ J7 BRK R]  H2│   x = 22 / 46 / 70 / 94 mm
-   │ ESP32                 USB-C (vertical)      IMU   │
-   │ antenna ->|           at the centre         baro  │
-   │                                             mag   │
-   │ H3       [ J1 DRV L ] [ J3  PAS  ] [ J2 DRV R ] H4│   x = 34 / 57.75 / 82 mm
-   └──────────────┼────────────┼────────────┼──────────┘
+          gland     gland     gland     gland              gland               top wall (handlebar side)
+   ┌────────┼─────────┼─────────┼─────────┼──────────────────┼──────────┐
+   │ H1  [ J4 THR A][ J5 THR B][ J6 BRK L][ J7 BRK R]   [ J11 DISPLAY ] H2│   x = 22 / 46 / 70 / 94 / 132 mm
+   │ ESP32                 USB-C (vertical)      IMU     ┌─────────┐ J  │
+   │ antenna ->|           at the centre         baro    │ jumper  │ 1  ├─ gland (main cable)
+   │                                             mag     │ matrix  │ 0  │   y = 27.25 mm, right wall
+   │ H3       [ J1 DRV L ] [ J3  PAS  ] [ J2 DRV R ]     └─────────┘  H4│   x = 34 / 57.75 / 82 mm
+   └──────────────┼────────────┼────────────┼────────────────────────────┘
                 gland        gland        gland      (+ vent)   bottom wall (frame / motor side)
 ```
 
 - **Glands sit directly in front of their terminal.** Each terminal's centre is the gland centre: x = 22, 46, 70
   and 94 mm on the top edge, and x = 34, 57.75 and 82 mm on the bottom edge (from the left board edge, 24 mm pitch).
+  J11 DISPLAY is at x = 132 mm on the top edge. J10 MAIN faces the right wall at y = 27.25 mm.
 - **Wire entry faces the wall.** With the board on 10–15 mm standoffs and the glands at mid-height, each conductor
   goes straight from the gland to its terminal with a gentle S-bend. Leave about 15 mm between the board edge and the
   wall for the gland nut and the bend.
 - **USB-C in the middle.** No gland nut can block the plug: open the lid to program.
-- **Mounting:** 4 × M3 holes at (4, 4), (106, 4), (4, 50) and (106, 50) mm, a 102 × 46 mm pattern. These positions
+- **Mounting:** 4 × M3 holes at (4, 4), (148, 4), (4, 50) and (148, 50) mm, a 144 × 46 mm pattern. These positions
   are provisional: move them to match the bosses of the actual box, or use stick-on standoffs.
 - **Breather vent (8th hole).** It changes nothing on the PCB, so it needs no position on the board.
   - Fit an M12 ePTFE vent in any wall, facing sideways or down, away from direct spray (for example the bottom wall
     next to the glands).
   - Without it, a sealed box turns the barometer into a thermometer: 10 °C ≈ 34 hPa ≈ 280 m of fake altitude.
   - If the box is potted, do not cover the BMP581: mask it before pouring.
+
+## Cable splitter (branch `splitter`)
+
+The board can replace a Bafang-style "1T4" splitter cable. In that cable, the controller's 10-wire main cable fans
+out to the display, the throttle and two e-brake plugs. Here, the main cable lands on **J10** and the display on
+**J11**. The board's own driver R / throttle / brake terminals are the other outputs. A **matrix of 130 open solder
+jumpers** on the bottom side connects any of the 10 main conductors to any output line. You choose the pin order of
+each cable when you wire the screw terminals.
+
+| Output column (bottom silkscreen) | Net | Goes to |
+|---|---|---|
+| D1 … D6 | DISP1–6 | J11 DISPLAY pins 1–6 (pure pass-through) |
+| 5V R / GND R | 5V_DRV2 / GND_DRV2 | J2 DRV_R pins 1–2: the main cable can power the board (controller 5V) |
+| THR R | THR2_OUT | J2 DRV_R pin 3: the board drives the controller's throttle wire |
+| BRK L / BRK R | BRK_L_IN / BRK_R_IN | J6 / J7 SW pin: the brake lever there brakes the controller **and** is read by the ESP32 |
+| AN1 / AN2 | AN1_IN / AN2_IN | J4 / J5 SIG pin: read a main-cable signal, or pass a throttle through |
+
+- **Jumper names:** `JP<column><main pin>`, with columns numbered left to right: AN1 = 1 … 5V R = 7, D6 = 8 … D1 = 13.
+  JP1301 = D1 ← M1. On the board the rows are labelled M1–M10 next to J10 (top and bottom) and the columns at the
+  bottom edge of the matrix (bottom silkscreen).
+- **Bridging:** bridge **one jumper per output you use**. A main conductor may feed several outputs (several jumpers in
+  its row), but never bridge two main conductors onto the same output.
+- **Example, Bafang 1T4, J10 wired in cable order (1 RD power … 10 OR):**
+  - display JP1301, JP1202, JP1103, JP1004, JP905, JP809;
+  - board power JP707 (PL +5V) and JP603 (BK GND);
+  - throttle out JP508 (GY);
+  - both brake levers JP309 and JP409 (WH brake).
+  - Lamp (M6) and reverse (M10) stay open.
+- **Main cable voltage.** The main cable carries **battery voltage** on the display power wire (36–60 V). A jumper from
+  a battery wire to 5V R, THR R, BRK or AN destroys the 5 V / 3.3 V parts. Check every main-cable wire with a meter
+  before bridging.
+- **Clearance.** The open jumpers have 0.5 mm gaps and the matrix runs on inner layers. That is fine for 60 V only
+  once the board is **potted or conformal-coated**: a bare, wet bottom side would track across the gaps.
+- **Current.** Matrix lines are 0.8 mm on 0.5 oz inner copper, about 1 A: display power, lamp and signals only,
+  never motor current.
+- **Magnetometer.** The matrix starts 10 mm from the magnetometer. A lamp current of 0.5 A in a matrix line still
+  shifts it by up to ~0.1 G (earth field ≈ 0.5 G). Calibrate with the lamp in the state you ride in, or ignore the
+  compass when the lamp toggles.
+- **Manufacturing.** The jumpers are bare copper only (no paste, no BOM line, no CPL line): JLC still assembles one
+  side only.
+- **Driver R.** The splitter re-uses the driver R channel (J2). In firmware, driver R is then the controller on the
+  main cable. For two motors, the second controller goes on J1 DRV_L.
 
 ## Signal chains
 

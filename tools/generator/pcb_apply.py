@@ -36,9 +36,10 @@ def track(layer, net, w, a, b):
     board.Add(t)
 
 
-for net, w, pts in r["stubs"]:
-    for a, b in zip(pts, pts[1:]):
-        track("F.Cu", net, w, a, b)
+for key, layer in (("stubs", "F.Cu"), ("bstubs", "B.Cu")):
+    for net, w, pts in r.get(key, []):
+        for a, b in zip(pts, pts[1:]):
+            track(layer, net, w, a, b)
 for layer, net, w, a, b in r["tracks"]:
     track(layer, net, w, a, b)
 vd, vdrill = r["via"]
@@ -84,7 +85,7 @@ obst = []      # exposed copper (pads) + holes
 silk = []      # existing silkscreen graphics
 for fp in board.GetFootprints():
     for pad in fp.Pads():
-        g = to_poly(pad, pcbnew.F_Cu)
+        g = to_poly(pad, pcbnew.F_Cu) if pad.IsOnLayer(pcbnew.F_Cu) else None
         if g is not None:
             obst.append(g.buffer(0.2))
     for it in fp.GraphicalItems():
@@ -128,7 +129,7 @@ def add_text(s, x, y, size=1.0, bold=False, layer=pcbnew.F_SilkS, just=0):
 
 # terminal names + pin order (left -> right as seen from the top)
 LABEL_AT = {"J4": (33.5, 11.0), "J5": (58.0, 11.0), "J6": (82.0, 11.0), "J7": (104.0, 11.0),
-            "J1": (43.0, 39.5), "J3": (72.5, 39.5), "J2": (95.0, 42.5)}
+            "J1": (43.0, 39.5), "J3": (72.5, 39.5), "J2": (95.0, 42.5), "J11": (132.0, 10.2)}
 for ref, (name, pins) in PL.TERM_LABELS.items():
     x0, rot = PL.P[ref][0], PL.P[ref][2]
     order = list(pins) if rot == 0 else list(reversed(pins))
@@ -136,6 +137,48 @@ for ref, (name, pins) in PL.TERM_LABELS.items():
     add_text(name, x, y, 1.0, True)
     add_text(" ".join(order), x, y + 1.6, 0.8)
     add_text("<- " + ("wire entry: wall" if rot == 0 else "wire entry: wall"), x, y + 3.0, 0.8) if False else None
+# splitter: main cable pin names next to J10, note over the matrix
+for k, ym in enumerate(PL.M_Y):
+    add_text("M%d" % (k + 1), 142.8, ym, 0.8, just=1)
+add_text("MAIN", 140.5, 46.8, 1.0, True)
+add_text("SPLITTER\nsolder jumpers\non the bottom", 128.0, 28.0, 1.0, True)
+
+
+obst_b = []
+for fp in board.GetFootprints():
+    for pad in fp.Pads():
+        if pad.IsOnLayer(pcbnew.B_Cu):
+            g = to_poly(pad, pcbnew.B_Cu)
+            if g is not None:
+                obst_b.append(g.buffer(0.2))
+obst_b = unary_union(obst_b)
+placed_b = []
+
+
+def add_btext(s, x, y, size=0.8, angle=0, bold=False):
+    t = pcbnew.PCB_TEXT(board)
+    t.SetText(s)
+    t.SetLayer(pcbnew.B_SilkS)
+    t.SetMirrored(True)
+    t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
+    t.SetTextThickness(MM(0.2 if bold else 0.15))
+    t.SetTextAngleDegrees(angle)
+    t.SetPosition(pt(x, y))
+    board.Add(t)
+    g = to_poly(t, pcbnew.B_SilkS)
+    if not inner.contains(g) or g.intersects(obst_b) or any(g.intersects(p) for p in placed_b):
+        print("WARNING bottom label collides:", s)
+    placed_b.append(g.buffer(0.15))
+
+
+# bottom side: output names under the matrix columns, main cable pins beside the rows
+for j, (_, nm) in enumerate(PL.D.SPLIT_OUT):
+    add_btext(nm, PL.O_X[j], 49.0, 0.8, 90)
+for k, ym in enumerate(PL.M_Y):
+    add_btext("M%d" % (k + 1), 143.5, ym, 0.8)
+add_btext("SPLITTER: bridge ONE jumper per output column", 112.4, 28.0, 0.8, 90, True)
+add_btext("row = main cable pin (J10)  CHECK VOLTS", 114.3, 28.0, 0.8, 90)
+
 add_text("pas2throttle v0.1", 38.0, 32.0, 1.2, True)
 add_text("In1 = X  In2 = Y", 38.0, 34.0, 0.8)
 
@@ -146,7 +189,7 @@ for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
     ref.SetTextSize(pcbnew.VECTOR2I(MM(0.8), MM(0.8)))
     ref.SetTextThickness(MM(0.12))
     ref.SetKeepUpright(True)
-    if fp.GetReference().startswith("H"):
+    if fp.GetReference().startswith(("H", "JP")):   # holes; jumpers are named by the bottom matrix silkscreen
         ref.SetVisible(False)
         continue
     fp.BuildCourtyardCaches()

@@ -87,7 +87,7 @@ class Sheet:
         self.placed_refs = set()
 
     # ------------------------------------------------------------------ parts
-    def place(self, ref, x, y, r=0, unit=1, mirror=False, fields="auto", ref_xy=None, val_xy=None):
+    def place(self, ref, x, y, r=0, unit=1, mirror=False, fields="auto", ref_xy=None, val_xy=None, hide_val=False):
         p = PART[(ref, unit)]
         self.placed_refs.add((ref, unit))
         sym = libsym(p["lib_id"])
@@ -132,7 +132,7 @@ class Sheet:
         virtual = p.get("virtual")
         ref_text = p["ref"] if unit == 1 or "U4" not in ref else p["ref"]
         props = [prop("Reference", ref_text, rx, ry, ta, hide=virtual, justify=j),
-                 prop("Value", p["value"], vx, vy, ta, justify=j),
+                 prop("Value", p["value"], vx, vy, ta, hide=hide_val, justify=j),
                  prop("Footprint", p["fp"], x, y, hide=True),
                  prop("Datasheet", str(lp["Datasheet"][2]) if "Datasheet" in lp else "", x, y, hide=True),
                  prop("Description", str(lp["Description"][2]) if "Description" in lp else "", x, y, hide=True)]
@@ -144,8 +144,9 @@ class Sheet:
         if mirror:
             blk.append(["mirror", "y"])
         blk += [["unit", unit], ["exclude_from_sim", "no"],
-                ["in_bom", "no" if virtual or "MountingHole" in p["lib_id"] else "yes"],
-                ["on_board", "no" if virtual else "yes"], ["dnp", "yes" if p["dnp"] else "no"],
+                ["in_bom", "no" if virtual or "MountingHole" in p["lib_id"] or p.get("jumper") else "yes"],
+                ["on_board", "no" if virtual else "yes"]] + ([["in_pos_files", "no"]] if p.get("jumper") else []) + [
+                ["dnp", "yes" if p["dnp"] else "no"],
                 ["uuid", Q(uid("sym", ref, unit))]] + props
         for n in nums:
             blk.append(["pin", Q(n), ["uuid", Q(uid("pin", ref, unit, n))]])

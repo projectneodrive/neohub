@@ -92,7 +92,7 @@ for name, (src, fpn, lcsc, mpn, desc) in D.LIBSPEC.items():
     for sub in findall(s, "symbol"):
         sub[1] = Q(str(sub[1]).replace(sname + "_", name + "_", 1))
     props = {str(x[1]): x for x in findall(s, "property")}
-    if name not in ("R", "C", "Conn_01x05", "MountingHole"):
+    if name not in ("R", "C", "Conn_01x05", "MountingHole", "SolderJumper_2_Open"):
         props["Value"][2] = Q(name)
     props["Footprint"][2] = Q("pas2throttle:" + fpn)
     if ds_url.get(name):
@@ -150,7 +150,8 @@ for fpn in used_fp:
         if fpn in CUSTOM:  # drawn from the manufacturer drawing (custom_parts.py)
             _, txt, step = CUSTOM[fpn]()
             open(os.path.join(PRETTY, fpn + ".kicad_mod"), "w", encoding="utf-8", newline="\n").write(txt)
-            open(os.path.join(SHAPES, fpn + ".step"), "w", encoding="utf-8", newline="\n").write(step)
+            if step:
+                open(os.path.join(SHAPES, fpn + ".step"), "w", encoding="utf-8", newline="\n").write(step)
         continue  # BMP581 already in place
     srcf = OVERRIDE_FP.get(fpn) or KI + "footprints/" + lib + ".pretty/" + fpn + ".kicad_mod"
     txt = open(srcf, encoding="utf-8").read()

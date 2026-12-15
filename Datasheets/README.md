@@ -21,3 +21,5 @@ Generic 0603 resistors/capacitors are JLC basic parts; their LCSC numbers are in
 | BMP581 | Bosch Sensortec | [C5362283](https://www.lcsc.com/product-detail/C5362283.html) | U6 | [Bosch_Sensortec_BMP581_C5362283.pdf](Bosch_Sensortec_BMP581_C5362283.pdf) |
 | DB125-3.5-3P-GN-S | DORABO | [C466971](https://www.lcsc.com/product-detail/C466971.html) | J1, J2, J4, J5, J6, J7 | [DORABO_DB125-3.5-3P-GN-S_C466971.pdf](DORABO_DB125-3.5-3P-GN-S_C466971.pdf) |
 | DB125-3.5-4P-GN-S | DORABO | [C2757925](https://www.lcsc.com/product-detail/C2757925.html) | J3 | [DORABO_DB125-3.5-4P-GN-S_C2757925.pdf](DORABO_DB125-3.5-4P-GN-S_C2757925.pdf) |
+| DB125-3.5-6P-GN-S | DORABO | [C5290323](https://www.lcsc.com/product-detail/C5290323.html) | J11 | [DORABO_DB125-3.5-6P-GN-S_C5290323.pdf](DORABO_DB125-3.5-6P-GN-S_C5290323.pdf) |
+| DB125-3.5-10P-GN-S | DORABO | [C5184956](https://www.lcsc.com/product-detail/C5184956.html) | J10 | [DORABO_DB125-3.5-10P-GN-S_C5184956.pdf](DORABO_DB125-3.5-10P-GN-S_C5184956.pdf) |

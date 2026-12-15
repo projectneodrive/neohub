@@ -70,6 +70,9 @@ def inputs():
             sh.w(con.p(2), P(16, yc - 1))
             gnd_g(sh, 16, yc - 1, r=90)
             start = con.p(3)
+            if j != "J3":   # raw terminal signal also goes to the splitter matrix
+                sh.w(P(17, yc), P(17, yc + 2))
+                sh.hl(sig + "_IN", P(17, yc + 2), 180, "passive")
             if j == "J3":
                 sh.w(con.p(4), P(16, yc + 1), P(16, yc + pitch), P(18, yc + pitch))
         else:
@@ -153,7 +156,12 @@ def drivers():
         sh.label(gd, P(45, yc - 1.5), 0)
         # driver ground
         sh.w(con.p(2), P(50, yc))
-        sh.label(gd, P(50, yc), 180)
+        if ch == 2:   # driver R lines are also reachable from the splitter matrix
+            sh.hl(gd, P(50, yc), 180, "passive")
+            sh.w(P(50, yc + 1), P(50, yc + 3))
+            sh.hl("THR2_OUT", P(50, yc + 3), 0, "passive")
+        else:
+            sh.label(gd, P(50, yc), 180)
         fu = sh.pl(f, 59, yc + 1)
         sh.w(fu.p(1), P(59, yc - 1))
         sh.label(gd, P(59, yc - 1), 0)
@@ -462,6 +470,68 @@ def sensors():
     return sh
 
 
+# ============================================================================= SPLITTER
+def splitter():
+    sh = S("Splitter", "splitter.kicad_sch", "A3", D.SHEETS[5][2])
+    sh.title("CABLE SPLITTER  -  10-wire main cable to any output, one solder jumper per connection (bottom side)", 5, 4.5)
+    # main cable terminal + display terminal: labels
+    j10 = sh.pl("J10", 8, 18, mirror=True, fields="left")
+    for i, m in enumerate(D.SPLIT_MAIN):
+        a = j10.p(i + 1)
+        sh.w(a, (a[0] + 2 * G, a[1]))
+        sh.label(m, (a[0] + 2 * G, a[1]), 0)
+    sh.T("MAIN CABLE\n(controller side)", 3, 26)
+    j11 = sh.pl("J11", 8, 40, mirror=True, fields="left")
+    for i in range(6):
+        a = j11.p(i + 1)
+        sh.w(a, (a[0] + 2 * G, a[1]))
+        sh.label("DISP%d" % (i + 1), (a[0] + 2 * G, a[1]), 0)
+    sh.T("DISPLAY\n(or any 6-wire\naccessory)", 3, 45)
+    # crossbar: main conductors = columns, outputs = rows
+    X0, Y0 = 30, 14
+    XS = [X0 + 5 * i for i in range(10)]
+    YS = [Y0 + 4 * j for j in range(13)]
+    for i, m in enumerate(D.SPLIT_MAIN):
+        sh.label(m, P(XS[i], Y0 - 3), 90)
+        sh.w(P(XS[i], Y0 - 3), P(XS[i], YS[-1] + 2))
+    for j, (o, nm) in enumerate(D.SPLIT_OUT):
+        y = YS[j]
+        if o.startswith("DISP"):
+            sh.label(o, P(X0 - 3, y), 180)
+        else:
+            sh.hl(o, P(X0 - 3, y), 180, "passive")
+        sh.w(P(X0 - 3, y), P(XS[-1] + 4, y))
+        for i in range(10):
+            ref = "JP%d%02d" % (j + 1, i + 1)
+            jp = sh.pl(ref, XS[i] + 2, y + 2, fields="above", hide_val=True)
+            sh.w(jp.p(2), P(XS[i] + 4, y))
+    sh.title("HOW TO USE", 86, 9)
+    sh.T("Replaces a Bafang-style 1T4 cable splitter.  The main cable from the controller lands on J10 (any wire order),\n"
+         "each output line is a row above.  Bridge ONE jumper per used output: JP<row><main pin>, e.g. JP1301 = D1 <- M1.\n"
+         "A main conductor may feed several outputs (bridge several jumpers in its column), never bridge two main\n"
+         "conductors to the same output.  All jumpers are open as delivered.\n\n"
+         "Outputs (rows):\n"
+         "  D1..D6         J11 display terminal (pure pass-through, nothing else on these nets)\n"
+         "  5V R / GND R   driver R supply input (J2 pins 1-2): the main cable can power the board\n"
+         "  THR R          driver R throttle output (J2 pin 3): the board drives the controller's throttle wire\n"
+         "  BRK L / BRK R  brake inputs (J6 / J7 SW pin): lever on J6/J7 brakes the controller AND is seen by the ESP32\n"
+         "  AN1 / AN2      analog inputs (J4 / J5 SIG pin): read a main-cable signal, or pass a throttle through\n\n"
+         "!! The main cable carries battery voltage (up to 60 V on the display power wire).  A jumper from a battery\n"
+         "!! wire to 5V R, THR R, BRK or AN destroys the 5 V / 3.3 V parts.  Check each wire with a meter first.\n"
+         "Each matrix line is rated 1 A (0.8 mm inner-layer track): lamp / display power only, never motor current.", 86, 11)
+    sh.title("EXAMPLE: BAFANG 1T4 MAIN CABLE, wired to J10 in pin order", 86, 41)
+    sh.T("M1 RD power   M2 BL key   M3 BK GND   M4 GR display   M5 YL display\n"
+         "M6 BR lamp    M7 PL +5V   M8 GY throttle   M9 WH brake   M10 OR reverse\n\n"
+         "Display 6-pin (RD BL BK GR YL WH):  JP1301 JP1202 JP1103 JP1004 JP905 JP809\n"
+         "Board power from the controller:     JP707 (5V R <- PL +5V)   JP603 (GND R <- BK GND)\n"
+         "Board drives the throttle wire:      JP508 (THR R -> GY throttle)\n"
+         "Brake levers on J6 / J7 (SW - GND):  JP309 JP409 (both -> WH brake, like the 2 e-brake plugs)\n"
+         "Handlebar throttle on J4 (5V GND SIG) is read by the ESP32 only: leave row AN1 open.\n"
+         "M6 lamp and M10 reverse are not used by this board: leave them open (or bridge to a D row for an accessory).", 86, 43)
+    sh.write(7)
+    return sh
+
+
 # ================================================================================= ROOT
 def root():
     sh = S("Root", D.PROJECT + ".kicad_sch", "A3", "Overview, design notes and pin map")
@@ -482,9 +552,14 @@ def root():
     pp = box("Power", 20, 20, 20, 12,
              [(n, "R", "bidirectional", o) for n, o in mcu_l] + [("5V_DRV1", "L", "bidirectional", 2),
                                                                  ("5V_DRV2", "L", "bidirectional", 3)], 2)
-    pi = box("Inputs", 102, 20, 22, 8, [(n, "L", "output", o) for n, o in mcu_r[:6]], 5)
+    split_in = [("AN1_IN", 2), ("AN2_IN", 3), ("BRK_L_IN", 4), ("BRK_R_IN", 5)]
+    pi = box("Inputs", 102, 20, 22, 8, [(n, "L", "output", o) for n, o in mcu_r[:6]] +
+             [(n, "R", "passive", o) for n, o in split_in], 5)
     pd = box("Drivers", 102, 30, 22, 6, [("THR1_PWM", "L", "input", 2), ("THR2_PWM", "L", "input", 3),
-                                        ("5V_DRV1", "R", "output", 2), ("5V_DRV2", "R", "output", 3)], 4)
+                                        ("5V_DRV1", "R", "output", 2), ("5V_DRV2", "R", "output", 3),
+                                        ("GND_DRV2", "R", "passive", 4), ("THR2_OUT", "R", "passive", 5)], 4)
+    px = box("Splitter", 134, 20, 22, 17, [(n, "L", "passive", o) for n, o in split_in] +
+             [("5V_DRV2", "L", "passive", 13), ("GND_DRV2", "L", "passive", 14), ("THR2_OUT", "L", "passive", 15)], 7)
     ps = box("Sensors", 102, 38, 22, 7, [("I2C_SCL", "L", "bidirectional", 2), ("I2C_SDA", "L", "bidirectional", 3),
                                         ("IMU_INT", "L", "output", 4)], 6)
     for n, _ in mcu_l:
@@ -495,7 +570,12 @@ def root():
     sh.w(pp["5V_DRV1"], P(18, 22), P(18, 16), P(127, 16), P(127, 32), pd["5V_DRV1"])
     sh.w(pp["5V_DRV2"], P(16, 23), P(16, 15), P(128, 15), P(128, 33), pd["5V_DRV2"])
     sh.T("5V from motor driver L / R (throttle supply) -> diode-OR on the Power sheet", 40, 13.6)
-    for n in list(pm.values()) + list(pp.values()) + list(pi.values()) + list(pd.values()) + list(ps.values()):
+    for n, _ in split_in:
+        sh.w(pi[n], px[n])
+    sh.w(P(128, 33), px["5V_DRV2"])
+    sh.w(pd["GND_DRV2"], px["GND_DRV2"])
+    sh.w(pd["THR2_OUT"], px["THR2_OUT"])
+    for n in list(pm.values()) + list(pp.values()) + list(pi.values()) + list(pd.values()) + list(ps.values()) + list(px.values()):
         if n not in sh.conn:
             sh.conn.append(n)
     for name, x, y in (("Power", 20, 33.5), ("MCU", 60, 46.5), ("Inputs", 126, 22), ("Drivers", 126, 32),
@@ -509,7 +589,7 @@ def root():
 
 
 if __name__ == "__main__":
-    for f in (power, mcu, drivers, inputs, sensors, root):
+    for f in (power, mcu, drivers, inputs, sensors, splitter, root):
         s = f()
         missing = [k for k, p in draw.PART.items() if p["sheet"] == s.name and k not in s.placed_refs
                    and not p.get("virtual")]

@@ -1,19 +1,26 @@
 """Board outline + component placement (board coordinates in mm, origin top-left, y down).
 
-Board 110 x 54 mm for a generic 158x90x60 IP65 box (inner ~150x82):
+Board 152 x 54 mm (splitter variant; the plain board is 110 x 54) for an IP65 box with >= 170 x 90 mm inside:
   top edge    (y=0)  : handlebar side glands  -> J4 THROTTLE_A, J5 THROTTLE_B, J6 BRAKE_L, J7 BRAKE_R
   bottom edge (y=54) : frame / motor side      -> J1 DRV_L, J3 PAS, J2 DRV_R (+ breather vent in the wall)
   left end           : ESP32-C6 module, antenna on the board edge (short wall, no gland)
   centre             : vertical USB-C
-  right end          : IMU, barometer, magnetometer (away from the supply-current paths)
+  right of the USB   : IMU, barometer, magnetometer (away from the supply-current paths)
+  right end          : cable splitter: J11 DISPLAY (top edge), J10 MAIN cable (right wall), solder-jumper matrix
+                       on the bottom side between them
 """
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import design as D
 
-W, H = 110.0, 54.0
+W, H = 152.0, 54.0
 OX, OY = 50.0, 40.0          # board origin on the KiCad page
 CORNER_R = 3.0
-HOLES = [(4, 4), (106, 4), (4, 50), (106, 50)]
+HOLES = [(4, 4), (W - 4, 4), (4, 50), (W - 4, 50)]
 GLAND_TOP = {"J4": 22, "J5": 46, "J6": 70, "J7": 94}        # gland centre x = terminal centre x
 GLAND_BOTTOM = {"J1": 34, "J3": 57.75, "J2": 82}
+GLAND_TOP["J11"] = 132.0                                     # display cable
+GLAND_RIGHT = {"J10": 27.25}                                 # main cable, right wall: gland centre y
 
 P = {}   # ref -> (x, y, rot)
 
@@ -28,6 +35,8 @@ for ref, cx in GLAND_TOP.items():            # rot 180: wire entry towards the t
 put("J1", 30.5, 48.5, 0)                     # wire entry towards the bottom wall
 put("J3", 52.5, 48.5, 0)
 put("J2", 78.5, 48.5, 0)
+put("J11", 140.75, 5.5, 180)                 # 6 pins 140.75 .. 123.25, pin 1 on the right
+put("J10", W - 5.5, 43.0, 90)                # 10 pins, pin 1 at the bottom (y 43) .. pin 10 at y 11.5, entry -> right wall
 put("J8", 55.25, 24.0, 0)                    # vertical USB-C (pads land on the 0.5 mm grid)
 put("J9", 20.0, 41.0, 0)                     # UART / EXP header (not fitted)
 for i, (x, y) in enumerate(HOLES):
@@ -122,11 +131,32 @@ put("C506", 106.0, 32.5, 0)
 put("R501", 96.0, 36.0, 0)
 put("R502", 96.0, 38.0, 0)
 
+# ---------------------------------------------------------------- splitter jumper matrix (bottom side)
+# main line M_k: In1 (X) at the J10 pin height; output line j: In2 (Y) at x = MX0 + 2 j.  Cell (j, k):
+#   via on M_k at (xo + 1, ym), jumper pads at (xo + 1, ym + 1.2) [pin 1, M] / (xo + 1, ym + 2.5) [pin 2, output],
+#   via on the output line at (xo, ym + 2.5).  B.Cu stubs: M via -> pad 1 (down), pad 2 -> output via (left).
+MX0, MPITCH = 116.0, 2.0
+M_Y = [P["J10"][1] - 3.5 * k for k in range(10)]           # M1 .. M10
+O_X = [MX0 + MPITCH * j for j in range(len(D.SPLIT_OUT))]
+BOTTOM = set()
+MATRIX_STUBS, MATRIX_VIAS = [], []          # (net, width, pts) on B.Cu ; (net, x, y)
+for j, (onet, _) in enumerate(D.SPLIT_OUT):
+    xo = O_X[j]
+    for k, m in enumerate(D.SPLIT_MAIN):
+        ym = M_Y[k]
+        ref = "JP%d%02d" % (j + 1, k + 1)
+        put(ref, xo + 1.0, ym + 1.85, 180)       # flipped to B.Cu: 180 puts pad 1 on top
+        BOTTOM.add(ref)
+        MATRIX_VIAS += [(m, xo + 1.0, ym), (onet, xo, ym + 2.5)]
+        MATRIX_STUBS += [(m, 0.5, [(xo + 1.0, ym), (xo + 1.0, ym + 1.2)]),
+                         (onet, 0.5, [(xo + 1.0, ym + 2.5), (xo, ym + 2.5)])]
+
 # nets that carry supply current: 0.8 mm (up to ~1 A) and 0.5 mm (<= 0.5 A) tracks on the 0.5 oz inner layers
-POWER_NETS = ("+5V", "5V_DRV1", "5V_DRV2", "GND_DRV1", "GND_DRV2")
+POWER_NETS = ("+5V", "5V_DRV1", "5V_DRV2", "GND_DRV1", "GND_DRV2") + tuple(D.SPLIT_MAIN) + \
+    tuple("DISP%d" % i for i in range(1, 7))
 MEDIUM_NETS = ("+3V3", "VBUS", "+5V_SENS")
 # no supply-current track within this radius of the magnetometer (+3V3 branch to the sensors is allowed)
-MAG_KEEPOUT = (106.0, 27.0, 8.0, ("+5V", "VBUS", "+5V_SENS", "5V_DRV1", "5V_DRV2", "GND_DRV1", "GND_DRV2"))
+MAG_KEEPOUT = (106.0, 27.0, 8.0, ("+5V", "VBUS", "+5V_SENS") + POWER_NETS[1:])
 
 # silkscreen: terminal pin names, in pin order
 TERM_LABELS = {
@@ -137,6 +167,7 @@ TERM_LABELS = {
     "J5": ("THROTTLE B", ("5V", "GND", "SIG")),
     "J6": ("BRAKE L", ("5V", "GND", "SW")),
     "J7": ("BRAKE R", ("5V", "GND", "SW")),
+    "J11": ("DISPLAY", ("D1", "D2", "D3", "D4", "D5", "D6")),
 }
 
 # hand-made fanout of the vertical USB-C (0.5 mm pitch: the generic fanout cannot fit 0.6 mm vias there)

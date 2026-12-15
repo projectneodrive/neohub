@@ -161,6 +161,20 @@ for net, a, b in PL.USB_VIAS:
 for p in pads:
     if p["ref"] == "J8" or (p["ref"], p["num"]) in (("R101", "1"), ("R102", "1")):
         handled.add((p["ref"], p["num"]))
+fixed_terms = [(NID[usbnet[a]], ux + b, uy + c) for a, b, c in PL.USB_VIAS]
+# ---- hand-made splitter matrix: bottom-side solder jumpers, B.Cu stubs, one via per jumper pad
+# (B.Cu items are kept in the F.Cu obstacle sets too: conservative, nothing else sits there on F.Cu)
+fullnet = {short(p["net"]): p["net"] for p in pads if p["net"]}
+bstubs = []
+for net, w, pts in PL.MATRIX_STUBS:
+    add_stub(NID[fullnet[net]], w, pts)
+    bstubs.append(stubs.pop())
+for net, x, y in PL.MATRIX_VIAS:
+    add_via(NID[fullnet[net]], x, y)
+    fixed_terms.append((NID[fullnet[net]], x, y))
+for p in pads:
+    if p["ref"] in PL.BOTTOM:
+        handled.add((p["ref"], p["num"]))
 
 # ------------------------------------------------------------------ fanout
 tree_cache = None
@@ -286,9 +300,9 @@ for p in pads:
                             best = (d, nid(ix, iy))
         assert best, (p["ref"], p["num"])
         terminals.setdefault(p["nid"], []).append(best[1])
-# usb vias are terminals
-for net, x, y in vias:
-    if net != GND and (net, x, y) in [(NID[usbnet[a]], ux + b, uy + c) for a, b, c in PL.USB_VIAS]:
+# usb + matrix vias are terminals
+for net, x, y in fixed_terms:
+    if net != GND:
         terminals.setdefault(net, [])
         if node_of(x, y) not in terminals[net]:
             terminals[net].append(node_of(x, y))
@@ -596,6 +610,7 @@ def segments(rt):
 
 
 res = {"stubs": [(netnames[n], w, pts) for n, w, pts in stubs],
+       "bstubs": [(netnames[n], w, pts) for n, w, pts in bstubs],
        "vias": [(netnames[n], x, y) for n, x, y in vias] + [(netnames[rt.net],) + nxy(n) for rt in routes.values() for n in rt.vias]
        + [("GND", x, y) for x, y in stitch],
        "tracks": [], "via": [VIA_D, VIA_DRILL]}

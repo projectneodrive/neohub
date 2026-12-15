@@ -24,6 +24,9 @@ FP = dict(
     SW="Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
     TB3="TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal",
     TB4="TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal",
+    TB6="TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-6-3.5-H_1x06_P3.50mm_Horizontal",
+    TB10="TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal",
+    SJ="pas2throttle:SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical",
     HDR5="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
     MH="MountingHole:MountingHole_3.2mm_M3",
 )
@@ -45,6 +48,7 @@ SHEETS = [
     ("Drivers", "drivers.kicad_sch", "Motor driver interface: 5V in, throttle out (PWM -> 2nd order RC -> x1.5 op-amp)"),
     ("Inputs", "inputs.kicad_sch", "Protected inputs: PAS (3/4 wire), 2x brake, 2x analog (throttle / joystick / pot)"),
     ("Sensors", "sensors.kicad_sch", "IMU (LSM6DS3TR-C), barometer (BMP581) and magnetometer (MMC5603NJ) on I2C"),
+    ("Splitter", "splitter.kicad_sch", "Cable splitter: 10-wire main cable -> solder-jumper matrix -> display / driver / inputs"),
 ]
 
 _group = None
@@ -282,6 +286,27 @@ part("U7", "Sensor_Magnetic:MMC5633NJL", "MMC5603NJ", FP["WLP4"],
 C("C", "2u2", "+3V3")
 C("C", "100n", "+3V3")
 
+# ==================================================================== SPLITTER
+# Bafang-style 1T4 splitter: every conductor of the 10-wire main cable (J10, M1..M10) can be bridged to every
+# output line by one solder jumper (bottom side).  Outputs: the 6-pin display terminal (J11) and the board's own
+# driver R / throttle / brake terminals.
+sheet("Splitter")
+SPLIT_MAIN = ["M%d" % i for i in range(1, 11)]
+# (net, short silkscreen name) in matrix column order, left -> right on the board
+SPLIT_OUT = [("AN1_IN", "AN1"), ("AN2_IN", "AN2"), ("BRK_L_IN", "BRK L"), ("BRK_R_IN", "BRK R"),
+             ("THR2_OUT", "THR R"), ("GND_DRV2", "GND R"), ("5V_DRV2", "5V R")] + \
+            [("DISP%d" % i, "D%d" % i) for i in range(6, 0, -1)]
+group("Main cable (controller side, 10 wires)")
+part("J10", "Connector:Screw_Terminal_01x10", "MAIN", FP["TB10"], {str(i): SPLIT_MAIN[i - 1] for i in range(1, 11)},
+     "C5184956", "DB125-3.5-10P-GN-S")
+group("Display cable (6 wires)")
+part("J11", "Connector:Screw_Terminal_01x06", "DISPLAY", FP["TB6"], {str(i): "DISP%d" % i for i in range(1, 7)},
+     "C5290323", "DB125-3.5-6P-GN-S")
+group("Jumper matrix: JP<output><main pin>, pin 1 = main cable conductor, pin 2 = output line")
+for j, (o, _) in enumerate(SPLIT_OUT):
+    for i, m in enumerate(SPLIT_MAIN):
+        part("JP%d%02d" % (j + 1, i + 1), "Jumper:SolderJumper_2_Open", "OPEN", FP["SJ"], {"1": m, "2": o}, jumper=True)
+
 # ============================================================ project library
 # new symbol name -> (source lib_id, footprint name, LCSC, MPN, manufacturer)
 LIBSPEC = {
@@ -308,6 +333,12 @@ LIBSPEC = {
                      "C466971", "DB125-3.5-3P-GN-S", "Screw terminal 3 pin, 3.5mm pitch, horizontal wire entry"),
     "DB125-3.5-4P": ("Connector:Screw_Terminal_01x04", "TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal",
                      "C2757925", "DB125-3.5-4P-GN-S", "Screw terminal 4 pin, 3.5mm pitch, horizontal wire entry"),
+    "DB125-3.5-6P": ("Connector:Screw_Terminal_01x06", "TerminalBlock_Phoenix_PT-1,5-6-3.5-H_1x06_P3.50mm_Horizontal",
+                     "C5290323", "DB125-3.5-6P-GN-S", "Screw terminal 6 pin, 3.5mm pitch, horizontal wire entry"),
+    "DB125-3.5-10P": ("Connector:Screw_Terminal_01x10", "TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal",
+                      "C5184956", "DB125-3.5-10P-GN-S", "Screw terminal 10 pin, 3.5mm pitch, horizontal wire entry"),
+    "SolderJumper_2_Open": ("Jumper:SolderJumper_2_Open", "SolderJumper_2_Open_Pad1.0x0.8mm_P1.3mm_Vertical", "", "",
+                            "Solder jumper, 2 pads, open (bridge with solder to close), bottom side"),
     "Conn_01x05": ("Connector_Generic:Conn_01x05", "PinHeader_1x05_P2.54mm_Vertical", "", "", ""),
     "MountingHole": ("Mechanical:MountingHole", "MountingHole_3.2mm_M3", "", "", ""),
 }

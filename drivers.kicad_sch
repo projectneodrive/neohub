@@ -1622,6 +1622,12 @@
 		(uuid "f17d026b-4345-5ae1-b419-0acb4bd91d7b")
 	)
 	(junction
+		(at 127 106.68)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "096544b1-9848-54c4-b05f-1347024a1223")
+	)
+	(junction
 		(at 114.3 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2054,13 +2060,24 @@
 	(wire
 		(pts
 			(xy 119.38 106.68)
+			(xy 127 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5afbc0b6-261d-5412-94d9-3985c302c9a8")
+	)
+	(wire
+		(pts
+			(xy 127 106.68)
 			(xy 132.08 106.68)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "71ec9aec-3669-51dc-90af-ee2e284e3e0d")
+		(uuid "59ac33be-e3c0-5584-8e63-60868bcf4142")
 	)
 	(wire
 		(pts
@@ -2127,6 +2144,17 @@
 			(type default)
 		)
 		(uuid "0b140132-1769-5d17-99a5-192043805cdb")
+	)
+	(wire
+		(pts
+			(xy 127 106.68)
+			(xy 127 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a7d6a33-3b23-5a9f-aee7-f48f70481b9b")
 	)
 	(wire
 		(pts
@@ -2265,15 +2293,27 @@
 		)
 		(uuid "752e1fe4-2ff3-51f2-83f5-cea7b1ea2344")
 	)
-	(label "GND_DRV2"
+	(hierarchical_label "GND_DRV2"
+		(shape passive)
 		(at 127 104.14 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "83ba1707-b976-5d5b-9cd1-19e660e6f640")
+		(uuid "5bea4a4e-a1e5-53b5-a958-639af3e444dd")
+	)
+	(hierarchical_label "THR2_OUT"
+		(shape passive)
+		(at 127 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0e3138c5-c5ec-52dc-8a1e-bb875257df33")
 	)
 	(label "GND_DRV2"
 		(at 149.86 101.6 0)

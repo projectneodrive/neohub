@@ -38,6 +38,7 @@ for c in find(find(tree, "components")[0], "comp"):
                       sheet_tstamps=one(sp, "tstamps"), tstamp=find(c, "tstamps")[0][1],
                       sheetname=props.get("Sheetname", ""), sheetfile=props.get("Sheetfile", ""),
                       dnp="dnp" in props, exclude_bom="exclude_from_bom" in props,
+                      exclude_pos="exclude_from_pos_files" in props,
                       fields={k: v for k, v in fields.items() if k in ("LCSC", "MPN", "Datasheet", "Description")}))
 padnet = {}
 netnames = []
@@ -84,9 +85,12 @@ for c in comps:
         fld.SetLayer(pcbnew.F_Fab)
     fp.SetDNP(c["dnp"])
     fp.SetExcludedFromBOM(c["exclude_bom"])
+    fp.SetExcludedFromPosFiles(c["exclude_pos"])
     board.Add(fp)
     x, y, rot = PL.P[c["ref"]]
     fp.SetPosition(pt(x, y))
+    if c["ref"] in PL.BOTTOM:
+        fp.Flip(pt(x, y), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
     fp.SetOrientationDegrees(rot)
     for pad in fp.Pads():
         key = (c["ref"], pad.GetNumber())
@@ -137,14 +141,15 @@ for fp in board.GetFootprints():
     ref = fp.GetReference()
     geo["fps"][ref] = dict(pos=bxy(fp.GetPosition()), rot=fp.GetOrientationDegrees(), fpid=fp.GetFPIDAsString())
     fp.BuildCourtyardCaches()
-    cy = fp.GetCourtyard(pcbnew.F_CrtYd)
+    cy = fp.GetCourtyard(pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd)
     geo["courtyards"][ref] = poly_of(cy) if cy.OutlineCount() else []
     for pad in fp.Pads():
         sps = pcbnew.SHAPE_POLY_SET()
-        pad.TransformShapeToPolygon(sps, pcbnew.F_Cu, 0, MM(0.005), pcbnew.ERROR_INSIDE)
+        side = pcbnew.F_Cu if pad.IsOnLayer(pcbnew.F_Cu) else pcbnew.B_Cu
+        pad.TransformShapeToPolygon(sps, side, 0, MM(0.005), pcbnew.ERROR_INSIDE)
         attr = pad.GetAttribute()
         geo["pads"].append(dict(
-            ref=ref, num=pad.GetNumber(), net=pad.GetNetname(),
+            ref=ref, num=pad.GetNumber(), net=pad.GetNetname(), bottom=side == pcbnew.B_Cu,
             pos=bxy(pad.GetPosition()), poly=poly_of(sps),
             size=(round(pcbnew.ToMM(pad.GetBoundingBox().GetWidth()), 4), round(pcbnew.ToMM(pad.GetBoundingBox().GetHeight()), 4)),
             tht=attr in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH), npth=attr == pcbnew.PAD_ATTRIB_NPTH,
