@@ -1,9 +1,9 @@
 (export
 	(version "E")
 	(design
-		(source "C:\\Users\\Nathann\\ClawdDrive\\Electronique\\pas2throttle\\pas2throttle.kicad_sch")
-		(date "2026-12-15T17:18:52")
-		(tool "Eeschema 10.0.0")
+		(source "/home/runner/work/pas2throttle/pas2throttle/pas2throttle.kicad_sch")
+		(date "2026-12-15T16:24:23")
+		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
 		(sheet
 			(number "1")
 			(name "/")
@@ -1404,19 +1404,16 @@
 							(num "SH")
 						)
 						(pin
-							(num "A1")
-						)
-						(pin
-							(num "A12")
-						)
-						(pin
 							(num "B1")
 						)
 						(pin
 							(num "B12")
 						)
 						(pin
-							(num "A4")
+							(num "A1")
+						)
+						(pin
+							(num "A12")
 						)
 						(pin
 							(num "A9")
@@ -1426,6 +1423,9 @@
 						)
 						(pin
 							(num "B9")
+						)
+						(pin
+							(num "A4")
 						)
 						(pin
 							(num "A5")
@@ -3249,39 +3249,6 @@
 							(num "3")
 						)
 						(pin
-							(num "2")
-						)
-						(pin
-							(num "48")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
-							(num "49")
-						)
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "50")
-						)
-						(pin
-							(num "51")
-						)
-						(pin
-							(num "52")
-						)
-						(pin
-							(num "53")
-						)
-						(pin
-							(num "47")
-						)
-						(pin
 							(num "36")
 						)
 						(pin
@@ -3300,6 +3267,9 @@
 							(num "41")
 						)
 						(pin
+							(num "47")
+						)
+						(pin
 							(num "42")
 						)
 						(pin
@@ -3313,6 +3283,36 @@
 						)
 						(pin
 							(num "46")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "48")
+						)
+						(pin
+							(num "49")
+						)
+						(pin
+							(num "50")
+						)
+						(pin
+							(num "51")
+						)
+						(pin
+							(num "52")
+						)
+						(pin
+							(num "53")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "14")
 						)
 						(pin
 							(num "4")
@@ -9409,7 +9409,7 @@
 		(net
 			(code "1")
 			(name "+3V3")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C106")
 				(pin "1")
@@ -9585,7 +9585,7 @@
 		(net
 			(code "2")
 			(name "+5V")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C102")
 				(pin "1")
@@ -9661,7 +9661,7 @@
 		(net
 			(code "3")
 			(name "+5V_SENS")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C108")
 				(pin "1")
@@ -9788,7 +9788,7 @@
 		(net
 			(code "6")
 			(name "/Drivers/GND_DRV1")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "D301")
 				(pin "2")
@@ -9816,7 +9816,7 @@
 		(net
 			(code "7")
 			(name "/Drivers/GND_DRV2")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "D303")
 				(pin "2")
@@ -10485,7 +10485,7 @@
 		(net
 			(code "33")
 			(name "GND")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C101")
 				(pin "2")
@@ -11474,7 +11474,7 @@
 		(net
 			(code "52")
 			(name "VBUS")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C101")
 				(pin "1")
