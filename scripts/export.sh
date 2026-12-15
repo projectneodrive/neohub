@@ -23,7 +23,8 @@ echo "== Schematic PDF (root sheet + all sub-sheets)"
 
 echo "== ERC (fails the job on errors, warnings are only reported)"
 "$KICAD_CLI" sch erc "$NAME.kicad_sch" --output "$OUT/${NAME}_erc.rpt" --severity-all
-"$KICAD_CLI" sch erc "$NAME.kicad_sch" --output "$OUT/.erc_errors.rpt" --severity-error --exit-code-violations
+"$KICAD_CLI" sch erc "$NAME.kicad_sch" --output "$OUT/.erc_errors.rpt" --severity-error --exit-code-violations \
+  || { rc=$?; cat "$OUT/.erc_errors.rpt"; exit $rc; }   # show what failed in the CI log
 rm -f "$OUT/.erc_errors.rpt"
 
 echo "== Netlist"
@@ -44,7 +45,8 @@ fi
 
 echo "== DRC with schematic parity (fails the job on errors, warnings are only reported)"
 "$KICAD_CLI" pcb drc "$NAME.kicad_pcb" --output "$OUT/${NAME}_drc.rpt" --severity-all --schematic-parity
-"$KICAD_CLI" pcb drc "$NAME.kicad_pcb" --output "$OUT/.drc_errors.rpt" --severity-error --schematic-parity --exit-code-violations
+"$KICAD_CLI" pcb drc "$NAME.kicad_pcb" --output "$OUT/.drc_errors.rpt" --severity-error --schematic-parity --exit-code-violations \
+  || { rc=$?; cat "$OUT/.drc_errors.rpt"; exit $rc; }   # show what failed in the CI log
 rm -f "$OUT/.drc_errors.rpt"
 
 echo "== Layout PDF (one page per layer)"

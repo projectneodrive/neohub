@@ -131,7 +131,9 @@ ka.SetDoNotAllowFootprints(False)
 ka.SetZoneName("antenna keepout (board)")
 ax0, ay0, ax1, ay1 = PL.ANT_KEEPOUT
 ka.Outline().NewOutline()
-for x, y in ((ax0, ay0), (ax1, ay0), (ax1, ay1), (ax0, ay1)):
+# the router keeps out of the full rectangle; the DRC rule area is 0.1 mm smaller on its three inner sides, so
+# copper the router puts right at the boundary is never judged as touching (DRC versions differ on contact)
+for x, y in ((ax0, ay0 + 0.1), (ax1 - 0.1, ay0 + 0.1), (ax1 - 0.1, ay1 - 0.1), (ax0, ay1 - 0.1)):
     ka.Outline().Append(pt(x, y))
 board.Add(ka)
 
