@@ -125,6 +125,16 @@ tree = ["kicad_symbol_lib", ["version", 20241209], ["generator", Q("kicad_symbol
 open(SYMFILE, "w", encoding="utf-8", newline="\n").write(dump(tree) + "\n")
 print("symbols:", len(out_syms))
 
+# Copy of the KiCad power symbols the schematic uses, listed as "power" in the project sym-lib-table: the CI
+# KiCad (no stock libraries, no global library table) then resolves power:GND etc. without lib_symbol_issues.
+POWER_SYMS = sorted({"GND", "+3V3", "+5V", "VBUS", "PWR_FLAG"} |
+                    {p["lib_id"].split(":")[1] for p in D.PARTS if p["lib_id"].startswith("power:")})
+stock_power = load_lib(KI + "symbols/power.kicad_sym")
+tree = ["kicad_symbol_lib", ["version", 20241209], ["generator", Q("kicad_symbol_editor")],
+        ["generator_version", Q("9.0")]] + [flatten(stock_power, n) for n in POWER_SYMS]
+open(os.path.join(LIBDIR, "power.kicad_sym"), "w", encoding="utf-8", newline="\n").write(dump(tree) + "\n")
+print("power symbols:", POWER_SYMS)
+
 # ---------------------------------------------------------------- footprints + 3D
 src_fp = {v.split(":")[1]: v.split(":")[0] for v in D.FP.values()}
 models = []

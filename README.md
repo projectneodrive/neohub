@@ -290,6 +290,8 @@ cables and the frame still disturb it: calibrate it on the bike, and treat headi
   the right size.
 - **Stand-in 3D model** (same size, different brand): XKB TS-1187A button uses the TL3342 model.
 - The MMC5603NJ (WLP-4) has no 3D model.
+- `Libs/power.kicad_sym` is a copy of the KiCad power symbols used (GND, +3V3, +5V, VBUS, PWR_FLAG). It is listed as
+  `power` in the project library table, so ERC is clean on a KiCad without the stock libraries (the CI runner).
 - In the project's copy of the LSM6DS3 symbol, SA0, SDx and SCx are *passive*. They are straps tied to GND, so ERC is
   clean without ignoring anything.
 
