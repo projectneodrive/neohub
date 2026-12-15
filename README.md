@@ -25,7 +25,8 @@ in firmware: there is no jumper matrix.
 - Sensors: LSM6DS3TR-C 6-axis IMU, BMP581 barometer, MMC5603NJ 3-axis magnetometer.
 - MCU: ESP32-S3-MINI-1-N8, programmed from the Arduino IDE over USB-C (built-in USB Serial/JTAG). The S3 replaces
   the C6 of `main` because it has enough GPIOs: 35 are used here, plus USB.
-- Assembly: every part has an LCSC number, for JLCPCB assembly. Parts cost about $13 per board.
+- Assembly: every part has an LCSC number, for JLCPCB assembly. About $13 per assembled board at 100 pieces, see
+  [Cost](#cost).
 - Board size: 70 × 75 mm on `dual-driver` and `splitter`, 110 × 54 mm on `main`.
 
 Status: v0.1, schematic and 4-layer layout done, not built yet. ERC and DRC: 0 errors, 0 warnings, 0 unconnected,
@@ -341,7 +342,7 @@ cables and the frame still disturb it: calibrate it on the bike, and treat headi
 ## Manufacturing (JLCPCB)
 
 - Every part has an `LCSC` field. `exports/fabrication/neohub_bom_jlc.csv` is ready to upload.
-- About 12 parts are JLC *extended* parts, which cost a feeder fee per order. The rest are basic parts (the 2N7002
+- 14 parts are JLC *extended* parts, which cost a loading fee per order. The rest are basic parts (the 2N7002
   level shifters and all resistors included).
 - The screw terminals are through-hole, so they need JLC's THT assembly option or hand soldering.
 - The ESP32-S3-MINI-1-N8 (C2913206) is the most expensive part (~$4.70) and the one with the lowest stock: check it
@@ -351,6 +352,66 @@ cables and the frame still disturb it: calibrate it on the bike, and treat headi
   - All of these are within JLC's standard 4-layer capabilities, with no extra fee.
 - Upload `neohub_gerbers.zip`, then `neohub_bom_jlc.csv` and `neohub_cpl_jlc.csv`. Check part
   rotations in the JLC preview and add corrections to `ROT_FIX` in `scripts/jlc_cpl.py` if needed.
+
+## Cost
+
+Per board, in USD, December 2026. € is about 10–15 % lower.
+
+- **Parts:** live JLC prices and stock (parts API), at the price break each order size reaches. Each line includes
+  JLC's minimum placement quantity and attrition. The two not-fitted BAT54A are excluded.
+- **Assembly:** JLC Economic PCBA: $8.18 setup, $1.53 stencil, $3.07 per extended part (14), $3.50 through-hole
+  labour per order; $0.0017 per SMD joint (495) and $0.0173 per through-hole joint (46: terminals and USB-C).
+- **PCB and shipping:** estimates for a 4-layer 70 × 75 mm board, 1.6 mm, HASL, and JLC shipping to Europe. Get
+  the exact figures from JLC's instant quote before ordering.
+
+### Assembled board, delivered
+
+| Item | 5 pcs | 10 pcs | 20 pcs | 50 pcs | 100 pcs | 1000 pcs |
+|---|---:|---:|---:|---:|---:|---:|
+| ESP32-S3-MINI-1-N8 | 4.69 | 4.13 | 4.13 | 3.84 | 3.32 | 3.19 |
+| Sensors: IMU, barometer, magnetometer | 3.92 | 3.42 | 3.39 | 2.97 | 2.52 | 2.27 |
+| 8 screw terminals (2× 10-pin, 6-pin, 4-pin, 4× 3-pin) | 2.12 | 1.85 | 1.85 | 1.60 | 1.54 | 1.11 |
+| Protection: 24 TVS, 3 PTC, SS34 diode-OR, clamps, USB ESD | 0.98 | 0.89 | 0.84 | 0.69 | 0.62 | 0.44 |
+| 13× 2N7002 (level shifters, brake out) | 0.22 | 0.21 | 0.20 | 0.15 | 0.15 | 0.11 |
+| LDO, op-amp, vertical USB-C, buttons, LEDs | 0.65 | 0.61 | 0.59 | 0.47 | 0.46 | 0.33 |
+| Resistors, capacitors, 0R jumpers | 1.02 | 0.89 | 0.84 | 0.66 | 0.64 | 0.48 |
+| **Parts** | **13.60** | **12.00** | **11.84** | **10.38** | **9.26** | **7.93** |
+| JLC assembly fees, $56 per order | 11.24 | 5.62 | 2.81 | 1.12 | 0.56 | 0.06 |
+| Solder joints | 1.64 | 1.64 | 1.64 | 1.64 | 1.64 | 1.64 |
+| Bare 4-layer PCB (estimate) | 3.00 | 2.00 | 1.50 | 1.10 | 0.90 | 0.60 |
+| Shipping to Europe (estimate) | 4.00 | 2.20 | 1.25 | 0.70 | 0.55 | 0.30 |
+| **Assembled board, delivered** | **33.48** | **23.46** | **19.04** | **14.94** | **12.91** | **10.52** |
+| Order total | 167 | 235 | 381 | 747 | 1 291 | 10 523 |
+
+### Enclosure kit (estimate, AliExpress, ±30 %)
+
+| Item | 5 pcs | 10 pcs | 20 pcs | 50 pcs | 100 pcs | 1000 pcs |
+|---|---:|---:|---:|---:|---:|---:|
+| IP65 ABS box, 120 × 120 mm class | 5.00 | 4.50 | 4.00 | 3.50 | 3.00 | 2.20 |
+| 8 M12 cable glands + M12 ePTFE vent | 1.80 | 1.70 | 1.60 | 1.40 | 1.20 | 0.90 |
+| 5 Higo / Julet pigtails: 2 throttles, 2 brakes, PAS | 8.00 | 7.50 | 7.00 | 6.25 | 5.50 | 4.50 |
+| Screws, wire ferrules, heat-shrink | 0.30 | 0.30 | 0.30 | 0.25 | 0.20 | 0.15 |
+| AliExpress shipping | 0.60 | 0.40 | 0.40 | 0.50 | 1.00 | 0.80 |
+| **Kit** | **15.70** | **14.40** | **13.30** | **11.90** | **10.90** | **8.55** |
+| **Board + kit, per unit** | **49.18** | **37.86** | **32.34** | **26.84** | **23.81** | **19.07** |
+
+The two driver cables and the display cable usually come with the drivers and the display: they go straight
+through their glands to the terminals, so the kit has no pigtail for them.
+
+### Notes
+
+- **Not included:** VAT and import duty (about 20 % in the EU, 8.1 % in Switzerland; the EU also charges customs on
+  low-value parcels since July 2026), potting resin, assembly labour, and the drivers and display.
+- **Small runs pay for fixed fees.** At 5–10 boards, JLC's per-order fees and shipping are a third of the board cost.
+  Above 50 boards the parts dominate.
+- **Stock limits at 1000 boards.**
+  - The 10-pin terminal (C5184956) has only 791 in stock, enough for 395 boards. For more, ask JLC to pre-order it
+    or pick another 3.5 mm 10-pin terminal.
+  - The vertical USB-C (C2689964, 1 486 in stock) is just enough.
+  - The ESP32-S3 (17 571) and the sensors (≥ 17 900) are fine. Check all of them the day you order.
+- **Cheaper first batches:** leave the IMU, barometer and magnetometer unfitted (DNP). That saves $2.3–3.9 per board
+  plus $9.21 per order (3 fewer extended parts).
+- **Prices change:** these are live JLC prices from mid-December 2026. Re-check before each order.
 
 ## Library notes
 
