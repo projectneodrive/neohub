@@ -10,7 +10,7 @@ import design as D
 
 REPO = sys.argv[1]
 draw.OUT = REPO
-draw.PROJ_SYMLIB = os.path.join(REPO, "Libs", "pas2throttle.kicad_sym")
+draw.PROJ_SYMLIB = os.path.join(REPO, "Libs", "neohub.kicad_sym")
 
 
 def P(x, y):
@@ -586,7 +586,7 @@ def root():
     for name, x, y in (("Power", 20, 33.5), ("MCU", 60, 46.5), ("Inputs", 126, 22), ("Drivers", 126, 32),
                        ("Sensors", 126, 40)):
         pass
-    sh.title("pas2throttle v0.1  -  PAS / joystick to e-bike throttle adapter, ESP32-C6", 10, 6)
+    sh.title("neohub v0.1  -  PAS / joystick to e-bike throttle adapter, ESP32-C6", 10, 6)
     notes = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "root_notes.txt"), encoding="utf-8").read().strip()
     sh.T(notes, 10, 52)
     sh.write(1, items)

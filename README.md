@@ -1,11 +1,13 @@
-# pas2throttle
+# neohub
+
+Part of [Project Neodrive](https://github.com/projectneodrive).
 
 Board that goes between the sensors of an e-bike and one or two motor controllers ("drivers"). It runs from the 5 V
 throttle supply of the drivers and outputs their throttle signal.
 
 | Top | Bottom |
 |---|---|
-| ![3D render, top side](exports/pas2throttle_3d_top.png) | ![3D render, bottom side](exports/pas2throttle_3d_bottom.png) |
+| ![3D render, top side](exports/neohub_3d_top.png) | ![3D render, bottom side](exports/neohub_3d_bottom.png) |
 
 ## Features
 
@@ -26,15 +28,15 @@ schematic parity clean, no check set to ignore.
 
 | Path | Content |
 |---|---|
-| `pas2throttle.kicad_pro` / `.kicad_sch` | KiCad 10 project. The root sheet holds the block diagram, design notes and pin map. |
-| `pas2throttle.kicad_pcb` | 70 × 75 mm, 4-layer board (see [PCB layout](#pcb-layout)) |
+| `neohub.kicad_pro` / `.kicad_sch` | KiCad 10 project. The root sheet holds the block diagram, design notes and pin map. |
+| `neohub.kicad_pcb` | 70 × 75 mm, 4-layer board (see [PCB layout](#pcb-layout)) |
 | `power.kicad_sch` | USB-C, the 5V diode-OR of the drivers and USB, the 3.3V LDO, the fused sensor 5V and supply monitoring |
 | `mcu.kicad_sch` | ESP32-C6-MINI-1, RESET/BOOT buttons, LEDs, UART/expansion header (not fitted), mounting holes |
 | `drivers.kicad_sch` | The two driver connectors: 5V in, throttle out (PWM → 2nd-order RC → x1.5 op-amp) |
 | `inputs.kicad_sch` | Protected inputs: PAS A/B, brake L/R, analog 1/2 |
 | `sensors.kicad_sch` | IMU + barometer + magnetometer on I2C |
 | `splitter.kicad_sch` | Main cable (10 wires) → 130-position jumper matrix (11 fitted with 0R) → display terminal / driver R / brake / throttle inputs |
-| `Libs/` | Self-contained project library: `pas2throttle.kicad_sym`, `pas2throttle.pretty/`, `3dshapes/` |
+| `Libs/` | Self-contained project library: `neohub.kicad_sym`, `neohub.pretty/`, `3dshapes/` |
 | `Datasheets/` | Datasheet of every non-generic part (see [Datasheets/README.md](Datasheets/README.md)) |
 | `scripts/export.sh` | Builds everything in `exports/` (used by CI, also runs locally) |
 | `scripts/jlc_cpl.py` | KiCad position file → JLCPCB CPL |
@@ -271,7 +273,7 @@ cables and the frame still disturb it: calibrate it on the bike, and treat headi
 
 ## Manufacturing (JLCPCB)
 
-- Every part has an `LCSC` field. `exports/fabrication/pas2throttle_bom_jlc.csv` is ready to upload.
+- Every part has an `LCSC` field. `exports/fabrication/neohub_bom_jlc.csv` is ready to upload.
 - 11 parts are JLC *extended* parts, which cost a feeder fee per order. The rest are basic parts.
 - The screw terminals are through-hole, so they need JLC's THT assembly option or hand soldering.
 - The ESP32-C6-MINI-1-N4 (C5736265) is the most expensive part (~$4) and the one with the lowest stock: check it
@@ -279,7 +281,7 @@ cables and the frame still disturb it: calibrate it on the bike, and treat headi
 - Order as a **4-layer** board, 1.6 mm, standard JLC stack-up (JLC04161H-7628), 1 oz outer / 0.5 oz inner copper.
   - Rules used: 0.15 mm clearance, 0.2 mm signal tracks, vias 0.5 mm / 0.3 mm drill, tented.
   - All of these are within JLC's standard 4-layer capabilities, with no extra fee.
-- Upload `pas2throttle_gerbers.zip`, then `pas2throttle_bom_jlc.csv` and `pas2throttle_cpl_jlc.csv`. Check part
+- Upload `neohub_gerbers.zip`, then `neohub_bom_jlc.csv` and `neohub_cpl_jlc.csv`. Check part
   rotations in the JLC preview and add corrections to `ROT_FIX` in `scripts/jlc_cpl.py` if needed.
 
 ## Library notes

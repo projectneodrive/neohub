@@ -5,7 +5,7 @@
 	(uuid "f9254d0d-c5ff-502f-af4d-aa3d7de3b563")
 	(paper "A3")
 	(title_block
-		(title "pas2throttle")
+		(title "neohub")
 		(date "2026-12-15")
 		(rev "0.1")
 		(company "PAS / joystick to e-bike throttle adapter")
@@ -23,7 +23,7 @@
 		)
 		(uuid "3d51d25f-a0aa-5c2e-9af6-06df01fe3c2a")
 	)
-	(text "pas2throttle v0.1  -  PAS / joystick to e-bike throttle adapter, ESP32-C6"
+	(text "neohub v0.1  -  PAS / joystick to e-bike throttle adapter, ESP32-C6"
 		(exclude_from_sim no)
 		(at 25.4 15.24 0)
 		(effects
@@ -33,7 +33,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "4a2a653e-a2f8-5ad8-8998-9201ed9015ee")
+		(uuid "6b411cda-7eea-58d4-834a-7744f64c3c3d")
 	)
 	(text "DESIGN NOTES (v0.1)\n\nPower: the board runs from the 5V throttle supply of one or both motor drivers and/or USB-C.\n  The three sources are diode-OR'ed (SS34, 3 A) so they never back-feed each other (USB plugged while riding is safe).\n  +5V bulk 100uF + 2x22uF, +3V3 22uF + 100uF (LDO) + 22uF at the module: covers the Wi-Fi TX bursts.\n  Budget: ESP32-C6 radio off ~25-35 mA, BLE ~10-20 mA avg, op-amp + LEDs + IMU + baro ~5 mA.\n  Accessories (PAS, hall brakes, hall throttles) on +5V_SENS through a 1.1 A PTC: >= 500 mA available.\n  Wi-Fi TX peaks reach ~350 mA: firmware should enable Wi-Fi only when VBUS_SENSE shows USB power.\nProgramming: USB-C straight to the ESP32-C6 native USB Serial/JTAG (IO12/IO13), Arduino IDE \"ESP32C6 Dev Module\",\n  \"USB CDC On Boot: Enabled\". BOOT + RESET buttons for the ROM download mode fallback.\nGround: each driver ground goes through a 1.1 A PTC so a ground loop between the two drivers cannot flow through this board.\nInput protection (same cell as the VELION mainboard, adapted to 5V accessories):\n  connector -> SMF6.0A TVS -> (2k2 pull-up to fused 5V for digital) -> 10k series -> divider + RC -> 1N4148W clamp to 3V3 -> MCU.\nThrottle outputs: PWM -> 10k/100n -> 10k/100n -> LMV358 x1.5 -> 220R -> TVS -> connector. 10k pull-down keeps the output at 0V while the MCU is in reset.\n\nESP32-C6 PIN MAP\n  IO0  AN1 (throttle A / joystick X)     IO1  AN2 (throttle B / joystick Y)     IO2  EXP header (ADC)\n  IO3  V5_SENSE (rail, 22k/10k)         IO4  DRV1_SENSE (22k/10k)              IO5  DRV2_SENSE (22k/10k)\n  IO6  VBUS_SENSE (22k/10k)             IO7  status LED                        IO8  I2C SCL (strap, pulled up)\n  IO9  BOOT button                      IO12 USB D-    IO13 USB D+            IO14 I2C SDA\n  IO15 IMU INT1                         IO16/17 UART0 TX/RX (EXP header)\n  IO18 PAS_A     IO19 PAS_B     IO20 BRAKE_L     IO21 BRAKE_R     IO22 THROTTLE_L PWM     IO23 THROTTLE_R PWM\n  I2C: LSM6DS3TR-C @0x6A, BMP581 @0x46, MMC5603NJ @0x30"
 		(exclude_from_sim no)
@@ -252,7 +252,7 @@
 			)
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
 					(page "3")
 				)
@@ -375,7 +375,7 @@
 			)
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
 					(page "2")
 				)
@@ -518,7 +518,7 @@
 			)
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
 					(page "5")
 				)
@@ -621,7 +621,7 @@
 			)
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
 					(page "4")
 				)
@@ -734,7 +734,7 @@
 			)
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
 					(page "7")
 				)
@@ -807,7 +807,7 @@
 			)
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
 					(page "6")
 				)

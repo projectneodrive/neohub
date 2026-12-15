@@ -66,7 +66,7 @@ def step_box(name, x0, y0, z0, x1, y1, z1):
     e("SHAPE_DEFINITION_REPRESENTATION(%s,%s)" % (pds, rep))
     body = "\n".join("#%d=%s;" % (i + 1, s) for i, s in enumerate(ents))
     return ("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('simple box model'),'2;1');\n"
-            "FILE_NAME('%s.step','2026-12-15T00:00:00',(''),(''),'pas2throttle','pas2throttle','');\n"
+            "FILE_NAME('%s.step','2026-12-15T00:00:00',(''),(''),'neohub','neohub','');\n"
             "FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));\nENDSEC;\nDATA;\n%s\nENDSEC;\nEND-ISO-10303-21;\n"
             % (name, body))
 

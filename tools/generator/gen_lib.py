@@ -14,10 +14,10 @@ from custom_parts import CUSTOM
 KI = os.environ.get("KICAD_SHARE", "C:/Program Files/KiCad/10.0/share/kicad") + "/"
 REPO = sys.argv[1]
 LIBDIR = os.path.join(REPO, "Libs")
-PRETTY = os.path.join(LIBDIR, "pas2throttle.pretty")
+PRETTY = os.path.join(LIBDIR, "neohub.pretty")
 SHAPES = os.path.join(LIBDIR, "3dshapes")
 DSDIR = os.path.join(REPO, "Datasheets")
-SYMFILE = os.path.join(LIBDIR, "pas2throttle.kicad_sym")
+SYMFILE = os.path.join(LIBDIR, "neohub.kicad_sym")
 for d in (PRETTY, SHAPES, DSDIR):
     os.makedirs(d, exist_ok=True)
 
@@ -86,7 +86,7 @@ proj = load_lib(SYMFILE)  # contains BMP581 from the VELION library
 out_syms = []
 for name, (src, fpn, lcsc, mpn, desc) in D.LIBSPEC.items():
     lib, sname = src.split(":")
-    path = SYMFILE if lib == "pas2throttle" else KI + "symbols/" + lib + ".kicad_sym"
+    path = SYMFILE if lib == "neohub" else KI + "symbols/" + lib + ".kicad_sym"
     s = flatten(load_lib(path), sname)
     s[1] = Q(name)
     for sub in findall(s, "symbol"):
@@ -94,7 +94,7 @@ for name, (src, fpn, lcsc, mpn, desc) in D.LIBSPEC.items():
     props = {str(x[1]): x for x in findall(s, "property")}
     if name not in ("R", "C", "Conn_01x05", "MountingHole", "SolderJumper_2_Open"):
         props["Value"][2] = Q(name)
-    props["Footprint"][2] = Q("pas2throttle:" + fpn)
+    props["Footprint"][2] = Q("neohub:" + fpn)
     if ds_url.get(name):
         props["Datasheet"][2] = Q(ds_url[name])
     if desc:
@@ -154,9 +154,9 @@ for f in os.listdir(SHAPES):
 used_fp = sorted({p["fp"].split(":")[1] for p in D.PARTS if p["fp"]})
 for fpn in used_fp:
     lib = src_fp[fpn]
-    if fpn in KEEP and lib != "pas2throttle":
+    if fpn in KEEP and lib != "neohub":
         continue
-    if lib == "pas2throttle":
+    if lib == "neohub":
         if fpn in CUSTOM:  # drawn from the manufacturer drawing (custom_parts.py)
             _, txt, step = CUSTOM[fpn]()
             open(os.path.join(PRETTY, fpn + ".kicad_mod"), "w", encoding="utf-8", newline="\n").write(txt)

@@ -10,7 +10,7 @@ from sexp import Q, dump, find, findall, flatten, load_lib, pins_of, bbox_of, fm
 
 KICAD_SYM = os.environ.get("KICAD_SHARE", "C:/Program Files/KiCad/10.0/share/kicad") + "/symbols/"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
-PROJ_SYMLIB = os.path.join(OUT, "Libs", "pas2throttle.kicad_sym")
+PROJ_SYMLIB = os.path.join(OUT, "Libs", "neohub.kicad_sym")
 NS = uuid.UUID("0b1f4c1e-7a54-4c39-9d53-2b2f1d6a9e11")
 GRID = 1.27
 
@@ -26,7 +26,7 @@ POWER = {"GND": "power:GND", "+3V3": "power:+3V3", "+5V": "power:+5V", "VBUS": "
 
 def libsym(lib_id):
     lib, name = lib_id.split(":")
-    path = PROJ_SYMLIB if lib == "pas2throttle" else KICAD_SYM + lib + ".kicad_sym"
+    path = PROJ_SYMLIB if lib == "neohub" else KICAD_SYM + lib + ".kicad_sym"
     return flatten(load_lib(path), name)
 
 
@@ -305,8 +305,8 @@ def write_sheet(name, fname, desc, parts, page_no):
 
 
 def title_block(title, page_no):
-    return ["title_block", ["title", Q("pas2throttle")], ["date", Q("2026-12-15")], ["rev", Q("0.1")],
-            ["company", Q("pas2throttle - PAS / joystick to e-bike throttle adapter")],
+    return ["title_block", ["title", Q("neohub")], ["date", Q("2026-12-15")], ["rev", Q("0.1")],
+            ["company", Q("neohub - PAS / joystick to e-bike throttle adapter")],
             ["comment", 1, Q(title)],
             ["comment", 2, Q("Generated v0.1 starting point - review before ordering")]]
 

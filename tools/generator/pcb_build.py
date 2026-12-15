@@ -1,4 +1,4 @@
-"""Build pas2throttle.kicad_pcb (footprints, nets, outline) from the schematic netlist + placement.py,
+"""Build neohub.kicad_pcb (footprints, nets, outline) from the schematic netlist + placement.py,
 then dump the pad geometry to JSON for the XY router.  Run with KiCad's python:
     python -I pcb_build.py <repo> <netlist.net> <geometry.json>
 """
@@ -9,8 +9,8 @@ import sexp
 import placement as PL
 
 REPO, NETFILE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-LIB = os.path.join(REPO, "Libs", "pas2throttle.pretty")
-PCB = os.path.join(REPO, "pas2throttle.kicad_pcb")
+LIB = os.path.join(REPO, "Libs", "neohub.pretty")
+PCB = os.path.join(REPO, "neohub.kicad_pcb")
 MM = pcbnew.FromMM
 
 
@@ -61,7 +61,7 @@ for name in netnames:
     nets[name] = ni
 
 tb = board.GetTitleBlock()
-tb.SetTitle("pas2throttle")
+tb.SetTitle("neohub")
 tb.SetRevision("0.1")
 tb.SetCompany("PAS / joystick to e-bike throttle adapter")
 tb.SetComment(0, "4 layers: F.Cu GND + fanout | In1.Cu X only | In2.Cu Y only | B.Cu GND")
@@ -70,7 +70,7 @@ missing = [c["ref"] for c in comps if c["ref"] not in PL.P]
 assert not missing, "not placed: %s" % missing
 for c in comps:
     lib, name = c["fp"].split(":")
-    assert lib == "pas2throttle", c["fp"]
+    assert lib == "neohub", c["fp"]
     fp = pcbnew.FootprintLoad(LIB, name)
     fp.SetFPIDAsString(c["fp"])
     fp.SetReference(c["ref"])

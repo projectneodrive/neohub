@@ -5,14 +5,14 @@
 	(uuid "3ad28754-0c88-5afd-ab41-1179554a062f")
 	(paper "A4")
 	(title_block
-		(title "pas2throttle")
+		(title "neohub")
 		(date "2026-12-15")
 		(rev "0.1")
 		(company "PAS / joystick to e-bike throttle adapter")
 		(comment 1 "Power: USB-C, diode-OR of the two driver 5V rails, 3.3V LDO, sensor 5V")
 	)
 	(lib_symbols
-		(symbol "pas2throttle:C"
+		(symbol "neohub:C"
 			(pin_numbers
 				(hide yes)
 			)
@@ -46,7 +46,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "pas2throttle:C_0603_1608Metric"
+			(property "Footprint" "neohub:C_0603_1608Metric"
 				(at 0.9652 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -158,7 +158,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pas2throttle:ME6211C33M5G"
+		(symbol "neohub:ME6211C33M5G"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -184,7 +184,7 @@
 					)
 				)
 			)
-			(property "Footprint" "pas2throttle:SOT-23-5"
+			(property "Footprint" "neohub:SOT-23-5"
 				(at -0.508 -13.462 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -352,7 +352,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pas2throttle:R"
+		(symbol "neohub:R"
 			(pin_numbers
 				(hide yes)
 			)
@@ -384,7 +384,7 @@
 					)
 				)
 			)
-			(property "Footprint" "pas2throttle:R_0603_1608Metric"
+			(property "Footprint" "neohub:R_0603_1608Metric"
 				(at -1.778 0 90)
 				(show_name no)
 				(do_not_autoplace no)
@@ -481,7 +481,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pas2throttle:SMD1206B110TFT"
+		(symbol "neohub:SMD1206B110TFT"
 			(pin_numbers
 				(hide yes)
 			)
@@ -513,7 +513,7 @@
 					)
 				)
 			)
-			(property "Footprint" "pas2throttle:Fuse_1206_3216Metric"
+			(property "Footprint" "neohub:Fuse_1206_3216Metric"
 				(at 1.27 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -657,7 +657,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pas2throttle:SMF6.0A"
+		(symbol "neohub:SMF6.0A"
 			(pin_numbers
 				(hide yes)
 			)
@@ -690,7 +690,7 @@
 					)
 				)
 			)
-			(property "Footprint" "pas2throttle:D_SMF"
+			(property "Footprint" "neohub:D_SMF"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -836,7 +836,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pas2throttle:SS34"
+		(symbol "neohub:SS34"
 			(pin_numbers
 				(hide yes)
 			)
@@ -869,7 +869,7 @@
 					)
 				)
 			)
-			(property "Footprint" "pas2throttle:D_SMA"
+			(property "Footprint" "neohub:D_SMA"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1018,7 +1018,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pas2throttle:TYPE-C-31-D-06"
+		(symbol "neohub:TYPE-C-31-D-06"
 			(pin_names
 				(offset 1.016)
 			)
@@ -1047,7 +1047,7 @@
 					)
 				)
 			)
-			(property "Footprint" "pas2throttle:USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical"
+			(property "Footprint" "neohub:USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical"
 				(at 3.81 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1748,7 +1748,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pas2throttle:USBLC6-2SC6"
+		(symbol "neohub:USBLC6-2SC6"
 			(pin_names
 				(hide yes)
 			)
@@ -1779,7 +1779,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "pas2throttle:SOT-23-6"
+			(property "Footprint" "neohub:SOT-23-6"
 				(at 1.27 -6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4092,7 +4092,7 @@
 		(uuid "abccd976-4b96-5b20-ba26-9681c45bb511")
 	)
 	(symbol
-		(lib_id "pas2throttle:TYPE-C-31-D-06")
+		(lib_id "neohub:TYPE-C-31-D-06")
 		(at 35.56 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4116,7 +4116,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical"
+		(property "Footprint" "neohub:USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical"
 			(at 35.56 76.2 0)
 			(effects
 				(font
@@ -4213,7 +4213,7 @@
 			(uuid "4a39dc04-e91e-5140-9295-3470e1c36dd0")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "J8")
 					(unit 1)
@@ -4278,7 +4278,7 @@
 			(uuid "8e44aa02-00df-5910-9016-752a5e987de2")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR001")
 					(unit 1)
@@ -4287,7 +4287,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:USBLC6-2SC6")
+		(lib_id "neohub:USBLC6-2SC6")
 		(at 76.2 73.66 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4311,7 +4311,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:SOT-23-6"
+		(property "Footprint" "neohub:SOT-23-6"
 			(at 76.2 73.66 0)
 			(effects
 				(font
@@ -4375,7 +4375,7 @@
 			(uuid "2982cbf6-e6a7-5e35-ab09-52c2b94b44f9")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "U3")
 					(unit 1)
@@ -4441,7 +4441,7 @@
 			(uuid "76aae643-4888-526d-bfaa-a2ba3bc96462")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR002")
 					(unit 1)
@@ -4506,7 +4506,7 @@
 			(uuid "703fc4d5-e3e4-5878-9eb6-2c0940f8e6d3")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#FLG01")
 					(unit 1)
@@ -4571,7 +4571,7 @@
 			(uuid "32a5ca3e-19a4-5494-ae2d-b1858e41fbb8")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR003")
 					(unit 1)
@@ -4580,7 +4580,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:C")
+		(lib_id "neohub:C")
 		(at 86.36 64.77 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4606,7 +4606,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:C_0603_1608Metric"
+		(property "Footprint" "neohub:C_0603_1608Metric"
 			(at 86.36 64.77 0)
 			(effects
 				(font
@@ -4658,7 +4658,7 @@
 			(uuid "72ec470d-f80b-5751-8d89-57d6470330ef")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "C101")
 					(unit 1)
@@ -4724,7 +4724,7 @@
 			(uuid "f73bded8-aaa8-52be-9efc-4593ff0c7f3b")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR004")
 					(unit 1)
@@ -4733,7 +4733,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:R")
+		(lib_id "neohub:R")
 		(at 50.8 115.57 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4759,7 +4759,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric"
+		(property "Footprint" "neohub:R_0603_1608Metric"
 			(at 50.8 115.57 0)
 			(effects
 				(font
@@ -4811,7 +4811,7 @@
 			(uuid "265eb003-94de-57cb-817e-ba4a2b252a7a")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "R101")
 					(unit 1)
@@ -4876,7 +4876,7 @@
 			(uuid "d97ce91d-2812-521a-864b-82a1ec101070")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR005")
 					(unit 1)
@@ -4885,7 +4885,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:R")
+		(lib_id "neohub:R")
 		(at 60.96 115.57 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4911,7 +4911,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric"
+		(property "Footprint" "neohub:R_0603_1608Metric"
 			(at 60.96 115.57 0)
 			(effects
 				(font
@@ -4963,7 +4963,7 @@
 			(uuid "96d5d1ac-bf36-5d55-b8ee-706ac5362445")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "R102")
 					(unit 1)
@@ -5028,7 +5028,7 @@
 			(uuid "d8669131-15d7-5388-b2ba-1136d9509f56")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR006")
 					(unit 1)
@@ -5037,7 +5037,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SS34")
+		(lib_id "neohub:SS34")
 		(at 127 25.4 0)
 		(mirror y)
 		(unit 1)
@@ -5062,7 +5062,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:D_SMA"
+		(property "Footprint" "neohub:D_SMA"
 			(at 127 25.4 0)
 			(effects
 				(font
@@ -5114,7 +5114,7 @@
 			(uuid "6e0a8025-3f13-5d63-a9ce-9f6309ac3741")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "D101")
 					(unit 1)
@@ -5123,7 +5123,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SS34")
+		(lib_id "neohub:SS34")
 		(at 127 35.56 0)
 		(mirror y)
 		(unit 1)
@@ -5148,7 +5148,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:D_SMA"
+		(property "Footprint" "neohub:D_SMA"
 			(at 127 35.56 0)
 			(effects
 				(font
@@ -5200,7 +5200,7 @@
 			(uuid "35a927b6-6b8c-5ce3-80f6-d0b18d0128ac")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "D102")
 					(unit 1)
@@ -5209,7 +5209,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SS34")
+		(lib_id "neohub:SS34")
 		(at 127 45.72 0)
 		(mirror y)
 		(unit 1)
@@ -5234,7 +5234,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:D_SMA"
+		(property "Footprint" "neohub:D_SMA"
 			(at 127 45.72 0)
 			(effects
 				(font
@@ -5286,7 +5286,7 @@
 			(uuid "6cdf67b4-6f4d-5f97-8dc4-ca40cec20d04")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "D103")
 					(unit 1)
@@ -5351,7 +5351,7 @@
 			(uuid "a8a3e5cc-8d9a-5eef-b7c5-fd6e1062ea91")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR007")
 					(unit 1)
@@ -5360,7 +5360,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:C")
+		(lib_id "neohub:C")
 		(at 147.32 29.21 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5386,7 +5386,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:C_1206_3216Metric"
+		(property "Footprint" "neohub:C_1206_3216Metric"
 			(at 147.32 29.21 0)
 			(effects
 				(font
@@ -5438,7 +5438,7 @@
 			(uuid "b2d9100a-07a6-580d-bf3d-0f7b871a6bef")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "C102")
 					(unit 1)
@@ -5503,7 +5503,7 @@
 			(uuid "96b20ad6-b07c-50fb-a24a-338079fdf8da")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR008")
 					(unit 1)
@@ -5512,7 +5512,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:C")
+		(lib_id "neohub:C")
 		(at 157.48 29.21 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5538,7 +5538,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:C_0805_2012Metric"
+		(property "Footprint" "neohub:C_0805_2012Metric"
 			(at 157.48 29.21 0)
 			(effects
 				(font
@@ -5590,7 +5590,7 @@
 			(uuid "0bcc19e0-285a-5d14-890f-6a5f8f828870")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "C103")
 					(unit 1)
@@ -5655,7 +5655,7 @@
 			(uuid "016e5757-2a70-5d29-bd55-3afffe8f227a")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR009")
 					(unit 1)
@@ -5664,7 +5664,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:C")
+		(lib_id "neohub:C")
 		(at 167.64 29.21 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5690,7 +5690,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:C_0805_2012Metric"
+		(property "Footprint" "neohub:C_0805_2012Metric"
 			(at 167.64 29.21 0)
 			(effects
 				(font
@@ -5742,7 +5742,7 @@
 			(uuid "4a8cc632-7b19-579a-880a-6bde85dc61b2")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "C104")
 					(unit 1)
@@ -5807,7 +5807,7 @@
 			(uuid "a1f0c06e-11b2-5b0c-930a-a065479137b9")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR010")
 					(unit 1)
@@ -5816,7 +5816,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:C")
+		(lib_id "neohub:C")
 		(at 177.8 29.21 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5842,7 +5842,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:C_0603_1608Metric"
+		(property "Footprint" "neohub:C_0603_1608Metric"
 			(at 177.8 29.21 0)
 			(effects
 				(font
@@ -5894,7 +5894,7 @@
 			(uuid "aba3f226-78fd-5408-9677-3b1df0e8f48c")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "C105")
 					(unit 1)
@@ -5959,7 +5959,7 @@
 			(uuid "12f730ff-b1af-5dc0-b4d3-0ff4369a4c63")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR011")
 					(unit 1)
@@ -6024,7 +6024,7 @@
 			(uuid "aab3cc00-4762-57f7-848c-e683c2a385b1")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#FLG02")
 					(unit 1)
@@ -6033,7 +6033,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:ME6211C33M5G")
+		(lib_id "neohub:ME6211C33M5G")
 		(at 203.2 27.94 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6057,7 +6057,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:SOT-23-5"
+		(property "Footprint" "neohub:SOT-23-5"
 			(at 203.2 27.94 0)
 			(effects
 				(font
@@ -6118,7 +6118,7 @@
 			(uuid "892aa79e-de74-50ad-95ce-cec4560f2126")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "U1")
 					(unit 1)
@@ -6183,7 +6183,7 @@
 			(uuid "a8b66a03-ed32-5343-aae0-17f757b1f7f1")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR012")
 					(unit 1)
@@ -6192,7 +6192,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:C")
+		(lib_id "neohub:C")
 		(at 220.98 29.21 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6218,7 +6218,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:C_0805_2012Metric"
+		(property "Footprint" "neohub:C_0805_2012Metric"
 			(at 220.98 29.21 0)
 			(effects
 				(font
@@ -6270,7 +6270,7 @@
 			(uuid "a7c5647a-ea36-5bd5-90c9-28ea7e45a9ca")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "C106")
 					(unit 1)
@@ -6335,7 +6335,7 @@
 			(uuid "5360d28d-9657-527d-9b09-e4bc5e6e0b07")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR013")
 					(unit 1)
@@ -6344,7 +6344,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:C")
+		(lib_id "neohub:C")
 		(at 231.14 29.21 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6370,7 +6370,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:C_1206_3216Metric"
+		(property "Footprint" "neohub:C_1206_3216Metric"
 			(at 231.14 29.21 0)
 			(effects
 				(font
@@ -6422,7 +6422,7 @@
 			(uuid "23ae6a72-5941-5f7e-bc2d-40fed906c360")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "C107")
 					(unit 1)
@@ -6487,7 +6487,7 @@
 			(uuid "047af641-944d-51e0-9662-1f8dfd1a1faa")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR014")
 					(unit 1)
@@ -6552,7 +6552,7 @@
 			(uuid "5639085a-5a78-5a03-a5b9-3fdf1218180d")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR015")
 					(unit 1)
@@ -6617,7 +6617,7 @@
 			(uuid "5b7667dc-a7c6-5aad-9343-1c9d136a2ded")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#FLG03")
 					(unit 1)
@@ -6682,7 +6682,7 @@
 			(uuid "490754fc-bf0a-5336-857b-d7af72f00a3b")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR016")
 					(unit 1)
@@ -6747,7 +6747,7 @@
 			(uuid "d55cb424-a216-573f-bcf0-05394a87d033")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR017")
 					(unit 1)
@@ -6756,7 +6756,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SMD1206B110TFT")
+		(lib_id "neohub:SMD1206B110TFT")
 		(at 152.4 55.88 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6780,7 +6780,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:Fuse_1206_3216Metric"
+		(property "Footprint" "neohub:Fuse_1206_3216Metric"
 			(at 152.4 55.88 0)
 			(effects
 				(font
@@ -6832,7 +6832,7 @@
 			(uuid "249424b2-cc3a-5b36-b66b-220a50c519de")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "F101")
 					(unit 1)
@@ -6841,7 +6841,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:C")
+		(lib_id "neohub:C")
 		(at 162.56 59.69 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6867,7 +6867,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:C_0603_1608Metric"
+		(property "Footprint" "neohub:C_0603_1608Metric"
 			(at 162.56 59.69 0)
 			(effects
 				(font
@@ -6919,7 +6919,7 @@
 			(uuid "9342792a-88ae-54c6-bfc9-3047d1dddd36")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "C108")
 					(unit 1)
@@ -6984,7 +6984,7 @@
 			(uuid "12682532-a238-5326-bf49-c06607263788")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR018")
 					(unit 1)
@@ -6993,7 +6993,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SMF6.0A")
+		(lib_id "neohub:SMF6.0A")
 		(at 172.72 59.69 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7019,7 +7019,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:D_SMF"
+		(property "Footprint" "neohub:D_SMF"
 			(at 172.72 59.69 0)
 			(effects
 				(font
@@ -7071,7 +7071,7 @@
 			(uuid "e232aa52-a975-59ad-9870-1aeb8116b141")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "D104")
 					(unit 1)
@@ -7136,7 +7136,7 @@
 			(uuid "1fce7d21-50b8-5bd6-92f1-11bce269e821")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR019")
 					(unit 1)
@@ -7201,7 +7201,7 @@
 			(uuid "f4bdfdba-dda3-5fdf-913c-6471cfe23091")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#FLG04")
 					(unit 1)
@@ -7266,7 +7266,7 @@
 			(uuid "fa948e81-0bb8-5e39-91f0-322e97a178ce")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR020")
 					(unit 1)
@@ -7275,7 +7275,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:R")
+		(lib_id "neohub:R")
 		(at 132.08 82.55 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7301,7 +7301,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric"
+		(property "Footprint" "neohub:R_0603_1608Metric"
 			(at 132.08 82.55 0)
 			(effects
 				(font
@@ -7353,7 +7353,7 @@
 			(uuid "4cd0f797-d942-5f05-8364-1b1ba3523861")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "R103")
 					(unit 1)
@@ -7418,7 +7418,7 @@
 			(uuid "e1efbe2d-3649-58c2-b3c8-c07209867a32")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR021")
 					(unit 1)
@@ -7427,7 +7427,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:R")
+		(lib_id "neohub:R")
 		(at 132.08 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7453,7 +7453,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric"
+		(property "Footprint" "neohub:R_0603_1608Metric"
 			(at 132.08 90.17 0)
 			(effects
 				(font
@@ -7505,7 +7505,7 @@
 			(uuid "901efac3-f07d-5499-8850-518df478a084")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "R104")
 					(unit 1)
@@ -7570,7 +7570,7 @@
 			(uuid "dff6b272-41e0-54f6-9957-0932c3f90ca7")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR022")
 					(unit 1)
@@ -7579,7 +7579,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:C")
+		(lib_id "neohub:C")
 		(at 142.24 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7605,7 +7605,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:C_0603_1608Metric"
+		(property "Footprint" "neohub:C_0603_1608Metric"
 			(at 142.24 90.17 0)
 			(effects
 				(font
@@ -7657,7 +7657,7 @@
 			(uuid "e387376a-5eb9-5e8e-be10-f72bf0c998ca")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "C109")
 					(unit 1)
@@ -7722,7 +7722,7 @@
 			(uuid "193d8ca9-4b0c-536f-915e-8a86d2f8a396")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR023")
 					(unit 1)
@@ -7731,7 +7731,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:R")
+		(lib_id "neohub:R")
 		(at 167.64 82.55 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7757,7 +7757,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric"
+		(property "Footprint" "neohub:R_0603_1608Metric"
 			(at 167.64 82.55 0)
 			(effects
 				(font
@@ -7809,7 +7809,7 @@
 			(uuid "fd86a015-30a3-5808-a893-00fc31edf502")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "R105")
 					(unit 1)
@@ -7818,7 +7818,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:R")
+		(lib_id "neohub:R")
 		(at 167.64 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7844,7 +7844,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric"
+		(property "Footprint" "neohub:R_0603_1608Metric"
 			(at 167.64 90.17 0)
 			(effects
 				(font
@@ -7896,7 +7896,7 @@
 			(uuid "05a6ad9d-97bc-5887-90e2-de9868f14490")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "R106")
 					(unit 1)
@@ -7961,7 +7961,7 @@
 			(uuid "99fe3186-9a2f-5e4b-a8be-a8bc35dfd4c8")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR024")
 					(unit 1)
@@ -7970,7 +7970,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:C")
+		(lib_id "neohub:C")
 		(at 177.8 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7996,7 +7996,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:C_0603_1608Metric"
+		(property "Footprint" "neohub:C_0603_1608Metric"
 			(at 177.8 90.17 0)
 			(effects
 				(font
@@ -8048,7 +8048,7 @@
 			(uuid "2352876d-72b0-5d67-84bf-1dc0a20200f9")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "C110")
 					(unit 1)
@@ -8113,7 +8113,7 @@
 			(uuid "1c22cb57-8d0e-56e4-af14-87f1689d3e61")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR025")
 					(unit 1)
@@ -8122,7 +8122,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:R")
+		(lib_id "neohub:R")
 		(at 203.2 82.55 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8148,7 +8148,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric"
+		(property "Footprint" "neohub:R_0603_1608Metric"
 			(at 203.2 82.55 0)
 			(effects
 				(font
@@ -8200,7 +8200,7 @@
 			(uuid "700ec230-ab2b-5f25-9098-76b6b8ac31b7")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "R107")
 					(unit 1)
@@ -8209,7 +8209,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:R")
+		(lib_id "neohub:R")
 		(at 203.2 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8235,7 +8235,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric"
+		(property "Footprint" "neohub:R_0603_1608Metric"
 			(at 203.2 90.17 0)
 			(effects
 				(font
@@ -8287,7 +8287,7 @@
 			(uuid "43899e77-86d3-5d84-b2c6-0de50b9a6d77")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "R108")
 					(unit 1)
@@ -8352,7 +8352,7 @@
 			(uuid "41aa2670-f036-5b0a-b853-433ba77e9e43")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR026")
 					(unit 1)
@@ -8361,7 +8361,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:C")
+		(lib_id "neohub:C")
 		(at 213.36 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8387,7 +8387,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:C_0603_1608Metric"
+		(property "Footprint" "neohub:C_0603_1608Metric"
 			(at 213.36 90.17 0)
 			(effects
 				(font
@@ -8439,7 +8439,7 @@
 			(uuid "2c982a91-5be8-57aa-bae0-fd282f450585")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "C111")
 					(unit 1)
@@ -8504,7 +8504,7 @@
 			(uuid "c5a7475a-0fda-516c-bfea-d3ef496bbe4e")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR027")
 					(unit 1)
@@ -8513,7 +8513,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:R")
+		(lib_id "neohub:R")
 		(at 238.76 82.55 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8539,7 +8539,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric"
+		(property "Footprint" "neohub:R_0603_1608Metric"
 			(at 238.76 82.55 0)
 			(effects
 				(font
@@ -8591,7 +8591,7 @@
 			(uuid "212f99a0-0102-5a0e-a6ef-722079f5202f")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "R109")
 					(unit 1)
@@ -8656,7 +8656,7 @@
 			(uuid "3ad9720d-4d1c-5f13-8e33-f36f22dcf56d")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR028")
 					(unit 1)
@@ -8665,7 +8665,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:R")
+		(lib_id "neohub:R")
 		(at 238.76 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8691,7 +8691,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric"
+		(property "Footprint" "neohub:R_0603_1608Metric"
 			(at 238.76 90.17 0)
 			(effects
 				(font
@@ -8743,7 +8743,7 @@
 			(uuid "cffb0378-5c6f-5998-8a32-be86b0643bdb")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "R110")
 					(unit 1)
@@ -8808,7 +8808,7 @@
 			(uuid "0faf97f0-34e6-5681-bf6d-fb5bd0365351")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR029")
 					(unit 1)
@@ -8817,7 +8817,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:C")
+		(lib_id "neohub:C")
 		(at 248.92 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8843,7 +8843,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:C_0603_1608Metric"
+		(property "Footprint" "neohub:C_0603_1608Metric"
 			(at 248.92 90.17 0)
 			(effects
 				(font
@@ -8895,7 +8895,7 @@
 			(uuid "f41f73cc-c4e4-5813-b91d-9a85e023be4b")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "C112")
 					(unit 1)
@@ -8960,7 +8960,7 @@
 			(uuid "f377cdc6-d81c-520c-817c-23d0e65ebdbc")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/4373db73-6c28-5a57-a62b-375a1ee91a94"
 					(reference "#PWR030")
 					(unit 1)

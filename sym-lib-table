@@ -1,5 +1,5 @@
 (sym_lib_table
 	(version 7)
-	(lib (name "pas2throttle") (type "KiCad") (uri "${KIPRJMOD}/Libs/pas2throttle.kicad_sym") (options "") (descr "Project parts not in the KiCad library"))
+	(lib (name "neohub") (type "KiCad") (uri "${KIPRJMOD}/Libs/neohub.kicad_sym") (options "") (descr "Project parts not in the KiCad library"))
 	(lib (name "power") (type "KiCad") (uri "${KIPRJMOD}/Libs/power.kicad_sym") (options "") (descr "Copy of the KiCad power symbols used here, so ERC is clean without the stock libraries (CI)"))
 )

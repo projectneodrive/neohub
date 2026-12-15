@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('simple box model'),'2;1');
-FILE_NAME('USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical.step','2026-12-15T00:00:00',(''),(''),'pas2throttle','pas2throttle','');
+FILE_NAME('USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical.step','2026-12-15T00:00:00',(''),(''),'neohub','neohub','');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
 DATA;

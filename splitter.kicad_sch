@@ -5,14 +5,14 @@
 	(uuid "5a889fd6-1b7f-5c19-b59b-f201bf6c4409")
 	(paper "A3")
 	(title_block
-		(title "pas2throttle")
+		(title "neohub")
 		(date "2026-12-15")
 		(rev "0.1")
 		(company "PAS / joystick to e-bike throttle adapter")
 		(comment 1 "Cable splitter: 10-wire main cable -> solder-jumper matrix -> display / driver / inputs")
 	)
 	(lib_symbols
-		(symbol "pas2throttle:DB125-3.5-10P"
+		(symbol "neohub:DB125-3.5-10P"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -42,7 +42,7 @@
 					)
 				)
 			)
-			(property "Footprint" "pas2throttle:TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal"
+			(property "Footprint" "neohub:TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -669,7 +669,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pas2throttle:DB125-3.5-6P"
+		(symbol "neohub:DB125-3.5-6P"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -699,7 +699,7 @@
 					)
 				)
 			)
-			(property "Footprint" "pas2throttle:TerminalBlock_Phoenix_PT-1,5-6-3.5-H_1x06_P3.50mm_Horizontal"
+			(property "Footprint" "neohub:TerminalBlock_Phoenix_PT-1,5-6-3.5-H_1x06_P3.50mm_Horizontal"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1106,7 +1106,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pas2throttle:SolderJumper_2_Bridged"
+		(symbol "neohub:SolderJumper_2_Bridged"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1139,7 +1139,7 @@
 					)
 				)
 			)
-			(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+			(property "Footprint" "neohub:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1304,7 +1304,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pas2throttle:SolderJumper_2_Open"
+		(symbol "neohub:SolderJumper_2_Open"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1337,7 +1337,7 @@
 					)
 				)
 			)
-			(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+			(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7840,7 +7840,7 @@
 		(uuid "39256275-8a55-5759-a0cd-813b28be2ec1")
 	)
 	(symbol
-		(lib_id "pas2throttle:DB125-3.5-10P")
+		(lib_id "neohub:DB125-3.5-10P")
 		(at 20.32 45.72 0)
 		(mirror y)
 		(unit 1)
@@ -7867,7 +7867,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal"
+		(property "Footprint" "neohub:TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal"
 			(at 20.32 45.72 0)
 			(effects
 				(font
@@ -7943,7 +7943,7 @@
 			(uuid "c1df2065-431d-5cef-a0f1-0ef14f8285c0")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "J10")
 					(unit 1)
@@ -7952,7 +7952,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:DB125-3.5-6P")
+		(lib_id "neohub:DB125-3.5-6P")
 		(at 20.32 101.6 0)
 		(mirror y)
 		(unit 1)
@@ -7979,7 +7979,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:TerminalBlock_Phoenix_PT-1,5-6-3.5-H_1x06_P3.50mm_Horizontal"
+		(property "Footprint" "neohub:TerminalBlock_Phoenix_PT-1,5-6-3.5-H_1x06_P3.50mm_Horizontal"
 			(at 20.32 101.6 0)
 			(effects
 				(font
@@ -8043,7 +8043,7 @@
 			(uuid "47830b2f-56c7-52a1-b87c-7f25b3ae6bbf")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "J11")
 					(unit 1)
@@ -8052,7 +8052,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 81.28 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8078,7 +8078,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 40.64 0)
 			(effects
 				(font
@@ -8112,7 +8112,7 @@
 			(uuid "9e574d61-f3b7-5bfb-8769-03413873e416")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP101")
 					(unit 1)
@@ -8121,7 +8121,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 93.98 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8147,7 +8147,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 40.64 0)
 			(effects
 				(font
@@ -8181,7 +8181,7 @@
 			(uuid "8dd9c394-d759-5c34-adc3-9babb8fd40c3")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP102")
 					(unit 1)
@@ -8190,7 +8190,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 106.68 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8216,7 +8216,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 40.64 0)
 			(effects
 				(font
@@ -8250,7 +8250,7 @@
 			(uuid "c8508626-60ed-56b3-8de2-90231c30f7c9")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP103")
 					(unit 1)
@@ -8259,7 +8259,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 119.38 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8285,7 +8285,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 40.64 0)
 			(effects
 				(font
@@ -8319,7 +8319,7 @@
 			(uuid "c283a4e8-7811-5554-b457-6df95c01055c")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP104")
 					(unit 1)
@@ -8328,7 +8328,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 132.08 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8354,7 +8354,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 40.64 0)
 			(effects
 				(font
@@ -8388,7 +8388,7 @@
 			(uuid "0e166b42-c0af-5a4b-9a3a-71c5f94dcbca")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP105")
 					(unit 1)
@@ -8397,7 +8397,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 144.78 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8423,7 +8423,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 40.64 0)
 			(effects
 				(font
@@ -8457,7 +8457,7 @@
 			(uuid "20ab7d98-8757-54f5-ac31-d1edacae1f7d")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP106")
 					(unit 1)
@@ -8466,7 +8466,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 157.48 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8492,7 +8492,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 40.64 0)
 			(effects
 				(font
@@ -8526,7 +8526,7 @@
 			(uuid "7a2ae94f-fad1-5e07-9b49-9a7a19ee7796")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP107")
 					(unit 1)
@@ -8535,7 +8535,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 170.18 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8561,7 +8561,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 40.64 0)
 			(effects
 				(font
@@ -8595,7 +8595,7 @@
 			(uuid "1f277bfd-9a3e-53b0-a916-ddedf716a800")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP108")
 					(unit 1)
@@ -8604,7 +8604,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 182.88 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8630,7 +8630,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 40.64 0)
 			(effects
 				(font
@@ -8664,7 +8664,7 @@
 			(uuid "51540305-a034-50cb-b328-5daa851295a4")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP109")
 					(unit 1)
@@ -8673,7 +8673,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 195.58 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8699,7 +8699,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 40.64 0)
 			(effects
 				(font
@@ -8733,7 +8733,7 @@
 			(uuid "7af3c58e-f21f-5402-a188-7857f6321bdc")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP110")
 					(unit 1)
@@ -8742,7 +8742,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 81.28 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8768,7 +8768,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 50.8 0)
 			(effects
 				(font
@@ -8802,7 +8802,7 @@
 			(uuid "a2d496a3-4888-5ac9-a35d-a3e5182e026a")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP201")
 					(unit 1)
@@ -8811,7 +8811,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 93.98 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8837,7 +8837,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 50.8 0)
 			(effects
 				(font
@@ -8871,7 +8871,7 @@
 			(uuid "a5964cbd-15c0-5a18-a3e4-f0f076bb80f6")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP202")
 					(unit 1)
@@ -8880,7 +8880,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 106.68 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8906,7 +8906,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 50.8 0)
 			(effects
 				(font
@@ -8940,7 +8940,7 @@
 			(uuid "c383f14d-4493-54c0-94f7-248b9f5ad314")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP203")
 					(unit 1)
@@ -8949,7 +8949,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 119.38 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8975,7 +8975,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 50.8 0)
 			(effects
 				(font
@@ -9009,7 +9009,7 @@
 			(uuid "c29c7527-813c-5b6b-b849-bad68802ceb1")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP204")
 					(unit 1)
@@ -9018,7 +9018,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 132.08 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9044,7 +9044,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 50.8 0)
 			(effects
 				(font
@@ -9078,7 +9078,7 @@
 			(uuid "2d07997e-0d2d-5329-abbc-5fef2af405be")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP205")
 					(unit 1)
@@ -9087,7 +9087,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 144.78 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9113,7 +9113,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 50.8 0)
 			(effects
 				(font
@@ -9147,7 +9147,7 @@
 			(uuid "e5b5bd36-1c7a-5692-917e-e6b408b06c7b")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP206")
 					(unit 1)
@@ -9156,7 +9156,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 157.48 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9182,7 +9182,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 50.8 0)
 			(effects
 				(font
@@ -9216,7 +9216,7 @@
 			(uuid "868b6980-0538-57f5-948c-a807fbbce779")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP207")
 					(unit 1)
@@ -9225,7 +9225,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 170.18 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9251,7 +9251,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 50.8 0)
 			(effects
 				(font
@@ -9285,7 +9285,7 @@
 			(uuid "eb543666-4fe6-5b93-b5b8-3f2b3a7be534")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP208")
 					(unit 1)
@@ -9294,7 +9294,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 182.88 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9320,7 +9320,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 50.8 0)
 			(effects
 				(font
@@ -9354,7 +9354,7 @@
 			(uuid "e9ed9c6f-d91b-5880-b705-e9f686816ab9")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP209")
 					(unit 1)
@@ -9363,7 +9363,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 195.58 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9389,7 +9389,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 50.8 0)
 			(effects
 				(font
@@ -9423,7 +9423,7 @@
 			(uuid "c44b4914-7409-584f-bcef-de65ee9e1cc2")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP210")
 					(unit 1)
@@ -9432,7 +9432,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 81.28 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9458,7 +9458,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 60.96 0)
 			(effects
 				(font
@@ -9492,7 +9492,7 @@
 			(uuid "8faf199e-7e94-51c2-8e34-c45948350fef")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP301")
 					(unit 1)
@@ -9501,7 +9501,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 93.98 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9527,7 +9527,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 60.96 0)
 			(effects
 				(font
@@ -9561,7 +9561,7 @@
 			(uuid "225580cc-ec2a-57c9-bd4e-24e41a85bd86")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP302")
 					(unit 1)
@@ -9570,7 +9570,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 106.68 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9596,7 +9596,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 60.96 0)
 			(effects
 				(font
@@ -9630,7 +9630,7 @@
 			(uuid "b5ca2746-7a8b-543b-ab4a-860c0761bf9d")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP303")
 					(unit 1)
@@ -9639,7 +9639,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 119.38 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9665,7 +9665,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 60.96 0)
 			(effects
 				(font
@@ -9699,7 +9699,7 @@
 			(uuid "c74aef7c-deeb-5f02-9b4d-da5ef3a2729d")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP304")
 					(unit 1)
@@ -9708,7 +9708,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 132.08 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9734,7 +9734,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 60.96 0)
 			(effects
 				(font
@@ -9768,7 +9768,7 @@
 			(uuid "e32ead1b-a7ac-5d38-b326-6ea652735018")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP305")
 					(unit 1)
@@ -9777,7 +9777,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 144.78 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9803,7 +9803,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 60.96 0)
 			(effects
 				(font
@@ -9837,7 +9837,7 @@
 			(uuid "7c4a9d2e-5de2-5ff9-91fb-922e795d114c")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP306")
 					(unit 1)
@@ -9846,7 +9846,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 157.48 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9872,7 +9872,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 60.96 0)
 			(effects
 				(font
@@ -9906,7 +9906,7 @@
 			(uuid "555baff9-9971-5ce9-b1f3-778c53dfc6d0")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP307")
 					(unit 1)
@@ -9915,7 +9915,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 170.18 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9941,7 +9941,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 60.96 0)
 			(effects
 				(font
@@ -9975,7 +9975,7 @@
 			(uuid "06f338cb-d6a3-579e-8f75-e637d5204353")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP308")
 					(unit 1)
@@ -9984,7 +9984,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(lib_id "neohub:SolderJumper_2_Bridged")
 		(at 182.88 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10009,7 +10009,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "neohub:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 182.88 60.96 0)
 			(effects
 				(font
@@ -10061,7 +10061,7 @@
 			(uuid "a81a1182-a7ee-5e04-8544-b1adf2678254")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP309")
 					(unit 1)
@@ -10070,7 +10070,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 195.58 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10096,7 +10096,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 60.96 0)
 			(effects
 				(font
@@ -10130,7 +10130,7 @@
 			(uuid "9a17231b-ced4-5736-9e35-50c00923c4a3")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP310")
 					(unit 1)
@@ -10139,7 +10139,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 81.28 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10165,7 +10165,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 71.12 0)
 			(effects
 				(font
@@ -10199,7 +10199,7 @@
 			(uuid "8606a061-66c4-577a-8704-351d22398337")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP401")
 					(unit 1)
@@ -10208,7 +10208,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 93.98 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10234,7 +10234,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 71.12 0)
 			(effects
 				(font
@@ -10268,7 +10268,7 @@
 			(uuid "a4b365b5-8521-57d0-bd5a-9442c305588c")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP402")
 					(unit 1)
@@ -10277,7 +10277,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 106.68 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10303,7 +10303,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 71.12 0)
 			(effects
 				(font
@@ -10337,7 +10337,7 @@
 			(uuid "3f56c8f4-5328-56ec-b537-c6cf6061a9e3")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP403")
 					(unit 1)
@@ -10346,7 +10346,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 119.38 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10372,7 +10372,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 71.12 0)
 			(effects
 				(font
@@ -10406,7 +10406,7 @@
 			(uuid "038ea7c5-dbbd-52bc-b2c9-48e7df3bf042")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP404")
 					(unit 1)
@@ -10415,7 +10415,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 132.08 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10441,7 +10441,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 71.12 0)
 			(effects
 				(font
@@ -10475,7 +10475,7 @@
 			(uuid "a3a8acc9-17fc-5e2c-b88d-4ce5e52abd0c")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP405")
 					(unit 1)
@@ -10484,7 +10484,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 144.78 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10510,7 +10510,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 71.12 0)
 			(effects
 				(font
@@ -10544,7 +10544,7 @@
 			(uuid "51e5d7b7-dc92-5e74-8b4c-da30429765df")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP406")
 					(unit 1)
@@ -10553,7 +10553,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 157.48 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10579,7 +10579,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 71.12 0)
 			(effects
 				(font
@@ -10613,7 +10613,7 @@
 			(uuid "bca79d4e-e936-5fb1-ae09-a9e806f876bf")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP407")
 					(unit 1)
@@ -10622,7 +10622,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 170.18 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10648,7 +10648,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 71.12 0)
 			(effects
 				(font
@@ -10682,7 +10682,7 @@
 			(uuid "18dd8673-61d2-53bb-b807-9b016f09d715")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP408")
 					(unit 1)
@@ -10691,7 +10691,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(lib_id "neohub:SolderJumper_2_Bridged")
 		(at 182.88 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10716,7 +10716,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "neohub:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 182.88 71.12 0)
 			(effects
 				(font
@@ -10768,7 +10768,7 @@
 			(uuid "f592bcb1-2512-5404-9c4b-69c1edf2619b")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP409")
 					(unit 1)
@@ -10777,7 +10777,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 195.58 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10803,7 +10803,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 71.12 0)
 			(effects
 				(font
@@ -10837,7 +10837,7 @@
 			(uuid "17aa2e79-e937-5ee5-ad59-70d0cc94dec3")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP410")
 					(unit 1)
@@ -10846,7 +10846,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 81.28 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10872,7 +10872,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 81.28 0)
 			(effects
 				(font
@@ -10906,7 +10906,7 @@
 			(uuid "36c4c0e4-5587-53e1-814d-f7b5de2a53a0")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP501")
 					(unit 1)
@@ -10915,7 +10915,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 93.98 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10941,7 +10941,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 81.28 0)
 			(effects
 				(font
@@ -10975,7 +10975,7 @@
 			(uuid "df150ed2-e5a4-501d-957e-e20554b5ec16")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP502")
 					(unit 1)
@@ -10984,7 +10984,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 106.68 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11010,7 +11010,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 81.28 0)
 			(effects
 				(font
@@ -11044,7 +11044,7 @@
 			(uuid "e8c2c3f7-52db-5ee9-8d1d-1c6a01e696e6")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP503")
 					(unit 1)
@@ -11053,7 +11053,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 119.38 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11079,7 +11079,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 81.28 0)
 			(effects
 				(font
@@ -11113,7 +11113,7 @@
 			(uuid "e11502c7-fb2c-59e4-bdef-f7d3a3a4146f")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP504")
 					(unit 1)
@@ -11122,7 +11122,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 132.08 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11148,7 +11148,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 81.28 0)
 			(effects
 				(font
@@ -11182,7 +11182,7 @@
 			(uuid "51cf654a-ebd9-50f0-b634-ea702a3f8649")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP505")
 					(unit 1)
@@ -11191,7 +11191,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 144.78 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11217,7 +11217,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 81.28 0)
 			(effects
 				(font
@@ -11251,7 +11251,7 @@
 			(uuid "cb6b02a9-5eab-5e5d-85ef-ed4cb42d3cf9")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP506")
 					(unit 1)
@@ -11260,7 +11260,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 157.48 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11286,7 +11286,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 81.28 0)
 			(effects
 				(font
@@ -11320,7 +11320,7 @@
 			(uuid "771b8022-465b-5d78-b993-02948a13e0a3")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP507")
 					(unit 1)
@@ -11329,7 +11329,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(lib_id "neohub:SolderJumper_2_Bridged")
 		(at 170.18 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11354,7 +11354,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "neohub:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 170.18 81.28 0)
 			(effects
 				(font
@@ -11406,7 +11406,7 @@
 			(uuid "bcb9f761-dffa-5e21-9c00-a157a97c1457")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP508")
 					(unit 1)
@@ -11415,7 +11415,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 182.88 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11441,7 +11441,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 81.28 0)
 			(effects
 				(font
@@ -11475,7 +11475,7 @@
 			(uuid "bdd5a654-ac48-5d9a-b5f0-f845cdb1d6bd")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP509")
 					(unit 1)
@@ -11484,7 +11484,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 195.58 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11510,7 +11510,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 81.28 0)
 			(effects
 				(font
@@ -11544,7 +11544,7 @@
 			(uuid "c0dca926-5f0c-5985-aa69-071ddade10ca")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP510")
 					(unit 1)
@@ -11553,7 +11553,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 81.28 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11579,7 +11579,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 91.44 0)
 			(effects
 				(font
@@ -11613,7 +11613,7 @@
 			(uuid "09996ee2-8186-5607-95e4-a712e8c5b18a")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP601")
 					(unit 1)
@@ -11622,7 +11622,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 93.98 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11648,7 +11648,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 91.44 0)
 			(effects
 				(font
@@ -11682,7 +11682,7 @@
 			(uuid "9e6bd737-9707-51e9-a057-f998872656f6")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP602")
 					(unit 1)
@@ -11691,7 +11691,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(lib_id "neohub:SolderJumper_2_Bridged")
 		(at 106.68 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11716,7 +11716,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "neohub:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 106.68 91.44 0)
 			(effects
 				(font
@@ -11768,7 +11768,7 @@
 			(uuid "ad50162b-8290-5653-8b8e-8fd09d74ffdb")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP603")
 					(unit 1)
@@ -11777,7 +11777,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 119.38 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11803,7 +11803,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 91.44 0)
 			(effects
 				(font
@@ -11837,7 +11837,7 @@
 			(uuid "a121b7af-4eb4-5817-a980-0f582c893a89")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP604")
 					(unit 1)
@@ -11846,7 +11846,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 132.08 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11872,7 +11872,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 91.44 0)
 			(effects
 				(font
@@ -11906,7 +11906,7 @@
 			(uuid "7e84e034-220f-5602-a011-a0aea8079fca")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP605")
 					(unit 1)
@@ -11915,7 +11915,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 144.78 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11941,7 +11941,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 91.44 0)
 			(effects
 				(font
@@ -11975,7 +11975,7 @@
 			(uuid "728e7bba-9fb6-5ddf-a29c-54aaca0bf91f")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP606")
 					(unit 1)
@@ -11984,7 +11984,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 157.48 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12010,7 +12010,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 91.44 0)
 			(effects
 				(font
@@ -12044,7 +12044,7 @@
 			(uuid "19b673c3-4bb5-5efa-891d-32f5a040bc1a")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP607")
 					(unit 1)
@@ -12053,7 +12053,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 170.18 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12079,7 +12079,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 91.44 0)
 			(effects
 				(font
@@ -12113,7 +12113,7 @@
 			(uuid "f75e584f-bc82-56df-8064-7cf2d80ce63d")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP608")
 					(unit 1)
@@ -12122,7 +12122,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 182.88 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12148,7 +12148,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 91.44 0)
 			(effects
 				(font
@@ -12182,7 +12182,7 @@
 			(uuid "649b70ff-50b4-530c-80ce-107ea36e3b3d")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP609")
 					(unit 1)
@@ -12191,7 +12191,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 195.58 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12217,7 +12217,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 91.44 0)
 			(effects
 				(font
@@ -12251,7 +12251,7 @@
 			(uuid "0f34c93f-ea2f-549b-ae93-afdece7345ed")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP610")
 					(unit 1)
@@ -12260,7 +12260,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 81.28 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12286,7 +12286,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 101.6 0)
 			(effects
 				(font
@@ -12320,7 +12320,7 @@
 			(uuid "53410a69-fcac-5a22-b518-245ccaa21b8f")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP701")
 					(unit 1)
@@ -12329,7 +12329,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 93.98 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12355,7 +12355,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 101.6 0)
 			(effects
 				(font
@@ -12389,7 +12389,7 @@
 			(uuid "4c978644-883b-5237-8730-0cbf784a1e21")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP702")
 					(unit 1)
@@ -12398,7 +12398,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 106.68 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12424,7 +12424,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 101.6 0)
 			(effects
 				(font
@@ -12458,7 +12458,7 @@
 			(uuid "3321aef7-32cf-5950-a85c-fa6a7a2a77ad")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP703")
 					(unit 1)
@@ -12467,7 +12467,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 119.38 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12493,7 +12493,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 101.6 0)
 			(effects
 				(font
@@ -12527,7 +12527,7 @@
 			(uuid "932742c5-bfab-5b53-825e-52677cfb7c8a")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP704")
 					(unit 1)
@@ -12536,7 +12536,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 132.08 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12562,7 +12562,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 101.6 0)
 			(effects
 				(font
@@ -12596,7 +12596,7 @@
 			(uuid "9547fa98-44f8-53ee-acef-1352ec1d91a4")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP705")
 					(unit 1)
@@ -12605,7 +12605,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 144.78 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12631,7 +12631,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 101.6 0)
 			(effects
 				(font
@@ -12665,7 +12665,7 @@
 			(uuid "70f62ced-d255-5136-b0ae-3f11590d4f2b")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP706")
 					(unit 1)
@@ -12674,7 +12674,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(lib_id "neohub:SolderJumper_2_Bridged")
 		(at 157.48 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12699,7 +12699,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "neohub:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 157.48 101.6 0)
 			(effects
 				(font
@@ -12751,7 +12751,7 @@
 			(uuid "96184782-9236-5ca3-8f27-73cbef90b090")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP707")
 					(unit 1)
@@ -12760,7 +12760,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 170.18 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12786,7 +12786,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 101.6 0)
 			(effects
 				(font
@@ -12820,7 +12820,7 @@
 			(uuid "305fa2d0-f9b4-5976-bbcd-db51ed794cdc")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP708")
 					(unit 1)
@@ -12829,7 +12829,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 182.88 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12855,7 +12855,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 101.6 0)
 			(effects
 				(font
@@ -12889,7 +12889,7 @@
 			(uuid "e8ad9e76-cceb-578f-969a-605511d119f1")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP709")
 					(unit 1)
@@ -12898,7 +12898,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 195.58 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12924,7 +12924,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 101.6 0)
 			(effects
 				(font
@@ -12958,7 +12958,7 @@
 			(uuid "ece9332c-d80b-5301-abf7-4b790ec899c1")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP710")
 					(unit 1)
@@ -12967,7 +12967,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 81.28 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12993,7 +12993,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 111.76 0)
 			(effects
 				(font
@@ -13027,7 +13027,7 @@
 			(uuid "b5782be8-d509-55b0-98ce-83716a49ee45")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP801")
 					(unit 1)
@@ -13036,7 +13036,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 93.98 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13062,7 +13062,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 111.76 0)
 			(effects
 				(font
@@ -13096,7 +13096,7 @@
 			(uuid "c16e0f58-3b71-53b4-a755-6159f5a8d4db")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP802")
 					(unit 1)
@@ -13105,7 +13105,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 106.68 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13131,7 +13131,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 111.76 0)
 			(effects
 				(font
@@ -13165,7 +13165,7 @@
 			(uuid "d57eac59-8450-582f-84f8-aeddb6443ebe")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP803")
 					(unit 1)
@@ -13174,7 +13174,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 119.38 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13200,7 +13200,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 111.76 0)
 			(effects
 				(font
@@ -13234,7 +13234,7 @@
 			(uuid "3717df5a-9862-58ca-bc17-ee16aba977bd")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP804")
 					(unit 1)
@@ -13243,7 +13243,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 132.08 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13269,7 +13269,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 111.76 0)
 			(effects
 				(font
@@ -13303,7 +13303,7 @@
 			(uuid "da9d45ee-4075-5177-a598-6df1e91733c4")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP805")
 					(unit 1)
@@ -13312,7 +13312,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 144.78 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13338,7 +13338,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 111.76 0)
 			(effects
 				(font
@@ -13372,7 +13372,7 @@
 			(uuid "2261ccaf-4994-53fc-b5af-7db128e68675")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP806")
 					(unit 1)
@@ -13381,7 +13381,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 157.48 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13407,7 +13407,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 111.76 0)
 			(effects
 				(font
@@ -13441,7 +13441,7 @@
 			(uuid "e1347d8e-d58c-549c-b51d-61879951c6c6")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP807")
 					(unit 1)
@@ -13450,7 +13450,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 170.18 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13476,7 +13476,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 111.76 0)
 			(effects
 				(font
@@ -13510,7 +13510,7 @@
 			(uuid "9a45d9ef-5599-502e-ba26-61bccdc59400")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP808")
 					(unit 1)
@@ -13519,7 +13519,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(lib_id "neohub:SolderJumper_2_Bridged")
 		(at 182.88 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13544,7 +13544,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "neohub:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 182.88 111.76 0)
 			(effects
 				(font
@@ -13596,7 +13596,7 @@
 			(uuid "edf8e6d3-46b5-5b00-9c64-acc29e9d0fb4")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP809")
 					(unit 1)
@@ -13605,7 +13605,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 195.58 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13631,7 +13631,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 111.76 0)
 			(effects
 				(font
@@ -13665,7 +13665,7 @@
 			(uuid "cdbec955-5215-5b77-9d77-5bc0171a54a6")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP810")
 					(unit 1)
@@ -13674,7 +13674,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 81.28 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13700,7 +13700,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 121.92 0)
 			(effects
 				(font
@@ -13734,7 +13734,7 @@
 			(uuid "5b238b5a-caed-5851-bc4e-4e877f345edb")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP901")
 					(unit 1)
@@ -13743,7 +13743,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 93.98 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13769,7 +13769,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 121.92 0)
 			(effects
 				(font
@@ -13803,7 +13803,7 @@
 			(uuid "7f0f1721-25e3-5815-8d47-d9af7082267f")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP902")
 					(unit 1)
@@ -13812,7 +13812,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 106.68 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13838,7 +13838,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 121.92 0)
 			(effects
 				(font
@@ -13872,7 +13872,7 @@
 			(uuid "56572303-7bee-5298-bcbb-02cea2d00eca")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP903")
 					(unit 1)
@@ -13881,7 +13881,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 119.38 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13907,7 +13907,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 121.92 0)
 			(effects
 				(font
@@ -13941,7 +13941,7 @@
 			(uuid "41958d06-d4e1-5218-8ea1-67e9cf432306")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP904")
 					(unit 1)
@@ -13950,7 +13950,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(lib_id "neohub:SolderJumper_2_Bridged")
 		(at 132.08 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13975,7 +13975,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "neohub:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 132.08 121.92 0)
 			(effects
 				(font
@@ -14027,7 +14027,7 @@
 			(uuid "99798998-14c5-57e4-83e8-96063b40e34b")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP905")
 					(unit 1)
@@ -14036,7 +14036,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 144.78 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14062,7 +14062,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 121.92 0)
 			(effects
 				(font
@@ -14096,7 +14096,7 @@
 			(uuid "b3d01625-fad5-51bd-ad85-86f89b49da64")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP906")
 					(unit 1)
@@ -14105,7 +14105,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 157.48 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14131,7 +14131,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 121.92 0)
 			(effects
 				(font
@@ -14165,7 +14165,7 @@
 			(uuid "7782d502-48b4-5aec-adc8-e13a343a7640")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP907")
 					(unit 1)
@@ -14174,7 +14174,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 170.18 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14200,7 +14200,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 121.92 0)
 			(effects
 				(font
@@ -14234,7 +14234,7 @@
 			(uuid "660b4806-4b9f-5598-b500-bfc9cd9960be")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP908")
 					(unit 1)
@@ -14243,7 +14243,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 182.88 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14269,7 +14269,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 121.92 0)
 			(effects
 				(font
@@ -14303,7 +14303,7 @@
 			(uuid "2550a3a3-1c6b-5a2a-a5ae-85531a5f1236")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP909")
 					(unit 1)
@@ -14312,7 +14312,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 195.58 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14338,7 +14338,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 121.92 0)
 			(effects
 				(font
@@ -14372,7 +14372,7 @@
 			(uuid "bf3957cb-7cec-5717-9516-a886dd15a0df")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP910")
 					(unit 1)
@@ -14381,7 +14381,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 81.28 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14407,7 +14407,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 132.08 0)
 			(effects
 				(font
@@ -14441,7 +14441,7 @@
 			(uuid "178cf529-8fe1-5867-a90a-e7b9c558265b")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1001")
 					(unit 1)
@@ -14450,7 +14450,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 93.98 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14476,7 +14476,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 132.08 0)
 			(effects
 				(font
@@ -14510,7 +14510,7 @@
 			(uuid "2e0bd153-9a64-574f-abe5-23f97ac5b0f1")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1002")
 					(unit 1)
@@ -14519,7 +14519,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 106.68 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14545,7 +14545,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 132.08 0)
 			(effects
 				(font
@@ -14579,7 +14579,7 @@
 			(uuid "3464d4d3-a2ad-5523-a94e-0bd5879dca86")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1003")
 					(unit 1)
@@ -14588,7 +14588,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(lib_id "neohub:SolderJumper_2_Bridged")
 		(at 119.38 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14613,7 +14613,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "neohub:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 119.38 132.08 0)
 			(effects
 				(font
@@ -14665,7 +14665,7 @@
 			(uuid "52f2f3c2-5fd2-5813-9c29-26f7ccb0f6cd")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1004")
 					(unit 1)
@@ -14674,7 +14674,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 132.08 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14700,7 +14700,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 132.08 0)
 			(effects
 				(font
@@ -14734,7 +14734,7 @@
 			(uuid "ae4131d6-cacc-5949-883a-45ccf619dbcc")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1005")
 					(unit 1)
@@ -14743,7 +14743,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 144.78 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14769,7 +14769,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 132.08 0)
 			(effects
 				(font
@@ -14803,7 +14803,7 @@
 			(uuid "64313cec-ff12-50ef-a622-3afb22ab463d")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1006")
 					(unit 1)
@@ -14812,7 +14812,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 157.48 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14838,7 +14838,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 132.08 0)
 			(effects
 				(font
@@ -14872,7 +14872,7 @@
 			(uuid "b8d90c71-e316-5744-8f4f-28fa49e1aadb")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1007")
 					(unit 1)
@@ -14881,7 +14881,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 170.18 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14907,7 +14907,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 132.08 0)
 			(effects
 				(font
@@ -14941,7 +14941,7 @@
 			(uuid "e06352fd-168a-58bc-a50a-929b4e16aec2")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1008")
 					(unit 1)
@@ -14950,7 +14950,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 182.88 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14976,7 +14976,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 132.08 0)
 			(effects
 				(font
@@ -15010,7 +15010,7 @@
 			(uuid "5fd719b8-3cab-5777-95bc-e909123d4c59")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1009")
 					(unit 1)
@@ -15019,7 +15019,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 195.58 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15045,7 +15045,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 132.08 0)
 			(effects
 				(font
@@ -15079,7 +15079,7 @@
 			(uuid "7c3c501d-ff38-53e0-ae8f-46c67641584e")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1010")
 					(unit 1)
@@ -15088,7 +15088,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 81.28 142.24 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15114,7 +15114,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 142.24 0)
 			(effects
 				(font
@@ -15148,7 +15148,7 @@
 			(uuid "71639d45-2505-575c-bd96-99cab8c111a7")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1101")
 					(unit 1)
@@ -15157,7 +15157,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 93.98 142.24 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15183,7 +15183,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 142.24 0)
 			(effects
 				(font
@@ -15217,7 +15217,7 @@
 			(uuid "68812d80-7f96-5f6b-81e5-19da11ee2888")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1102")
 					(unit 1)
@@ -15226,7 +15226,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(lib_id "neohub:SolderJumper_2_Bridged")
 		(at 106.68 142.24 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15251,7 +15251,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "neohub:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 106.68 142.24 0)
 			(effects
 				(font
@@ -15303,7 +15303,7 @@
 			(uuid "4f8da35a-2585-5aaf-9bfe-16d9f2297788")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1103")
 					(unit 1)
@@ -15312,7 +15312,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 119.38 142.24 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15338,7 +15338,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 142.24 0)
 			(effects
 				(font
@@ -15372,7 +15372,7 @@
 			(uuid "9a671185-289b-5280-97f2-300f0cb053f5")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1104")
 					(unit 1)
@@ -15381,7 +15381,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 132.08 142.24 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15407,7 +15407,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 142.24 0)
 			(effects
 				(font
@@ -15441,7 +15441,7 @@
 			(uuid "570df4cd-cc36-5961-bd68-215efdf4b59c")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1105")
 					(unit 1)
@@ -15450,7 +15450,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 144.78 142.24 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15476,7 +15476,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 142.24 0)
 			(effects
 				(font
@@ -15510,7 +15510,7 @@
 			(uuid "9993504f-d4f6-5e1a-a17c-4d34ce5d663b")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1106")
 					(unit 1)
@@ -15519,7 +15519,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 157.48 142.24 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15545,7 +15545,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 142.24 0)
 			(effects
 				(font
@@ -15579,7 +15579,7 @@
 			(uuid "25549522-bb16-5df6-97d0-c8c9f466fc64")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1107")
 					(unit 1)
@@ -15588,7 +15588,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 170.18 142.24 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15614,7 +15614,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 142.24 0)
 			(effects
 				(font
@@ -15648,7 +15648,7 @@
 			(uuid "d02bce87-bc85-5a95-80e2-44dcac65238b")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1108")
 					(unit 1)
@@ -15657,7 +15657,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 182.88 142.24 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15683,7 +15683,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 142.24 0)
 			(effects
 				(font
@@ -15717,7 +15717,7 @@
 			(uuid "a807e457-640a-5532-9373-7eb19b808d79")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1109")
 					(unit 1)
@@ -15726,7 +15726,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 195.58 142.24 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15752,7 +15752,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 142.24 0)
 			(effects
 				(font
@@ -15786,7 +15786,7 @@
 			(uuid "15761feb-8f87-5a7e-80c8-256eb8468eb8")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1110")
 					(unit 1)
@@ -15795,7 +15795,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 81.28 152.4 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15821,7 +15821,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 81.28 152.4 0)
 			(effects
 				(font
@@ -15855,7 +15855,7 @@
 			(uuid "e4efeab3-5559-5c44-b62f-14441d4d3328")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1201")
 					(unit 1)
@@ -15864,7 +15864,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(lib_id "neohub:SolderJumper_2_Bridged")
 		(at 93.98 152.4 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15889,7 +15889,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "neohub:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 93.98 152.4 0)
 			(effects
 				(font
@@ -15941,7 +15941,7 @@
 			(uuid "f6ce6bf9-ec0e-596d-bc5f-d8a13c66b2a8")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1202")
 					(unit 1)
@@ -15950,7 +15950,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 106.68 152.4 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15976,7 +15976,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 152.4 0)
 			(effects
 				(font
@@ -16010,7 +16010,7 @@
 			(uuid "4e73e103-b287-5081-bbb0-9293b46932ba")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1203")
 					(unit 1)
@@ -16019,7 +16019,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 119.38 152.4 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16045,7 +16045,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 152.4 0)
 			(effects
 				(font
@@ -16079,7 +16079,7 @@
 			(uuid "f4492f43-4e47-5a23-9949-5e313f6fab33")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1204")
 					(unit 1)
@@ -16088,7 +16088,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 132.08 152.4 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16114,7 +16114,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 152.4 0)
 			(effects
 				(font
@@ -16148,7 +16148,7 @@
 			(uuid "d1b495d4-1264-5dc9-82df-4ceacc65d574")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1205")
 					(unit 1)
@@ -16157,7 +16157,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 144.78 152.4 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16183,7 +16183,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 152.4 0)
 			(effects
 				(font
@@ -16217,7 +16217,7 @@
 			(uuid "a06f52c6-daef-541d-8251-f60ab1f3d01d")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1206")
 					(unit 1)
@@ -16226,7 +16226,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 157.48 152.4 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16252,7 +16252,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 152.4 0)
 			(effects
 				(font
@@ -16286,7 +16286,7 @@
 			(uuid "eee0a8d0-e755-57a7-b7d5-ac82f632e3c8")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1207")
 					(unit 1)
@@ -16295,7 +16295,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 170.18 152.4 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16321,7 +16321,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 152.4 0)
 			(effects
 				(font
@@ -16355,7 +16355,7 @@
 			(uuid "49c3d25f-1419-5b3b-9720-f879a6760996")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1208")
 					(unit 1)
@@ -16364,7 +16364,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 182.88 152.4 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16390,7 +16390,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 152.4 0)
 			(effects
 				(font
@@ -16424,7 +16424,7 @@
 			(uuid "b4a9677c-ad27-5e58-85f2-628a48deb6dd")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1209")
 					(unit 1)
@@ -16433,7 +16433,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 195.58 152.4 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16459,7 +16459,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 152.4 0)
 			(effects
 				(font
@@ -16493,7 +16493,7 @@
 			(uuid "20204551-94be-58af-9984-1e8913a99f18")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1210")
 					(unit 1)
@@ -16502,7 +16502,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Bridged")
+		(lib_id "neohub:SolderJumper_2_Bridged")
 		(at 81.28 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16527,7 +16527,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "neohub:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 81.28 162.56 0)
 			(effects
 				(font
@@ -16579,7 +16579,7 @@
 			(uuid "26bedf3b-9872-5f94-8a02-a74c6f6d68e6")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1301")
 					(unit 1)
@@ -16588,7 +16588,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 93.98 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16614,7 +16614,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 93.98 162.56 0)
 			(effects
 				(font
@@ -16648,7 +16648,7 @@
 			(uuid "d3520cf5-e2d7-5b6a-8d79-a853d74ad710")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1302")
 					(unit 1)
@@ -16657,7 +16657,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 106.68 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16683,7 +16683,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 106.68 162.56 0)
 			(effects
 				(font
@@ -16717,7 +16717,7 @@
 			(uuid "4ac0a854-21a1-5ea0-b46e-aab7c336a17a")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1303")
 					(unit 1)
@@ -16726,7 +16726,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 119.38 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16752,7 +16752,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 119.38 162.56 0)
 			(effects
 				(font
@@ -16786,7 +16786,7 @@
 			(uuid "8d5b8382-9a2b-51c9-aaae-4995b2c8b79c")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1304")
 					(unit 1)
@@ -16795,7 +16795,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 132.08 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16821,7 +16821,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 132.08 162.56 0)
 			(effects
 				(font
@@ -16855,7 +16855,7 @@
 			(uuid "d962c81c-3641-50d2-89d0-038da9a0bada")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1305")
 					(unit 1)
@@ -16864,7 +16864,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 144.78 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16890,7 +16890,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 144.78 162.56 0)
 			(effects
 				(font
@@ -16924,7 +16924,7 @@
 			(uuid "0b2ca87f-68ac-5bfb-892b-185c40a3c283")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1306")
 					(unit 1)
@@ -16933,7 +16933,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 157.48 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16959,7 +16959,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 157.48 162.56 0)
 			(effects
 				(font
@@ -16993,7 +16993,7 @@
 			(uuid "019c374e-b1c2-5f6b-9ef0-9ae9999066de")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1307")
 					(unit 1)
@@ -17002,7 +17002,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 170.18 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -17028,7 +17028,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 170.18 162.56 0)
 			(effects
 				(font
@@ -17062,7 +17062,7 @@
 			(uuid "3c07615d-807a-5767-8f97-c830c1976dc4")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1308")
 					(unit 1)
@@ -17071,7 +17071,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 182.88 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -17097,7 +17097,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 182.88 162.56 0)
 			(effects
 				(font
@@ -17131,7 +17131,7 @@
 			(uuid "ed0d7caf-a7fc-53bb-b8db-79cd13cb56a2")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1309")
 					(unit 1)
@@ -17140,7 +17140,7 @@
 		)
 	)
 	(symbol
-		(lib_id "pas2throttle:SolderJumper_2_Open")
+		(lib_id "neohub:SolderJumper_2_Open")
 		(at 195.58 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -17166,7 +17166,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 195.58 162.56 0)
 			(effects
 				(font
@@ -17200,7 +17200,7 @@
 			(uuid "daae4e2f-d533-58f0-b346-38befcfc913f")
 		)
 		(instances
-			(project "pas2throttle"
+			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/0338f68b-70bb-51b8-8282-b26de4db4c61"
 					(reference "JP1310")
 					(unit 1)

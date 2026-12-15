@@ -34,7 +34,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric"
+		(property "Footprint" "neohub:R_0603_1608Metric"
 			(at -1.778 0 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -165,7 +165,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:C_0603_1608Metric"
+		(property "Footprint" "neohub:C_0603_1608Metric"
 			(at 0.9652 -3.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -310,7 +310,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:D_SMF"
+		(property "Footprint" "neohub:D_SMF"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -489,7 +489,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:D_SMA"
+		(property "Footprint" "neohub:D_SMA"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -670,7 +670,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:D_SOD-123"
+		(property "Footprint" "neohub:D_SOD-123"
 			(at 0 -4.445 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -869,7 +869,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:Fuse_1206_3216Metric"
+		(property "Footprint" "neohub:Fuse_1206_3216Metric"
 			(at 1.27 -5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1046,7 +1046,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:LED_0603_1608Metric"
+		(property "Footprint" "neohub:LED_0603_1608Metric"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1268,7 +1268,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:SW_Push_1P1T_XKB_TS-1187A"
+		(property "Footprint" "neohub:SW_Push_1P1T_XKB_TS-1187A"
 			(at 0 5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1449,7 +1449,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:SOIC-8_3.9x4.9mm_P1.27mm"
+		(property "Footprint" "neohub:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1729,7 +1729,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:SOT-23-5"
+		(property "Footprint" "neohub:SOT-23-5"
 			(at -0.508 -13.462 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1928,7 +1928,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pas2throttle:SOT-23-6"
+		(property "Footprint" "neohub:SOT-23-6"
 			(at 1.27 -6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2431,7 +2431,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical"
+		(property "Footprint" "neohub:USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical"
 			(at 3.81 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3160,7 +3160,7 @@
 				(justify right top)
 			)
 		)
-		(property "Footprint" "pas2throttle:WLP-4_0.83x0.83mm_P0.4mm"
+		(property "Footprint" "neohub:WLP-4_0.83x0.83mm_P0.4mm"
 			(at 1.27 -6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3338,7 +3338,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:ESP32-C6-MINI-1"
+		(property "Footprint" "neohub:ESP32-C6-MINI-1"
 			(at 17.78 -25.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4427,7 +4427,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "pas2throttle:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
+		(property "Footprint" "neohub:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at -10.16 -17.78 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4790,7 +4790,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "pas2throttle:BMP581"
+		(property "Footprint" "neohub:BMP581"
 			(at 25.908 -29.464 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5128,7 +5128,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal"
+		(property "Footprint" "neohub:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5400,7 +5400,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal"
+		(property "Footprint" "neohub:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5727,7 +5727,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:TerminalBlock_Phoenix_PT-1,5-6-3.5-H_1x06_P3.50mm_Horizontal"
+		(property "Footprint" "neohub:TerminalBlock_Phoenix_PT-1,5-6-3.5-H_1x06_P3.50mm_Horizontal"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6164,7 +6164,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal"
+		(property "Footprint" "neohub:TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6824,7 +6824,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:SolderJumper_0603_HandSolder_Open"
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6993,7 +6993,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "neohub:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7188,7 +7188,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:PinHeader_1x05_P2.54mm_Vertical"
+		(property "Footprint" "neohub:PinHeader_1x05_P2.54mm_Vertical"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7421,7 +7421,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pas2throttle:MountingHole_3.2mm_M3"
+		(property "Footprint" "neohub:MountingHole_3.2mm_M3"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

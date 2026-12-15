@@ -13,7 +13,7 @@ Set `KICAD_SHARE` if KiCad 10 is not in `C:/Program Files/KiCad/10.0`.
 | `gen_lib.py <repo>` | Builds `Libs/` (symbols, footprints, 3D models) and downloads the datasheets from LCSC |
 | `custom_parts.py` | Footprints drawn from manufacturer drawings (vertical USB-C) and their box STEP models |
 | `sheets.py <repo>` | Draws the schematic sheets (uses `draw.py`, `gen_sch.py`, `root_notes.txt`) |
-| `gen_pro.py <repo>` | Writes `pas2throttle.kicad_pro`: design rules, net classes, no ignored ERC/DRC check |
+| `gen_pro.py <repo>` | Writes `neohub.kicad_pro`: design rules, net classes, no ignored ERC/DRC check |
 | `checknet.py <netlist.xml>` | Compares a KiCad netlist export with `design.py` |
 | `placement.py` | Board outline, part positions, USB-C hand fanout, terminal labels |
 | `run_layout.sh` | Whole layout: netlist → `pcb_build.py` → `xyroute.py` → `pcb_apply.py` → DRC |

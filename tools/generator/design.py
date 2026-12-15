@@ -1,6 +1,6 @@
-"""pas2throttle: single source of truth for the v0.1 netlist (used to bootstrap the KiCad files)."""
+"""neohub: single source of truth for the v0.1 netlist (used to bootstrap the KiCad files)."""
 
-PROJECT = "pas2throttle"
+PROJECT = "neohub"
 
 # ------------------------------------------------------------------ footprints
 FP = dict(
@@ -16,18 +16,18 @@ FP = dict(
     SOT235="Package_TO_SOT_SMD:SOT-23-5",
     SOT236="Package_TO_SOT_SMD:SOT-23-6",
     SOIC8="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-    USBC="pas2throttle:USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical",
+    USBC="neohub:USB_C_Receptacle_HRO_TYPE-C-31-D-06_Vertical",
     WLP4="Package_BGA:WLP-4_0.83x0.83mm_P0.4mm",
     ESP="RF_Module:ESP32-C6-MINI-1",
     LGA14="Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y",
-    BMP581="pas2throttle:BMP581",
+    BMP581="neohub:BMP581",
     SW="Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
     TB3="TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal",
     TB4="TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal",
     TB6="TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-6-3.5-H_1x06_P3.50mm_Horizontal",
     TB10="TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal",
     R0603HS="Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-    SJ="pas2throttle:SolderJumper_0603_HandSolder_Open",
+    SJ="neohub:SolderJumper_0603_HandSolder_Open",
     HDR5="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
     MH="MountingHole:MountingHole_3.2mm_M3",
 )
@@ -287,7 +287,7 @@ part("U5", "Sensor_Motion:LSM6DS3", "LSM6DS3TR-C", FP["LGA14"],
 C("C", "100n", "+3V3")
 C("C", "100n", "+3V3")
 group("Barometer BMP581, I2C address 0x46")
-part("U6", "pas2throttle:BMP581", "BMP581", FP["BMP581"],
+part("U6", "neohub:BMP581", "BMP581", FP["BMP581"],
      {"1": "+3V3", "2": "I2C_SCL", "3": "GND", "4": "I2C_SDA", "5": "GND", "6": "+3V3", "7": None, "8": "GND",
       "9": "GND", "10": "+3V3"}, "C5362283", "BMP581")
 C("C", "100n", "+3V3")
@@ -349,7 +349,7 @@ LIBSPEC = {
     "ESP32-C6-MINI-1-N4": ("RF_Module:ESP32-C6-MINI-1", "ESP32-C6-MINI-1", "C5736265", "ESP32-C6-MINI-1-N4", ""),
     "LSM6DS3TR-C": ("Sensor_Motion:LSM6DS3", "LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y", "C967633", "LSM6DS3TR-C",
                     "6-axis IMU (accelerometer + gyroscope), I2C/SPI"),
-    "BMP581": ("pas2throttle:BMP581", "BMP581", "C5362283", "BMP581", ""),
+    "BMP581": ("neohub:BMP581", "BMP581", "C5362283", "BMP581", ""),
     "DB125-3.5-3P": ("Connector:Screw_Terminal_01x03", "TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal",
                      "C466971", "DB125-3.5-3P-GN-S", "Screw terminal 3 pin, 3.5mm pitch, horizontal wire entry"),
     "DB125-3.5-4P": ("Connector:Screw_Terminal_01x04", "TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal",
@@ -369,7 +369,7 @@ _SRC2NEW = {v[0]: k for k, v in LIBSPEC.items()}
 for _p in PARTS:
     if _p["lib_id"].startswith("power:"):
         continue
-    _p["src_lib_id"] = _p["lib_id"] if _p["lib_id"] != "pas2throttle:BMP581" else None
-    _p["lib_id"] = "pas2throttle:" + _SRC2NEW[_p["lib_id"]]
+    _p["src_lib_id"] = _p["lib_id"] if _p["lib_id"] != "neohub:BMP581" else None
+    _p["lib_id"] = "neohub:" + _SRC2NEW[_p["lib_id"]]
     if _p["fp"]:
-        _p["fp"] = "pas2throttle:" + _p["fp"].split(":")[1]
+        _p["fp"] = "neohub:" + _p["fp"].split(":")[1]

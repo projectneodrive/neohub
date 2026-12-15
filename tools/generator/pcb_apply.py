@@ -1,4 +1,4 @@
-"""Apply routes.json to pas2throttle.kicad_pcb: F.Cu stubs, vias, In1/In2 tracks, GND pours on F.Cu + B.Cu,
+"""Apply routes.json to neohub.kicad_pcb: F.Cu stubs, vias, In1/In2 tracks, GND pours on F.Cu + B.Cu,
 silkscreen labels and reference placement; fill zones and save.   KiCad python:
     python -I pcb_apply.py <repo> <routes.json>
 """
@@ -10,7 +10,7 @@ from shapely.ops import unary_union
 import placement as PL
 
 REPO, ROUTES = sys.argv[1], sys.argv[2]
-PCB = os.path.join(REPO, "pas2throttle.kicad_pcb")
+PCB = os.path.join(REPO, "neohub.kicad_pcb")
 MM = pcbnew.FromMM
 board = pcbnew.LoadBoard(PCB)
 r = json.load(open(ROUTES))
@@ -184,7 +184,7 @@ for ref, (name, pins) in PL.TERM_LABELS.items():
     else:
         add_btext(name, cx, cyy + uy * 3.5, 1.0, 0, True)
 
-for k, line in enumerate(("pas2throttle v0.1   In1 = X  In2 = Y", "",
+for k, line in enumerate(("neohub v0.1   In1 = X  In2 = Y", "",
                           "SPLITTER (top side): close ONE jumper",
                           "per output column; row M1..M10 = J10 pin.",
                           "0603 pads: solder bridge or 0R.",

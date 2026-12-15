@@ -5,14 +5,14 @@
 #   KICAD_CLI="/c/Program Files/KiCad/10.0/bin/kicad-cli.exe" PYTHON=python scripts/export.sh   (Windows, Git Bash)
 #
 # Always (schematic):   schematic PDF, ERC report, netlist, JLCPCB BOM
-# Once the board exists (pas2throttle.kicad_pcb):
+# Once the board exists (neohub.kicad_pcb):
 #                       DRC report, layout PDF, 4-layer gerbers + drill zip, JLCPCB CPL (placement), STEP, 3D renders
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 KICAD_CLI=${KICAD_CLI:-kicad-cli}
 PYTHON=${PYTHON:-python3}
-NAME=pas2throttle
+NAME=neohub
 OUT=exports
 FAB="$OUT/fabrication"
 

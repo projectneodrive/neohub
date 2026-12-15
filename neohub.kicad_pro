@@ -511,7 +511,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "pas2throttle.kicad_pro",
+    "filename": "neohub.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -869,7 +869,7 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "pas2throttle.kicad_sch",
+        "filename": "neohub.kicad_sch",
         "name": "Root",
         "uuid": "f9254d0d-c5ff-502f-af4d-aa3d7de3b563"
       }

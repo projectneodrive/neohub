@@ -28,7 +28,7 @@ POWER_LIB = {"GND": "power:GND", "+3V3": "power:+3V3", "+5V": "power:+5V", "+5V_
 
 def libsym(lib_id):
     lib, name = lib_id.split(":")
-    path = PROJ_SYMLIB if lib == "pas2throttle" else KICAD_SYM + lib + ".kicad_sym"
+    path = PROJ_SYMLIB if lib == "neohub" else KICAD_SYM + lib + ".kicad_sym"
     return flatten(load_lib(path), name)
 
 
@@ -288,7 +288,7 @@ def _on_seg(p, a, b):
 
 
 def title_block(desc):
-    return ["title_block", ["title", Q("pas2throttle")], ["date", Q("2026-12-15")], ["rev", Q("0.1")],
+    return ["title_block", ["title", Q("neohub")], ["date", Q("2026-12-15")], ["rev", Q("0.1")],
             ["company", Q("PAS / joystick to e-bike throttle adapter")], ["comment", 1, Q(desc)]]
 
 

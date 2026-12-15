@@ -1,4 +1,4 @@
-"""Strict XY router for pas2throttle (4 layers).
+"""Strict XY router for neohub (4 layers).
 
   F.Cu  : components, short orthogonal fanout stubs pad -> via, GND pour
   In1.Cu: horizontal tracks only
