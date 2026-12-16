@@ -12,6 +12,7 @@ on:
       - '**.kicad_sch'
       - '**.kicad_pcb'
       - '**.kicad_pro'
+      - '**.kicad_dru'
       - 'Libs/**'
       - 'scripts/**'
       - '.github/workflows/export.yml'

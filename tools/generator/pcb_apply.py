@@ -259,6 +259,20 @@ for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
         hidden.append(fp.GetReference())
 print("hidden references:", len(hidden), hidden)
 
+# ------------------------------------------------------------------ board dimensions (User.1)
+for a, b, height, vertical in PL.DIMENSIONS:
+    dm = pcbnew.PCB_DIM_ORTHOGONAL(board)
+    dm.SetLayer(pcbnew.User_1)
+    dm.SetStart(pt(*a)); dm.SetEnd(pt(*b))
+    dm.SetOrientation(pcbnew.PCB_DIM_ORTHOGONAL.DIR_VERTICAL if vertical else pcbnew.PCB_DIM_ORTHOGONAL.DIR_HORIZONTAL)
+    dm.SetHeight(MM(height))
+    dm.SetUnitsMode(pcbnew.DIM_UNITS_MODE_AUTOMATIC)
+    dm.SetUnitsFormat(pcbnew.DIM_UNITS_FORMAT_NO_SUFFIX)
+    dm.SetSuppressZeroes(True)
+    dm.SetLineThickness(MM(0.1))
+    dm.Update()
+    board.Add(dm)
+
 filler = pcbnew.ZONE_FILLER(board)
 filler.Fill(board.Zones())
 pcbnew.SaveBoard(PCB, board)

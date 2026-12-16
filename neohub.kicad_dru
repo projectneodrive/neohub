@@ -1,0 +1,7 @@
+(version 1)
+# Battery-voltage nets (BAT, KEY: up to 60 V): IPC-2221B B2 (external, uncoated, 51-100 V) asks for 0.6 mm.
+# Inner layers keep the board rule (B1, internal: 0.1 mm).
+(rule "HV outer-layer clearance"
+	(layer outer)
+	(condition "A.hasNetclass('HV') || B.hasNetclass('HV')")
+	(constraint clearance (min 0.6mm)))

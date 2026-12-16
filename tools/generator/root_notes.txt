@@ -10,7 +10,7 @@ What it does: the board sits between the rider's controls, the display and one o
 Power: from the 5V throttle supply of one or both drivers and/or USB-C, diode-OR'ed (SS34): no back-feed.
   +5V bulk 100uF + 2x22uF, +3V3 22uF + 100uF (LDO) + 22uF at the module.
   Budget: ESP32-S3 radio off ~30-60 mA (run at 80 MHz), BLE ~20 mA avg, op-amp + LEDs + sensors ~5 mA.
-  Accessories (PAS, hall brakes, hall throttles) on +5V_SENS through a 1.1 A PTC: >= 500 mA available.
+  Accessories (PAS, hall brakes, hall throttles) on +5V_SENS through a 300 mA PTC.
   Wi-Fi TX peaks reach ~350 mA: enable Wi-Fi only when VBUS_SENSE shows USB power.
 Display power: battery from driver L (JP9 0R) or driver R (JP10, bridge); key (power lock) to both drivers (JP11/JP12).
 Brakes: the ESP32 reads both levers (IO13/IO14) and brakes each driver on its own (IO17/IO18, 2N7002).
@@ -18,7 +18,8 @@ Brakes: the ESP32 reads both levers (IO13/IO14) and brakes each driver on its ow
 CAN: J12 (CANH, CANL, GND), TCAN3403 on +3V3, TWAI on IO26 / IO48, not isolated (same battery negative).
   Bus pins take +-58 V (a CAN wire on a <= 13S battery), ISO 10605 +-8 kV ESD: no external TVS on purpose.
   JP13 open: bridge it to fit the 120R termination when this board is at one end of the bus.
-Ground: each driver ground goes through a 1.1 A PTC so a ground loop between the two drivers cannot use this board.
+Ground: each driver ground goes through a 1 A / 63 V fuse: if a driver loses its own battery negative, its
+  motor current cannot return through the cable and the board. Use one battery, or join the negatives with a real cable.
 Programming: USB-C to the ESP32-S3 native USB Serial/JTAG (IO19/IO20), Arduino IDE "ESP32S3 Dev Module",
   "USB CDC On Boot: Enabled". BOOT + RESET buttons for the ROM download mode fallback.
 

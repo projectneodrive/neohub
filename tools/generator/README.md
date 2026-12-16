@@ -13,7 +13,7 @@ Set `KICAD_SHARE` if KiCad 10 is not in `C:/Program Files/KiCad/10.0`.
 | `gen_lib.py <repo>` | Builds `Libs/` (symbols, footprints, 3D models) and downloads the datasheets from LCSC |
 | `custom_parts.py` | Footprints drawn from manufacturer drawings (vertical USB-C) and their box STEP models |
 | `sheets.py <repo>` | Draws the schematic sheets (uses `draw.py`, `gen_sch.py`, `root_notes.txt`) |
-| `gen_pro.py <repo>` | Writes `neohub.kicad_pro`: design rules, net classes, no ignored ERC/DRC check |
+| `gen_pro.py <repo>` | Writes `neohub.kicad_pro` (design rules, net classes, no ignored check) and `neohub.kicad_dru` |
 | `checknet.py <netlist.xml>` | Compares a KiCad netlist export with `design.py` |
 | `placement.py` | Board outline, part positions, USB-C hand fanout, terminal labels |
 | `run_layout.sh` | Whole layout: netlist → `pcb_build.py` → `xyroute.py` → `pcb_apply.py` → DRC |
@@ -25,8 +25,9 @@ Set `KICAD_SHARE` if KiCad 10 is not in `C:/Program Files/KiCad/10.0`.
 - **Routing.** In1.Cu takes only horizontal moves and In2.Cu only vertical ones, so every turn is a via. Nets are routed
   as Steiner-like trees with A* and negotiated congestion (PathFinder).
 - **Clearances.** They are exact on the grid. 0.2 mm tracks and 0.5 mm vias can sit side by side at 0.15 mm, and
-  hole-to-hole spacing is enforced.
+  hole-to-hole spacing is enforced. Battery-voltage nets (`HV_NETS` in `placement.py`) keep 0.6 mm on the outer
+  layers: their vias, F.Cu stubs and pads.
 - **Widths.**
   - 0.8 mm power nets and 0.5 mm medium nets, set in `placement.py`.
   - These narrow to 0.2 mm only within 2 mm of a terminal that a wide track cannot reach.
-- **GND stitching vias** fill the free space on a 2.5 mm grid.
+- **GND stitching vias** on a 2.5 mm grid only with `STITCH=1` (off for this board).

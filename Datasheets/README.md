@@ -8,7 +8,8 @@ Generic 0603 resistors/capacitors are JLC basic parts; their LCSC numbers are in
 | SMF6.0A | JSMSEMI | [C2857264](https://www.lcsc.com/product-detail/C2857264.html) | D104, D301, D302, D303, D304, D305, D307, D309, D310, D311, D312, D313, D314, D315, D316, D317, D318, D319, D401, D403, D405, D407, D409, D411 | [JSMSEMI_SMF6.0A_C2857264.pdf](JSMSEMI_SMF6.0A_C2857264.pdf) |
 | SS34 | MDD | [C8678](https://www.lcsc.com/product-detail/C8678.html) | D101, D102, D103 | [MDD_SS34_C8678.pdf](MDD_SS34_C8678.pdf) |
 | 1N4148W | ST | [C81598](https://www.lcsc.com/product-detail/C81598.html) | D402, D404, D406, D408, D410, D412 | [ST_1N4148W_C81598.pdf](ST_1N4148W_C81598.pdf) |
-| SMD1206B110TFT | Brightking | [C269119](https://www.lcsc.com/product-detail/C269119.html) | F101, F301, F302 | [Brightking_SMD1206B110TFT_C269119.pdf](Brightking_SMD1206B110TFT_C269119.pdf) |
+| 1206L030/24NR | LUTE | [C19193041](https://www.lcsc.com/product-detail/C19193041.html) | F101 | [LUTE_1206L030_24NR_C19193041.pdf](LUTE_1206L030_24NR_C19193041.pdf) |
+| 0466001.NRHF | Littelfuse | [C151135](https://www.lcsc.com/product-detail/C151135.html) | F301, F302 | [Littelfuse_0466001.NRHF_C151135.pdf](Littelfuse_0466001.NRHF_C151135.pdf) |
 | KT-0603R | Hubei KENTO Elec | [C2286](https://www.lcsc.com/product-detail/C2286.html) | D201, D202 | [Hubei_KENTO_Elec_KT-0603R_C2286.pdf](Hubei_KENTO_Elec_KT-0603R_C2286.pdf) |
 | TS-1187A-B-A-B | XKB Connection | [C318884](https://www.lcsc.com/product-detail/C318884.html) | SW1, SW2 | [XKB_Connection_TS-1187A-B-A-B_C318884.pdf](XKB_Connection_TS-1187A-B-A-B_C318884.pdf) |
 | LMV358IDR | Texas Instruments | [C63813](https://www.lcsc.com/product-detail/C63813.html) | U4 | [Texas_Instruments_LMV358IDR_C63813.pdf](Texas_Instruments_LMV358IDR_C63813.pdf) |

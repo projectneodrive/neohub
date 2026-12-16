@@ -101,8 +101,12 @@ def SCHOTTKY(ref, a, k):
     part(ref, "Device:D_Schottky", "SS34", FP["SMA"], {"1": k, "2": a}, "C8678", "SS34")
 
 
-def PTC(ref, a, b):
-    part(ref, "Device:Polyfuse_Small", "1.1A", FP["PTC"], {"1": a, "2": b}, "C269119", "SMD1206B110TFT", rot=90)
+def PTC(ref, a, b):  # resettable, 300 mA hold / 650 mA trip, 24 V: accessory 5V only
+    part(ref, "Device:Polyfuse_Small", "300mA", FP["PTC"], {"1": a, "2": b}, "C19193041", "1206L030/24NR", rot=90)
+
+
+def FUSE(ref, a, b):  # one-time, 1 A very fast, 63 V: survives the full battery voltage once it has blown
+    part(ref, "Device:Fuse_Small", "1A 63V", FP["PTC"], {"1": a, "2": b}, "C151135", "0466001.NRHF", rot=90)
 
 
 def JP0R(ref, a, b, **kw):
@@ -155,7 +159,7 @@ part("U1", "Regulator_Linear:ME6211C33M5", "ME6211C33M5G", FP["SOT235"],
 C("C", "22u", "+3V3")
 C("C", "100u", "+3V3")
 
-group("Sensor 5V (PAS, brakes, throttles) - resettable fuse + TVS")
+group("Sensor 5V (PAS, brakes, throttles) - 300 mA resettable fuse + TVS")
 PTC("F", "+5V", "+5V_SENS")
 C("C", "1u", "+5V_SENS")
 TVS("D", "+5V_SENS")
@@ -250,10 +254,10 @@ for ch, side in ((1, "L"), (2, "R")):
          {str(i + 1): drv_net(ch, fn) for i, fn in enumerate(DRV_PINS)}, "C5184956", "DB125-3.5-10P-GN-S")
     TVS("D", "5V_DRV%d" % ch, "GND_DRV%d" % ch)
     TVS("D", "THR%d_OUT" % ch, "GND_DRV%d" % ch)
-    PTC("F", "GND_DRV%d" % ch, "GND")
+    FUSE("F", "GND_DRV%d" % ch, "GND")
 
 for ch, pwm, u, pins in ((1, "THR1_PWM", 1, ("3", "2", "1")), (2, "THR2_PWM", 2, ("5", "6", "7"))):
-    group("Throttle %d: 20kHz PWM -> 2x RC (fc 160Hz) -> gain 1.5 -> 0..4.6V" % ch)
+    group("Throttle %d: 20kHz PWM -> 2x RC (fc 160Hz) -> gain 1.5 -> 0..4.5V" % ch)
 
     JP0R("JP%d" % (6 + ch), pwm, pwm + "_C")
     R("R", "10k", pwm + "_C", "GND")
@@ -392,7 +396,10 @@ LIBSPEC = {
     "SMF6.0A": ("Device:D_Zener", "D_SMF", "C2857264", "SMF6.0A", "TVS 200W 6V unidirectional"),
     "SS34": ("Device:D_Schottky", "D_SMA", "C8678", "SS34", "Schottky 40V 3A"),
     "1N4148W": ("Diode:1N4148W", "D_SOD-123", "C81598", "1N4148W", ""),
-    "SMD1206B110TFT": ("Device:Polyfuse_Small", "Fuse_1206_3216Metric", "C269119", "SMD1206B110TFT", "PTC resettable fuse 1.1A hold / 2.2A trip"),
+    "1206L030-24NR": ("Device:Polyfuse_Small", "Fuse_1206_3216Metric", "C19193041", "1206L030/24NR",
+                      "PTC resettable fuse 300mA hold / 650mA trip, 24V, 1206"),
+    "0466001.NRHF": ("Device:Fuse_Small", "Fuse_1206_3216Metric", "C151135", "0466001.NRHF",
+                     "Fuse 1A very fast acting, 63V, 1206"),
     "LED_Red_0603": ("Device:LED", "LED_0603_1608Metric", "C2286", "KT-0603R", "Red LED 0603"),
     "TS-1187A": ("Switch:SW_Push", "SW_Push_1P1T_XKB_TS-1187A", "C318884", "TS-1187A-B-A-B", "Tactile switch 5.1x5.1mm"),
     "LMV358IDR": ("Amplifier_Operational:LMV358", "SOIC-8_3.9x4.9mm_P1.27mm", "C63813", "LMV358IDR", ""),

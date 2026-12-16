@@ -31,7 +31,23 @@ HOLE = 0.3            # copper to NPTH hole (= board edge clearance, holes count
 VIA_D, VIA_DRILL = 0.5, 0.3
 W_SIG, W_PWR, W_MED = 0.2, 0.8, 0.5
 W_STUB_PWR = 0.5
-R = {0: W_SIG / 2, 1: W_PWR / 2, 2: VIA_D / 2, 3: W_MED / 2}   # element classes: 0 signal, 1 power, 2 via, 3 medium
+R = {0: W_SIG / 2, 1: W_PWR / 2, 2: VIA_D / 2, 3: W_MED / 2, 4: VIA_D / 2}
+# element classes: 0 signal, 1 power, 2 via, 3 medium, 4 via of a battery-voltage net
+CLR_HV = PL.CLR_HV    # battery-voltage copper on the outer layers: vias, F.Cu stubs and pads, THT pads
+VIAS = (2, 4)
+QS = (0, 1, 2, 3, 4)
+
+
+def gapc(e, q):
+    """copper gap between elements of class e and q: 0.6 mm between a battery-voltage via and any other via
+    (both reach F.Cu and B.Cu), else the board rule (tracks are inner-layer only)"""
+    return CLR_HV if e in VIAS and q in VIAS and 4 in (e, q) else CLR
+
+
+def gaps(q, hv):
+    """gap between an element of class q and a static outer-layer object (pad, stub, fanout via); hv: object on a
+    battery-voltage net"""
+    return CLR_HV if q in VIAS and (hv or q == 4) else CLR
 
 
 def short(n):
@@ -41,6 +57,7 @@ def short(n):
 POWER = set(PL.POWER_NETS)
 netnames = sorted({p["net"] for p in g["pads"] if p["net"]})
 NID = {n: i for i, n in enumerate(netnames)}
+HVID = {NID[n] for n in netnames if short(n) in PL.HV_NETS}
 GND = NID["GND"]
 ROUTABLE = {n for n in netnames if not n.startswith("unconnected")}
 ncls = {n: (1 if short(n) in POWER else 3 if short(n) in PL.MEDIUM_NETS else 0) for n in netnames}
@@ -74,8 +91,9 @@ for p in g["pads"]:
 
 # ------------------------------------------------------------------ static masks (through-all items: THT pads, NPTH, edge, keepout, vias)
 # stat[q][n]: -1 free, -2 blocked for every net, k>=0 usable by net k only
-stat = {q: np.full(NN, -1, np.int32) for q in (0, 1, 2, 3)}
+stat = {q: np.full(NN, -1, np.int32) for q in QS}
 statF = np.full(NN, -1, np.int32)        # F.Cu obstacles, for via placement
+statF4 = np.full(NN, -1, np.int32)       # the same for a battery-voltage via (0.6 mm from everything)
 
 
 def mark(arr, geom, net, dist):
@@ -95,30 +113,33 @@ def mark(arr, geom, net, dist):
 
 
 # board edge + antenna keepout
-inside = {q: shapely.contains_xy(board.buffer(-(EDGE + R[q] + M)), xs, ys) for q in (0, 1, 2, 3)}
-for q in (0, 1, 2, 3):
+inside = {q: shapely.contains_xy(board.buffer(-(EDGE + R[q] + M)), xs, ys) for q in QS}
+for q in QS:
     stat[q][~inside[q]] = -2
     for k in keepouts:
         mark(stat[q], k, -2, R[q] + M)
-statF[~inside[2]] = -2
-for k in keepouts:
-    mark(statF, k, -2, R[2] + M)
+for sf in (statF, statF4):
+    sf[~inside[2]] = -2
+    for k in keepouts:
+        mark(sf, k, -2, R[2] + M)
 
 for p in pads:
     if p["tht"]:
         drill = Point(p["pos"]).buffer(p["drill"] / 2, resolution=16)
-        mark(stat[2], drill, -2, VIA_DRILL / 2 + 0.25 + M)
-        mark(statF, drill, -2, VIA_DRILL / 2 + 0.25 + M)
-        mark(statF, p["geom"], -2, R[2] + 0.02)
+        for arr in (stat[2], stat[4], statF, statF4):
+            mark(arr, drill, -2, VIA_DRILL / 2 + 0.25 + M)
+        for sf in (statF, statF4):
+            mark(sf, p["geom"], -2, R[2] + 0.02)
     elif not (p["nid"] == GND and min(p["size"]) >= 1.0):
-        mark(statF, p["geom"], -2, R[2] + 0.02)
+        for sf in (statF, statF4):
+            mark(sf, p["geom"], -2, R[2] + 0.02)
 for p in pads:
+    hv = p["nid"] in HVID
     if p["tht"]:
-        for q in (0, 1, 2, 3):
-            mark(stat[q], p["geom"], -2 if p["npth"] else p["nid"], R[q] + (HOLE if p["npth"] else CLR) + M)
-        mark(statF, p["geom"], -2 if p["npth"] else p["nid"], R[2] + (HOLE if p["npth"] else CLR) + M)
-    else:
-        mark(statF, p["geom"], p["nid"], R[2] + CLR + M)
+        for q in QS:
+            mark(stat[q], p["geom"], -2 if p["npth"] else p["nid"], R[q] + (HOLE if p["npth"] else gaps(q, hv)) + M)
+    for sf, q in ((statF, 2), (statF4, 4)):
+        mark(sf, p["geom"], -2 if p["npth"] else p["nid"], R[2] + (HOLE if p["npth"] else gaps(q, hv)) + M)
 
 # ------------------------------------------------------------------ F.Cu objects for fanout checks
 fitems = []          # (core geometry, net, inflate radius): copper = core buffered by inflate
@@ -135,19 +156,24 @@ def add_via(net, x, y):
     n = node_of(x, y)
     via_nodes[n] = net
     fitems.append((Point(x, y), net, VIA_D / 2))
-    for q in (0, 1, 2, 3):
-        mark(stat[q], Point(x, y), net, R[2] + R[q] + CLR - 1e-9)     # on-grid: exact
-    mark(statF, Point(x, y), net, R[2] + R[2] + CLR - 1e-9)
-    mark(stat[2], Point(x, y), -2, VIA_DRILL + 0.25 - 1e-9)     # hole to hole, any net
+    e = 4 if net in HVID else 2
+    for q in QS:
+        mark(stat[q], Point(x, y), net, R[e] + R[q] + gapc(e, q) - 1e-9)     # on-grid: exact
+    mark(statF, Point(x, y), net, R[e] + R[2] + gapc(e, 2) - 1e-9)
+    mark(statF4, Point(x, y), net, R[e] + R[4] + gapc(e, 4) - 1e-9)
+    for q in VIAS:
+        mark(stat[q], Point(x, y), -2, VIA_DRILL + 0.25 - 1e-9)     # hole to hole, any net
 
 
 def add_stub(net, w, pts):
     stubs.append((net, w, pts))
     for v in pts:       # no router via may swallow a stub corner/end off-centre
-        mark(statF, Point(v), -2, VIA_D / 2 + 0.01)
+        for sf in (statF, statF4):
+            mark(sf, Point(v), -2, VIA_D / 2 + 0.01)
     ls = LineString(pts) if len(pts) > 1 else Point(pts[0])
     fitems.append((ls, net, w / 2))
-    mark(statF, ls, net, R[2] + w / 2 + CLR - 1e-9)
+    mark(statF, ls, net, R[2] + w / 2 + gaps(2, net in HVID) - 1e-9)
+    mark(statF4, ls, net, R[4] + w / 2 + gaps(4, net in HVID) - 1e-9)
 
 
 handled = set()
@@ -183,8 +209,9 @@ EDGEPOLY = board.buffer(-EDGE - M)
 
 def legal(core, inflate, net, clr=CLR):
     """copper = core buffered by inflate; keeps clr from every other-net F.Cu object, holes and the board edge"""
+    hv = net in HVID
     for gm, n, inf in fitems:
-        if n != net and gm.distance(core) - inf - inflate < clr - 1e-9:
+        if n != net and gm.distance(core) - inf - inflate < (CLR_HV if hv or n in HVID else clr) - 1e-9:
             return False
     for h in holes:
         if h.distance(core) - inflate < HOLE + M:
@@ -224,10 +251,12 @@ def fanout(p, radius):
             vx, vy = ix * STEP, iy * STEP
             share = via_nodes.get(n) == net
             if not share:
-                if stat[2][n] not in (-1, net) or statF[n] not in (-1, net):
+                hv = net in HVID
+                if (stat[4] if hv else stat[2])[n] not in (-1, net) or (statF4 if hv else statF)[n] not in (-1, net):
                     continue
-                if any(abs(vx - x2) < 0.8 and abs(vy - y2) < 0.8 and math.hypot(vx - x2, vy - y2) < VIA_D + CLR + M
-                       for _, x2, y2 in vias):
+                if any(abs(vx - x2) < 1.2 and abs(vy - y2) < 1.2 and
+                       math.hypot(vx - x2, vy - y2) < VIA_D + (CLR_HV if (hv or n2 in HVID) and n2 != net else CLR) + M
+                       for n2, x2, y2 in vias):
                     continue
             elif via_nodes.get(n) not in (None, net):
                 continue
@@ -309,13 +338,13 @@ assert not [f for f in failed if f[2] != "GND"], "signal fanout failed"
 
 # ------------------------------------------------------------------ router
 OFF = {}
-for e in (0, 1, 2, 3):
-    for q in (0, 1, 2, 3):
-        lim = R[e] + R[q] + CLR          # grid geometry is exact: equality is legal
+for e in QS:
+    for q in QS:
+        lim = R[e] + R[q] + gapc(e, q)   # grid geometry is exact: equality is legal
         k = int(lim / STEP) + 1
         OFF[e, q] = [(dx, dy) for dx in range(-k, k + 1) for dy in range(-k, k + 1) if math.hypot(dx, dy) * STEP < lim - 1e-9]
 
-occ = {(q, L): np.zeros(NN, np.int32) for q in (0, 1, 2, 3) for L in (0, 1)}
+occ = {(q, L): np.zeros(NN, np.int32) for q in QS for L in (0, 1)}
 hist = [np.zeros(NN, np.float64), np.zeros(NN, np.float64)]
 mag_x, mag_y, mag_r, mag_nets = PL.MAG_KEEPOUT
 magmask = (xs - mag_x) ** 2 + (ys - mag_y) ** 2 < mag_r ** 2
@@ -344,14 +373,15 @@ class Route:
         for L in (0, 1):
             for n in self.nodes[L]:
                 yield (0 if n in self.narrow[L] else c, L, n)
+        v = 4 if self.net in HVID else 2
         for n in self.vias:
-            yield (2, 0, n)
-            yield (2, 1, n)
+            yield (v, 0, n)
+            yield (v, 1, n)
 
 
 def apply(route, sign):
     for e, L, n in route.elements():
-        for q in (0, 1, 2, 3):
+        for q in QS:
             idx = footprint_idx(n, OFF[e, q])
             np.add.at(occ[q, L], idx, sign)
 
@@ -450,8 +480,9 @@ def route_net(net, pf):
             a[nk] = ((1.0 + hist[L]) * (1.0 + pf * occ[0, L]))[nk] + 1.0
             narrowable[L] = set(np.nonzero(nk)[0].tolist())
         cost.append(a.tolist())
-    vblocked = (stat[2] == -2) | ((stat[2] >= 0) & (stat[2] != net)) | (statF == -2) | ((statF >= 0) & (statF != net))
-    va = VIA_COST * (1.0 + hist[0] + hist[1]) * (1.0 + pf * (occ[2, 0] + occ[2, 1]))
+    vq, sf = (4, statF4) if net in HVID else (2, statF)
+    vblocked = (stat[vq] == -2) | ((stat[vq] >= 0) & (stat[vq] != net)) | (sf == -2) | ((sf >= 0) & (sf != net))
+    va = VIA_COST * (1.0 + hist[0] + hist[1]) * (1.0 + pf * (occ[vq, 0] + occ[vq, 1]))
     va[vblocked] = INF
     vcost = va.tolist()
     terms = terminals[net]

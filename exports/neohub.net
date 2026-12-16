@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\Nathann\\ClawdDrive\\Electronique\\pas2throttle\\neohub.kicad_sch")
-		(date "2026-12-16T01:14:17")
+		(date "2026-12-16T02:22:53")
 		(tool "Eeschema 10.0.0")
 		(sheet
 			(number "1")
@@ -1288,34 +1288,34 @@
 		)
 		(comp
 			(ref "F101")
-			(value "1.1A")
+			(value "300mA")
 			(footprint "neohub:Fuse_1206_3216Metric")
-			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Brightking-SMD1206B110TFT_C269119.pdf")
-			(description "PTC resettable fuse 1.1A hold / 2.2A trip")
+			(datasheet "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2311141701_LUTE-1206L030-24NR_C19193041.pdf")
+			(description "PTC resettable fuse 300mA hold / 650mA trip, 24V, 1206")
 			(fields
 				(field
-					(name "LCSC") "C269119")
+					(name "LCSC") "C19193041")
 				(field
-					(name "MPN") "SMD1206B110TFT")
+					(name "MPN") "1206L030/24NR")
 				(field
 					(name "Footprint") "neohub:Fuse_1206_3216Metric")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Brightking-SMD1206B110TFT_C269119.pdf")
+					(name "Datasheet") "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2311141701_LUTE-1206L030-24NR_C19193041.pdf")
 				(field
-					(name "Description") "PTC resettable fuse 1.1A hold / 2.2A trip")
+					(name "Description") "PTC resettable fuse 300mA hold / 650mA trip, 24V, 1206")
 			)
 			(libsource
 				(lib "neohub")
-				(part "SMD1206B110TFT")
-				(description "PTC resettable fuse 1.1A hold / 2.2A trip")
+				(part "1206L030-24NR")
+				(description "PTC resettable fuse 300mA hold / 650mA trip, 24V, 1206")
 			)
 			(property
 				(name "LCSC")
-				(value "C269119")
+				(value "C19193041")
 			)
 			(property
 				(name "MPN")
-				(value "SMD1206B110TFT")
+				(value "1206L030/24NR")
 			)
 			(property
 				(name "Sheetname")
@@ -5350,34 +5350,34 @@
 		)
 		(comp
 			(ref "F301")
-			(value "1.1A")
+			(value "1A 63V")
 			(footprint "neohub:Fuse_1206_3216Metric")
-			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Brightking-SMD1206B110TFT_C269119.pdf")
-			(description "PTC resettable fuse 1.1A hold / 2.2A trip")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010303_Littelfuse-0466001-NRHF_C151135.pdf")
+			(description "Fuse 1A very fast acting, 63V, 1206")
 			(fields
 				(field
-					(name "LCSC") "C269119")
+					(name "LCSC") "C151135")
 				(field
-					(name "MPN") "SMD1206B110TFT")
+					(name "MPN") "0466001.NRHF")
 				(field
 					(name "Footprint") "neohub:Fuse_1206_3216Metric")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Brightking-SMD1206B110TFT_C269119.pdf")
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010303_Littelfuse-0466001-NRHF_C151135.pdf")
 				(field
-					(name "Description") "PTC resettable fuse 1.1A hold / 2.2A trip")
+					(name "Description") "Fuse 1A very fast acting, 63V, 1206")
 			)
 			(libsource
 				(lib "neohub")
-				(part "SMD1206B110TFT")
-				(description "PTC resettable fuse 1.1A hold / 2.2A trip")
+				(part "0466001.NRHF")
+				(description "Fuse 1A very fast acting, 63V, 1206")
 			)
 			(property
 				(name "LCSC")
-				(value "C269119")
+				(value "C151135")
 			)
 			(property
 				(name "MPN")
-				(value "SMD1206B110TFT")
+				(value "0466001.NRHF")
 			)
 			(property
 				(name "Sheetname")
@@ -5389,7 +5389,7 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "resettable fuse PTC PPTC polyfuse polyswitch")
+				(value "fuse")
 			)
 			(sheetpath
 				(names "/Drivers/")
@@ -5412,34 +5412,34 @@
 		)
 		(comp
 			(ref "F302")
-			(value "1.1A")
+			(value "1A 63V")
 			(footprint "neohub:Fuse_1206_3216Metric")
-			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Brightking-SMD1206B110TFT_C269119.pdf")
-			(description "PTC resettable fuse 1.1A hold / 2.2A trip")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010303_Littelfuse-0466001-NRHF_C151135.pdf")
+			(description "Fuse 1A very fast acting, 63V, 1206")
 			(fields
 				(field
-					(name "LCSC") "C269119")
+					(name "LCSC") "C151135")
 				(field
-					(name "MPN") "SMD1206B110TFT")
+					(name "MPN") "0466001.NRHF")
 				(field
 					(name "Footprint") "neohub:Fuse_1206_3216Metric")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Brightking-SMD1206B110TFT_C269119.pdf")
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010303_Littelfuse-0466001-NRHF_C151135.pdf")
 				(field
-					(name "Description") "PTC resettable fuse 1.1A hold / 2.2A trip")
+					(name "Description") "Fuse 1A very fast acting, 63V, 1206")
 			)
 			(libsource
 				(lib "neohub")
-				(part "SMD1206B110TFT")
-				(description "PTC resettable fuse 1.1A hold / 2.2A trip")
+				(part "0466001.NRHF")
+				(description "Fuse 1A very fast acting, 63V, 1206")
 			)
 			(property
 				(name "LCSC")
-				(value "C269119")
+				(value "C151135")
 			)
 			(property
 				(name "MPN")
-				(value "SMD1206B110TFT")
+				(value "0466001.NRHF")
 			)
 			(property
 				(name "Sheetname")
@@ -5451,7 +5451,7 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "resettable fuse PTC PPTC polyfuse polyswitch")
+				(value "fuse")
 			)
 			(sheetpath
 				(names "/Drivers/")
@@ -13059,6 +13059,74 @@
 	(libparts
 		(libpart
 			(lib "neohub")
+			(part "0466001.NRHF")
+			(description "Fuse 1A very fast acting, 63V, 1206")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010303_Littelfuse-0466001-NRHF_C151135.pdf")
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "0466001.NRHF")
+				(field
+					(name "Footprint") "neohub:Fuse_1206_3216Metric")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010303_Littelfuse-0466001-NRHF_C151135.pdf")
+				(field
+					(name "Description") "Fuse 1A very fast acting, 63V, 1206")
+				(field
+					(name "LCSC") "C151135")
+				(field
+					(name "MPN") "0466001.NRHF")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "neohub")
+			(part "1206L030-24NR")
+			(description "PTC resettable fuse 300mA hold / 650mA trip, 24V, 1206")
+			(docs "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2311141701_LUTE-1206L030-24NR_C19193041.pdf")
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "1206L030-24NR")
+				(field
+					(name "Footprint") "neohub:Fuse_1206_3216Metric")
+				(field
+					(name "Datasheet") "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2311141701_LUTE-1206L030-24NR_C19193041.pdf")
+				(field
+					(name "Description") "PTC resettable fuse 300mA hold / 650mA trip, 24V, 1206")
+				(field
+					(name "LCSC") "C19193041")
+				(field
+					(name "MPN") "1206L030/24NR")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "neohub")
 			(part "1N4148W")
 			(description "75V 0.15A Fast Switching Diode, SOD-123")
 			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_1811061725_ST-Semtech-1N4148W_C81598.pdf")
@@ -14168,40 +14236,6 @@
 				)
 				(field
 					(name "Description") "Resistor")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "neohub")
-			(part "SMD1206B110TFT")
-			(description "PTC resettable fuse 1.1A hold / 2.2A trip")
-			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Brightking-SMD1206B110TFT_C269119.pdf")
-			(fields
-				(field
-					(name "Reference") "F")
-				(field
-					(name "Value") "SMD1206B110TFT")
-				(field
-					(name "Footprint") "neohub:Fuse_1206_3216Metric")
-				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Brightking-SMD1206B110TFT_C269119.pdf")
-				(field
-					(name "Description") "PTC resettable fuse 1.1A hold / 2.2A trip")
-				(field
-					(name "LCSC") "C269119")
-				(field
-					(name "MPN") "SMD1206B110TFT")
 			)
 			(pins
 				(pin

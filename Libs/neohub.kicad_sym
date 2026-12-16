@@ -837,7 +837,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "SMD1206B110TFT"
+	(symbol "1206L030-24NR"
 		(pin_numbers
 			(hide yes)
 		)
@@ -859,7 +859,7 @@
 				)
 			)
 		)
-		(property "Value" "SMD1206B110TFT"
+		(property "Value" "1206L030-24NR"
 			(at 1.905 0 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -881,7 +881,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Brightking-SMD1206B110TFT_C269119.pdf"
+		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2311141701_LUTE-1206L030-24NR_C19193041.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -892,7 +892,7 @@
 				)
 			)
 		)
-		(property "Description" "PTC resettable fuse 1.1A hold / 2.2A trip"
+		(property "Description" "PTC resettable fuse 300mA hold / 650mA trip, 24V, 1206"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -914,7 +914,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C269119"
+		(property "LCSC" "C19193041"
 			(at 0 0 0)
 			(effects
 				(font
@@ -923,7 +923,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "SMD1206B110TFT"
+		(property "MPN" "1206L030/24NR"
 			(at 0 0 0)
 			(effects
 				(font
@@ -932,7 +932,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "SMD1206B110TFT_0_1"
+		(symbol "1206L030-24NR_0_1"
 			(polyline
 				(pts
 					(xy -1.016 1.27)
@@ -973,7 +973,7 @@
 				)
 			)
 		)
-		(symbol "SMD1206B110TFT_1_1"
+		(symbol "1206L030-24NR_1_1"
 			(pin passive line
 				(at 0 2.54 270)
 				(length 0.635)
@@ -995,6 +995,167 @@
 			(pin passive line
 				(at 0 -2.54 90)
 				(length 0.635)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "0466001.NRHF"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "F"
+			(at 0 -1.524 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0466001.NRHF"
+			(at 0 1.524 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "neohub:Fuse_1206_3216Metric"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010303_Littelfuse-0466001-NRHF_C151135.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fuse 1A very fast acting, 63V, 1206"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "fuse"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C151135"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0466001.NRHF"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "0466001.NRHF_0_1"
+			(rectangle
+				(start -1.27 0.508)
+				(end 1.27 -0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0)
+					(xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "0466001.NRHF_1_1"
+			(pin passive line
+				(at -2.54 0 0)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 0 180)
+				(length 1.27)
 				(name ""
 					(effects
 						(font

@@ -105,7 +105,7 @@ def inputs():
          "Analog (throttles, joystick, pot): 10k / 15k divider: 5V -> 3.0V full scale (hall throttle 0.8..4.2V -> 0.5..2.5V).\n"
          "   RC: Rth = 10k || 15k = 6k, C = 100nF -> fc = 265 Hz.  Open input reads 0 V (pull-down) = throttle closed.\n"
          "1N4148W to +3V3: last-resort clamp, the 10k series resistor limits the fault current to < 2 mA even at 24 V.\n"
-         "+5V_SENS is the fused sensor supply (1.1 A PTC on the Power sheet): >= 500 mA for PAS + hall brakes + throttles.\n"
+         "+5V_SENS is the fused sensor supply (300 mA PTC on the Power sheet) for PAS + hall brakes + throttles.\n"
          "JP1..JP6 (0R, fitted): unsolder one to free its ESP32 pin from that input (e.g. to reuse the pin with a wire on its pad).",
          5, 67)
     sh.write(5)
@@ -173,11 +173,11 @@ def drivers():
         tv = sh.pl(dv, x0 + 22, 10.5, r=270)
         sh.w(tv.p(2), P(x0 + 22, 13))
         sh.label(gd, P(x0 + 22, 13), 0)
-        # driver ground -> PTC -> board GND
-        sh.T("ground-loop breaker", x0 + 37, 8)
-        fu = sh.pl(f, x0 + 40, 12)
+        # driver ground -> 1 A / 63 V fuse -> board GND
+        sh.T("cable-ground fuse", x0 + 37, 8)
+        fu = sh.pl(f, x0 + 40, 12, r=270)          # Fuse_Small: horizontal pins, turned so pin 2 is at the bottom
         sh.label(gd, fu.p(1), 0)
-        gnd_g(sh, x0 + 40, 13)
+        sh.gnd(fu.p(2), False, 0)
         # battery voltage sense
         bc = D.BAT_CELL[ch]
         sh.label("DRV%d_BAT" % ch, P(x0 + 14, 18))
@@ -390,8 +390,8 @@ def power():
          "  -> plug the USB cable while the drivers are powered: nothing back-feeds the drivers or the PC.\n"
          "+5V rail (~4.5 V): 100uF + 2x 22uF + 100nF bulk. Absorbs the Wi-Fi TX bursts (~350 mA peaks) and the cable inductance of the drivers' 5V.\n"
          "+3V3: ME6211 500 mA LDO (dropout ~0.25 V @ 400 mA, fine from 4.5 V). 22uF + 100uF at the output + 22uF at the module.\n"
-         "+5V_SENS: 1.1 A hold / 2.2 A trip PTC -> >= 500 mA for the accessories (PAS ~10-30 mA, hall throttles / brakes ~10 mA each).\n"
-         "   A shorted accessory cable trips the PTC; the ESP32 keeps running and reports it (V5_SENSE / DRV_SENSE stay valid).\n"
+         "+5V_SENS: 300 mA hold / 650 mA trip PTC for the accessories (PAS ~10-30 mA, hall throttles / brakes ~10 mA each).\n"
+         "   It limits a shorted accessory cable; a weak driver 5V may still sag (and reset the ESP32) before the PTC trips.\n"
          "ESP32-S3 draw: ~30-60 mA radio off (CPU clock dependent: run at 80 MHz), BLE adds ~20 mA avg, Wi-Fi TX 350 mA peak -> Wi-Fi only on USB.\n"
          "   Typical e-bike controller 5V throttle supply: 50-200 mA -> BLE on driver power is fine, Wi-Fi only on USB.\n"
          "Sense dividers 22k/10k: 5 V -> 1.56 V at the ADC (full scale 3.3 V <-> 10.6 V), 100 nF -> fc = 230 Hz.", 5, 53)

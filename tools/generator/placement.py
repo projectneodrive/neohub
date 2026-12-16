@@ -121,7 +121,7 @@ CELLS += [  # brake out: TVS at the pin, BAT54A, 2N7002 + gate pull-down
     (BC[1]["q"], J1_X["BRK"], 55.0 + DY, 90), (BC[1]["rg"], J1_X["BRK"], 51.5 + DY, 90),
     (BC[2]["tvs"], 57.5, J2_Y["BRK"], 0), (BC[2]["dio"], 53.5, J2_Y["BRK"], 90), (BC[2]["q"], 50.0, J2_Y["BRK"], 0),
     (BC[2]["rg"], 46.0, J2_Y["BRK"], 0),
-    # 5V / throttle TVS, throttle series resistor, ground PTC
+    # 5V / throttle TVS, throttle series resistor, ground fuse
     ("D301", J1_X["5V"], 62.5 + DY, 90), ("D302", J1_X["THR"], 62.5 + DY, 90), ("R306", J1_X["THR"], 58.5 + DY, 90),
     ("F301", J1_X["GND"], 62.0 + DY, 90),
     ("D303", 57.5, J2_Y["5V"], 0), ("D304", 57.5, J2_Y["THR"], 0), ("R312", 53.5, J2_Y["THR"], 0),
@@ -204,10 +204,17 @@ _missing = [r for r in FPN if r not in P and not os.environ.get("PLACE_DEBUG")]
 assert not _missing, _missing
 
 # nets that carry supply current: 0.8 mm (up to ~1 A) and 0.5 mm (<= 0.5 A) tracks on the 0.5 oz inner layers.
-# Battery / key lines carry little current but up to 100 V: the 0.8 mm class keeps them >= 0.5 mm from other tracks.
+# Battery / key lines carry little current; their clearance is HV_NETS below.
 POWER_NETS = ("+5V", "5V_DRV1", "5V_DRV2", "GND_DRV1", "GND_DRV2",
               "DRV1_BAT", "DRV2_BAT", "DISP_BAT", "DRV1_KEY", "DRV2_KEY", "DISP_KEY")
 MEDIUM_NETS = ("+3V3", "VBUS", "+5V_SENS")
+# battery-voltage nets (up to 60 V): >= 0.6 mm from any other copper on the outer layers (IPC-2221B B2, 51-100 V,
+# uncoated), so the board is safe before potting.  Inner layers keep the 0.15 mm rule (B1 needs 0.1 mm).
+HV_NETS = ("DRV1_BAT", "DRV2_BAT", "DISP_BAT", "DRV1_KEY", "DRV2_KEY", "DISP_KEY")
+CLR_HV = 0.6
+# board dimensions on User.1: (start, end, height, vertical)
+DIMENSIONS = [((W, H), (W, 0), 5, True), ((0, H), (4, H), 3, False), ((0, H), (W, H), 6, False),
+              ((0, H), (0, H - 4), -2.5, True)]
 # no supply-current track within this radius of the magnetometer (+3V3 branch to the sensors is allowed)
 # antenna: no copper on any layer from the board edge to the module's antenna block, 1.1 mm past each end of it
 # (the footprint's own keep-out covers the antenna block only: it left a GND strip along the edge and pour at its ends)
