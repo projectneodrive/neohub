@@ -20,6 +20,7 @@ FP = dict(
     WLP4="Package_BGA:WLP-4_0.83x0.83mm_P0.4mm",
     ESP="RF_Module:ESP32-S3-MINI-1",
     SOT23="Package_TO_SOT_SMD:SOT-23",
+    TSOT8="Package_TO_SOT_SMD:TSOT-23-8",
     LGA14="Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y",
     BMP581="neohub:BMP581",
     SW="Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
@@ -29,16 +30,15 @@ FP = dict(
     TB10="TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal",
     R0603HS="Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     SJ="neohub:SolderJumper_0603_HandSolder_Open",
-    HDR5="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
     MH="MountingHole:MountingHole_3.2mm_M3",
 )
 
 # value -> (LCSC, MPN)
 RLCSC = {"10k": "C25804", "22k": "C31850", "20k": "C4184", "15k": "C22809", "5k1": "C23186",
-         "4k7": "C23162", "2k2": "C4190", "1k": "C21190", "220R": "C22962", "100k": "C25803", "330k": "C23137"}
+         "4k7": "C23162", "2k2": "C4190", "1k": "C21190", "220R": "C22962", "120R": "C22787", "100k": "C25803", "330k": "C23137"}
 RMPN = {"10k": "0603WAF1002T5E", "22k": "0603WAF2202T5E", "20k": "0603WAF2002T5E", "15k": "0603WAF1502T5E",
         "5k1": "0603WAF5101T5E", "4k7": "0603WAF4701T5E", "2k2": "0603WAF2201T5E", "1k": "0603WAF1001T5E",
-        "220R": "0603WAF2200T5E", "100k": "0603WAF1003T5E", "330k": "0603WAF3303T5E"}
+        "220R": "0603WAF2200T5E", "120R": "0603WAF1200T5E", "100k": "0603WAF1003T5E", "330k": "0603WAF3303T5E"}
 CLCSC = {"100n": ("C14663", "CC0603KRX7R9BB104", "C"), "1u": ("C15849", "CL10A105KB8NNNC", "C"),
          "10u": ("C19702", "CL10A106KP8NNNC", "C"), "22u": ("C45783", "CL21A226MAQNNNE", "C0805"),
          "10n": ("C57112", "0603B103K500NT", "C"), "2u2": ("C23630", "CL10A225KO8NNNC", "C"), "100u": ("C15008", "CL31A107MQHNNNE", "C1206")}
@@ -46,7 +46,7 @@ CLCSC = {"100n": ("C14663", "CC0603KRX7R9BB104", "C"), "1u": ("C15849", "CL10A10
 PARTS = []   # list of dicts
 SHEETS = [
     ("Power", "power.kicad_sch", "Power: USB-C, diode-OR of the two driver 5V rails, 3.3V LDO, sensor 5V"),
-    ("MCU", "mcu.kicad_sch", "ESP32-S3-MINI-1, USB, buttons, LEDs, expansion header"),
+    ("MCU", "mcu.kicad_sch", "ESP32-S3-MINI-1, USB, buttons, LEDs, CAN bus"),
     ("Drivers", "drivers.kicad_sch", "Motor drivers L / R (10-wire cables) + display: 5V in, throttle out, brake out, battery sense, serial lines"),
     ("Inputs", "inputs.kicad_sch", "Protected inputs: PAS (3/4 wire), 2x brake, 2x analog (throttle / joystick / pot)"),
     ("Sensors", "sensors.kicad_sch", "IMU (LSM6DS3TR-C), barometer (BMP581) and magnetometer (MMC5603NJ) on I2C"),
@@ -183,9 +183,9 @@ group("ESP32-S3")
 GPIO = {0: "BOOT", 1: "AN1", 2: "AN2", 3: "V5_SENSE", 4: "DRV1_SENSE", 5: "DRV2_SENSE", 6: "VBUS_SENSE",
         7: "DRV1_BAT_SENSE", 8: "DRV2_BAT_SENSE", 9: "IMU_INT", 10: "LED_STAT", 11: "PAS_A", 12: "PAS_B",
         13: "BRK_L", 14: "BRK_R", 15: "I2C_SDA", 16: "I2C_SCL", 17: "DRV1_BRK_CMD", 18: "DRV2_BRK_CMD",
-        21: "EXP_IO", 26: None, 47: "DISP_S3_IO", 33: "DRV1_S1_IO", 34: "DRV1_S2_IO", 48: None, 35: "DRV1_S3_IO",
+        21: None, 26: "CAN_TX", 47: "DISP_S3_IO", 33: "DRV1_S1_IO", 34: "DRV1_S2_IO", 48: "CAN_RX", 35: "DRV1_S3_IO",
         36: "DRV1_S4_IO", 37: "DRV2_S1_IO", 38: "DRV2_S2_IO", 39: "DRV2_S3_IO", 40: "DRV2_S4_IO",
-        41: "DISP_S1_IO", 42: "DISP_S2_IO", 43: "U0TXD", 44: "U0RXD", 45: "THR1_PWM", 46: "THR2_PWM"}
+        41: "DISP_S1_IO", 42: "DISP_S2_IO", 43: None, 44: None, 45: "THR1_PWM", 46: "THR2_PWM"}
 # module pad of each GPIO (ESP32-S3-MINI-1): IO0..IO18 = 4..22, USB D-/D+ = 23/24, then the list below
 _PAD = {n: n + 4 for n in range(19)}
 _PAD.update({21: 25, 26: 26, 47: 27, 33: 28, 34: 29, 48: 30, 35: 31, 36: 32, 37: 33, 38: 34, 39: 35, 40: 36,
@@ -211,9 +211,22 @@ part("D", "Device:LED", "STATUS", FP["LED"], {"1": "GND", "2": "LED_STAT_A"}, "C
 R("R", "10k", "+3V3", "LED_PWR_A")
 part("D", "Device:LED", "POWER", FP["LED"], {"1": "GND", "2": "LED_PWR_A"}, "C2286", "KT-0603R")
 
-group("Expansion / UART0 header (not fitted)")
-part("J9", "Connector_Generic:Conn_01x05", "EXP", FP["HDR5"],
-     {"1": "+3V3", "2": "U0TXD", "3": "U0RXD", "4": "EXP_IO", "5": "GND"}, dnp=True)
+# CAN bus, not isolated (the board shares the battery negative anyway).  The TCAN3403 alone is the protection: its
+# bus pins take +-58 V DC (a CAN wire on a <= 13S / 54.6 V battery), +-30 V common mode, ISO 10605 +-8 kV contact /
+# +-15 kV air ESD and the ISO 7637 transients without external parts, plus TXD dominant time-out and thermal shutdown.
+# No bus TVS on purpose: any TVS that clamps below 58 V would conduct (and burn) on a battery short, the one fault
+# the transceiver survives by itself.  STB to GND = always in normal mode.  TXD has an internal pull-up: recessive
+# while the ESP32 boots.
+group("CAN bus (TWAI, IO26 TX / IO48 RX): TCAN3403 3.3 V transceiver, +-58 V bus fault, 120R termination by jumper")
+part("U8", "Interface_CAN_LIN:TJA1051T-3", "TCAN3403DDFRQ1", FP["TSOT8"],
+     {"1": "CAN_TX", "2": "GND", "3": "+3V3", "4": "CAN_RX", "5": "+3V3", "6": "CANL", "7": "CANH", "8": "GND"},
+     "C35926232", "TCAN3403DDFRQ1")
+C("C", "100n", "+3V3")   # VCC (pin 3)
+C("C", "100n", "+3V3")   # VIO (pin 5)
+JPOPEN("JP13", "CANH", "CAN_TERM")
+R("R", "120R", "CAN_TERM", "CANL")
+part("J12", "Connector:Screw_Terminal_01x03", "CAN", FP["TB3"], {"1": "CANH", "2": "CANL", "3": "GND"},
+     "C466971", "DB125-3.5-3P-GN-S")
 group("Mounting")
 for i in range(1, 5):
     part("H%d" % i, "Mechanical:MountingHole", "M3", FP["MH"], {}, )
@@ -407,7 +420,8 @@ LIBSPEC = {
                             "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"),
     "SolderJumper_2_Bridged": ("Jumper:SolderJumper_2_Bridged", "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder", "C21189",
                                "0603WAF0000T5E", "0R 0603 jumper on hand-solder pads: unsolder to disconnect"),
-    "Conn_01x05": ("Connector_Generic:Conn_01x05", "PinHeader_1x05_P2.54mm_Vertical", "", "", ""),
+    "TCAN3403DDFRQ1": ("Interface_CAN_LIN:TJA1051T-3", "TSOT-23-8", "C35926232", "TCAN3403DDFRQ1",
+                       "CAN FD transceiver, 3.3 V, I/O 1.7-3.6 V, +-58 V bus fault, ISO 10605 +-8 kV, TSOT-23-8"),
     "MountingHole": ("Mechanical:MountingHole", "MountingHole_3.2mm_M3", "", "", ""),
 }
 _SRC2NEW = {v[0]: k for k, v in LIBSPEC.items()}

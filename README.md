@@ -22,12 +22,14 @@ in firmware: there is no jumper matrix.
   driver's battery voltage, and has 4 serial/aux lines per driver and 3 for the display. The ESP32 can sniff the
   display ↔ driver UART, or stand in between and talk to the display and to both drivers. See
   [Driver and display connections](#driver-and-display-connections).
+- CAN bus: non-isolated TCAN3403 transceiver (CAN FD capable) on its own 3-pin terminal. It survives a bus wire
+  shorted to the battery (±58 V), and the 120 Ω termination is enabled by a solder jumper. See [CAN bus](#can-bus).
 - Sensors: LSM6DS3TR-C 6-axis IMU, BMP581 barometer, MMC5603NJ 3-axis magnetometer.
 - MCU: ESP32-S3-MINI-1-N8, programmed from the Arduino IDE over USB-C (built-in USB Serial/JTAG). The S3 replaces
   the C6 of `main` because it has enough GPIOs: 35 are used here, plus USB.
-- Assembly: every part has an LCSC number, for JLCPCB assembly. About $13 per assembled board at 100 pieces, see
+- Assembly: every part has an LCSC number, for JLCPCB assembly. About $14 per assembled board at 100 pieces, see
   [Cost](#cost).
-- Board size: 70 × 75 mm on `dual-driver` and `splitter`, 110 × 54 mm on `main`.
+- Board size: 70 × 80 mm.
 
 Status: v0.1, schematic and 4-layer layout done, not built yet. ERC and DRC: 0 errors, 0 warnings, 0 unconnected,
 schematic parity clean, no check set to ignore.
@@ -37,9 +39,9 @@ schematic parity clean, no check set to ignore.
 | Path | Content |
 |---|---|
 | `neohub.kicad_pro` / `.kicad_sch` | KiCad 10 project. The root sheet holds the block diagram, design notes and pin map. |
-| `neohub.kicad_pcb` | 70 × 75 mm, 4-layer board (see [PCB layout](#pcb-layout)) |
+| `neohub.kicad_pcb` | 70 × 80 mm, 4-layer board (see [PCB layout](#pcb-layout)) |
 | `power.kicad_sch` | USB-C, the 5V diode-OR of the drivers and USB, the 3.3V LDO, the fused sensor 5V and supply monitoring |
-| `mcu.kicad_sch` | ESP32-S3-MINI-1, RESET/BOOT buttons, LEDs, UART/expansion header (not fitted), mounting holes |
+| `mcu.kicad_sch` | ESP32-S3-MINI-1, RESET/BOOT buttons, LEDs, CAN transceiver, mounting holes |
 | `drivers.kicad_sch` | The two 10-pin driver terminals and the 6-pin display terminal: throttle out (PWM → 2nd-order RC → x1.5 op-amp), brake out, battery sense, 11 level-shifted S lines, display power jumpers |
 | `inputs.kicad_sch` | Protected inputs: PAS A/B, brake L/R, analog 1/2 |
 | `sensors.kicad_sch` | IMU + barometer + magnetometer on I2C |
@@ -77,7 +79,7 @@ board can go in a case filled with potting resin.
 | J4 / J5 | THROTTLE_A / _B | 5V, GND, SIG | Hall throttle, joystick X / Y or potentiometer, 0–5 V |
 | J6 / J7 | BRAKE_L / _R | 5V, GND, SIG | Brake switch to GND or 3-wire hall brake sensor. Read by the ESP32; the firmware decides which driver(s) each lever brakes. |
 | J8 | USB-C (vertical) | – | Programming, debug and 5V from a charger or PC. Plugged from above, lid open. |
-| J9 | EXP (not fitted) | 3V3, U0TXD, U0RXD, IO21, GND | 2.54 mm header |
+| J12 | CAN | CANH, CANL, GND | CAN bus, not isolated. Left edge, below the antenna. 120 Ω termination: bridge JP13. |
 
 The 5V on the accessory terminals is **+5V_SENS**: a 1.1 A PTC plus TVS after the diode-OR. It provides
 **≥ 500 mA** for the PAS, brakes and throttles. A shorted accessory cable trips the PTC without resetting the ESP32.
@@ -179,7 +181,7 @@ The display therefore only works while the firmware runs.
   fit the diode with the other lever's cathode pin lifted (pin 1 = lever L, pin 2 = lever R).
 
 The ESP32-S3 has 3 hardware UARTs, and the GPIO matrix can put any of them on any S line. A third bus (two drivers +
-display = 3 RX/TX pairs) uses UART0 remapped away from the EXP header. At 1200 baud a software UART or the RMT
+display = 3 RX/TX pairs) uses UART0, moved to S lines by the GPIO matrix like the others. At 1200 baud a software UART or the RMT
 peripheral also works.
 
 ### Display power jumpers JP9–JP12
@@ -203,6 +205,44 @@ BAT and KEY carry **battery voltage** (36–60 V) on 0.8 mm inner tracks. They o
 - **Potting:** the BAT / KEY tracks and the 0R jumpers are only rated for 60 V once the board is potted or
   conformal-coated.
 
+## CAN bus
+
+```
+ IO26 (TWAI TX) ── TXD ┐                 ┌ CANH ──┬───────────── J12 pin 1 CANH
+ IO48 (TWAI RX) ── RXD ┤  TCAN3403-Q1    │        JP13 (open) + 120R
+ +3V3 ─ VCC, VIO ──────┤  TSOT-23-8      │        │
+ GND ── STB (normal) ──┘                 └ CANL ──┴───────────── J12 pin 2 CANL
+                                                    GND ──────── J12 pin 3 GND
+```
+
+- **Not isolated.** The board's GND is the battery negative already: it comes in through the driver cables.
+  Isolation would add about $2 and need a bigger board for no gain here.
+- **The transceiver is the protection.** Robustness check against TI's datasheet (TCAN3403-Q1, SLLSFQ6A):
+
+  | Threat | What handles it |
+  |---|---|
+  | CANH or CANL shorted to battery + (up to 13S, 54.6 V full) or to GND | Bus pins rated ±58 V DC, indefinitely |
+  | Ground offset between nodes, motor noise | ±30 V receiver common-mode range |
+  | ESD on the wires | ISO 10605 ±8 kV contact / ±15 kV air, on the bus pins with no external parts |
+  | Harness transients | ISO 7637-2 pulses 1, 2a, 3a, 3b (−100 / +75 / −150 / +100 V) |
+  | Firmware stuck with TXD low | TXD dominant time-out releases the bus |
+  | Bus shorted while transmitting | Current-limited driver (±115 mA) plus thermal shutdown |
+  | 3.3 V brown-out | Undervoltage lock-out: the bus goes recessive |
+  | ESP32 in reset or booting | TXD has an internal pull-up: recessive |
+
+- **No bus TVS, on purpose.** A CAN TVS (for example PESD2CAN, 24 V) conducts at about 27 V. A battery short
+  would then burn the TVS and keep the bus shorted, which is the one fault the transceiver survives by itself. A TVS
+  rated above the battery voltage clamps above the transceiver's 58 V, so it adds nothing.
+- **14S packs (58.8 V full) are above the 58 V rating.** On those, keep CAN wires away from BAT+ and do not
+  hot-plug the CAN connector.
+- **Termination:** JP13 is open. Bridge it (solder blob or 0603 0R) only when this board is at one end of the bus.
+- **Wiring:** use a twisted pair for CANH / CANL, and run the GND wire with it.
+- **Supply:** VCC and VIO come from +3V3. The transceiver is always in normal mode (STB to GND): 7 mA recessive,
+  up to 60 mA while it drives a dominant bit.
+- **Firmware:** ESP32 TWAI driver, TX = IO26, RX = IO48, classic CAN up to 1 Mbit/s. The transceiver also handles
+  CAN FD timing, but the ESP32-S3's controller does not do FD. IO26 is free only on the N8 module (no PSRAM): an R2
+  / R8 module uses it for PSRAM.
+
 ## Power
 
 ```
@@ -225,14 +265,14 @@ USB VBUS    ──SS34──┘          │
 
 ## PCB layout
 
-70 × 75 mm, 4 layers. Every part is on the top side: JLC assembles one side only.
+70 × 80 mm, 4 layers. Every part is on the top side: JLC assembles one side only.
 
 | Layer | Use |
 |---|---|
 | F.Cu | Components, short orthogonal fanout stubs (pad → via), **GND pour** |
 | In1.Cu | Signals and supplies, **horizontal (X) tracks only** |
 | In2.Cu | Signals and supplies, **vertical (Y) tracks only** |
-| B.Cu | **GND pour**; the silkscreen carries the pin names, notes, the Project Neodrive logo and the open hardware logo |
+| B.Cu | **GND pour**; the silkscreen carries the pin names, notes, the repository URL, the Project Neodrive logo and the open hardware logo |
 
 ```
  H1  [J4 THR A][J5 THR B][J6 BRK L][J7 BRK R]          H2      top edge
@@ -243,19 +283,24 @@ USB VBUS    ──SS34──┘          │
  │  S3  │        JP8   op-amp, PAS     driver R S   │ J2 DRV_R
  └──────┘                              cells, brake │ (pin 1 BAT at the bottom,
   IMU baro mag                         out, BAT     │  pin 10 S4 at the top)
-  LEDs, EXP     driver L S cells, brake out, BAT    ┘
+  LEDs, CAN     driver L S cells, brake out, BAT    ┘
  H3  [J1 DRV_L  BAT … S4             ][J3 PAS]        H4      bottom edge
 ```
 
 - **Compact placement.**
   - The terminals sit edge to edge. Top edge: J4–J7, centres at x = 18.75, 30.75, 42.75 and 54.75 mm (12 mm
     pitch). Bottom edge: J1 DRV_L (pins at x = 9.75–41.25 mm, pin 1 on the left) and J3 PAS. Right edge: J11 DISPLAY
-    (pins at y = 10.5–28 mm) and J2 DRV_R (pins at y = 33.5–65 mm).
+    (pins at y = 10.5–28 mm) and J2 DRV_R (pins at y = 38.5–70 mm). Left edge: J12 CAN (pins at y = 61–68 mm),
+    below the antenna.
   - Each driver and display pin has its protection and level shifter in line with it: TVS at the pin, then the
     pull-up, the 2N7002 and the ESP32-side pull-up.
   - ESP32-S3 module on the left edge, antenna towards the edge. No copper or via on any layer from the board edge
     to the module's antenna block (x = 0–5.8 mm), extended 1.1 mm past each end of the antenna (y = 20.2–37.8 mm):
-    no GND pour beside or under the antenna.
+    no GND pour beside or under the antenna. The DRC rule area covers exactly that rectangle, so the GND pours stop
+    at its edge. The router keeps tracks and vias another 0.1 mm away. Inner-layer copper is ≥ 0.45 mm from the
+    antenna block. Espressif's preferred placement has the antenna overhanging the board edge; this board uses the
+    other option they allow, antenna on the edge with a keep-out. Keep metal (screws, cables, glands) away from
+    that end of the case too.
   - USB-C (vertical) just right of the module, away from every terminal, so no cable lies over it.
   - IMU, barometer and magnetometer just below the module.
 - **Strict XY routing.**
@@ -274,21 +319,22 @@ USB VBUS    ──SS34──┘          │
 
 ### Case, glands and cable routing
 
-The 70 × 75 mm board fits a generic IP65 ABS box of the **120 × 120 mm class** (at least about 100 × 115 mm inside,
-75 mm deep for potting). It needs **8 M12 cable glands** plus the vent, and 10 cm Higo / Julet extension stubs.
+The 70 × 80 mm board fits a generic IP65 ABS box of the **120 × 120 mm class** (at least about 100 × 115 mm inside,
+75 mm deep for potting). It needs **9 M12 cable glands** plus the vent, and 10 cm Higo / Julet extension stubs.
 
 - **Glands do not sit in front of their terminal.** The terminals are 12 mm apart and an M12 gland nut needs about
   18–20 mm. Spread the glands along the wall at 20 mm pitch and let the wires fan in to the terminals:
   - top wall: 4 glands for J4–J7 (throttles and brakes);
   - bottom wall: 2 glands for J1 DRV_L and J3 PAS;
-  - right wall: 2 glands for J11 DISPLAY and J2 DRV_R.
-- **Leave 15–20 mm** between each terminal edge and its wall, for the gland nut and the wire bend. The left wall has no
-  gland: put the vent there.
+  - right wall: 2 glands for J11 DISPLAY and J2 DRV_R;
+  - left wall: 1 gland for J12 CAN.
+- **Leave 15–20 mm** between each terminal edge and its wall, for the gland nut and the wire bend. The left wall has only
+  the CAN gland: put the vent there too.
 - A 10-wire main cable is about 7–8 mm thick: use an M12 gland rated for 4–8 mm (or M16 if the cable is thicker).
 - **USB-C** is in front of the ESP32, on the left half where no cable lies. Open the lid to program.
-- **Mounting:** 4 × M3 holes at (4, 4), (66, 4), (4, 71) and (66, 71) mm, a 62 × 67 mm pattern. These positions
+- **Mounting:** 4 × M3 holes at (4, 4), (66, 4), (4, 76) and (66, 76) mm, a 62 × 72 mm pattern. These positions
   are provisional: move them to match the bosses of the actual box, or use stick-on standoffs.
-- **Breather vent (9th hole).** It changes nothing on the PCB, so it needs no position on the board.
+- **Breather vent (10th hole).** It changes nothing on the PCB, so it needs no position on the board.
   - Fit an M12 ePTFE vent in any wall, facing sideways or down, away from direct spray (for example the left wall).
   - Without it, a sealed box turns the barometer into a thermometer: 10 °C ≈ 34 hPa ≈ 280 m of fake altitude.
   - If the box is potted, do not cover the BMP581: mask it before pouring.
@@ -311,14 +357,14 @@ This is the input-protection cell of the VELION mainboard, adapted to 5V accesso
 | GPIO | Function | GPIO | Function |
 |---|---|---|---|
 | IO0 | BOOT button (strapping, pulled up) | IO19 / IO20 | USB D- / D+ |
-| IO1 | AN1 (throttle A / joystick X) | IO21 | EXP header |
+| IO1 | AN1 (throttle A / joystick X) | IO26 / IO48 | CAN TX / RX (TWAI) |
 | IO2 | AN2 (throttle B / joystick Y) | IO33 … IO36 | Driver L S1 … S4 |
 | IO3 | V5_SENSE | IO37 … IO40 | Driver R S1 … S4 |
 | IO4 / IO5 | DRV1_SENSE / DRV2_SENSE (driver 5V) | IO41 / IO42 / IO47 | Display S1 / S2 / S3 |
-| IO6 | VBUS_SENSE | IO43 / IO44 | UART0 TX / RX (EXP header) |
+| IO6 | VBUS_SENSE | IO21, IO43, IO44 | Not connected |
 | IO7 / IO8 | Battery voltage driver L / R | IO45 / IO46 | THROTTLE_L / THROTTLE_R PWM (strapping, 10k pull-down) |
 | IO9 | IMU INT1 | IO17 / IO18 | Brake out L / R (2N7002) |
-| IO10 | Status LED | IO26, IO48 | Not connected |
+| IO10 | Status LED | | |
 | IO11 / IO12 | PAS_A / PAS_B | | |
 | IO13 / IO14 | BRAKE lever L / R | | |
 | IO15 / IO16 | I2C SDA / SCL | | |
@@ -342,7 +388,7 @@ cables and the frame still disturb it: calibrate it on the bike, and treat headi
 ## Manufacturing (JLCPCB)
 
 - Every part has an `LCSC` field. `exports/fabrication/neohub_bom_jlc.csv` is ready to upload.
-- 14 parts are JLC *extended* parts, which cost a loading fee per order. The rest are basic parts (the 2N7002
+- 15 parts are JLC *extended* parts, which cost a loading fee per order. The rest are basic parts (the 2N7002
   level shifters and all resistors included).
 - The screw terminals are through-hole, so they need JLC's THT assembly option or hand soldering.
 - The ESP32-S3-MINI-1-N8 (C2913206) is the most expensive part (~$4.70) and the one with the lowest stock: check it
@@ -359,9 +405,9 @@ Per board, in USD, December 2026. € is about 10–15 % lower.
 
 - **Parts:** live JLC prices and stock (parts API), at the price break each order size reaches. Each line includes
   JLC's minimum placement quantity and attrition. The two not-fitted BAT54A are excluded.
-- **Assembly:** JLC Economic PCBA: $8.18 setup, $1.53 stencil, $3.07 per extended part (14), $3.50 through-hole
-  labour per order; $0.0017 per SMD joint (495) and $0.0173 per through-hole joint (46: terminals and USB-C).
-- **PCB and shipping:** estimates for a 4-layer 70 × 75 mm board, 1.6 mm, HASL, and JLC shipping to Europe. Get
+- **Assembly:** JLC Economic PCBA: $8.18 setup, $1.53 stencil, $3.07 per extended part (15), $3.50 through-hole
+  labour per order; $0.0017 per SMD joint (509) and $0.0173 per through-hole joint (49: terminals and USB-C).
+- **PCB and shipping:** estimates for a 4-layer 70 × 80 mm board, 1.6 mm, HASL, and JLC shipping to Europe. Get
   the exact figures from JLC's instant quote before ordering.
 
 ### Assembled board, delivered
@@ -370,30 +416,31 @@ Per board, in USD, December 2026. € is about 10–15 % lower.
 |---|---:|---:|---:|---:|---:|---:|
 | ESP32-S3-MINI-1-N8 | 4.69 | 4.13 | 4.13 | 3.84 | 3.32 | 3.19 |
 | Sensors: IMU, barometer, magnetometer | 3.92 | 3.42 | 3.39 | 2.97 | 2.52 | 2.27 |
-| 8 screw terminals (2× 10-pin, 6-pin, 4-pin, 4× 3-pin) | 2.12 | 1.85 | 1.85 | 1.60 | 1.54 | 1.11 |
+| CAN transceiver TCAN3403 | 1.16 | 1.03 | 1.03 | 0.90 | 0.81 | 0.75 |
+| 9 screw terminals (2× 10-pin, 6-pin, 4-pin, 5× 3-pin) | 2.12 | 1.85 | 1.85 | 1.60 | 1.54 | 1.11 |
 | Protection: 24 TVS, 3 PTC, SS34 diode-OR, clamps, USB ESD | 0.98 | 0.89 | 0.84 | 0.69 | 0.62 | 0.44 |
 | 13× 2N7002 (level shifters, brake out) | 0.22 | 0.21 | 0.20 | 0.15 | 0.15 | 0.11 |
 | LDO, op-amp, vertical USB-C, buttons, LEDs | 0.65 | 0.61 | 0.59 | 0.47 | 0.46 | 0.33 |
-| Resistors, capacitors, 0R jumpers | 1.02 | 0.89 | 0.84 | 0.66 | 0.64 | 0.48 |
-| **Parts** | **13.60** | **12.00** | **11.84** | **10.38** | **9.26** | **7.93** |
-| JLC assembly fees, $56 per order | 11.24 | 5.62 | 2.81 | 1.12 | 0.56 | 0.06 |
-| Solder joints | 1.64 | 1.64 | 1.64 | 1.64 | 1.64 | 1.64 |
+| Resistors, capacitors, 0R jumpers | 1.04 | 0.91 | 0.85 | 0.68 | 0.66 | 0.49 |
+| **Parts** | **14.78** | **13.04** | **12.88** | **11.29** | **10.08** | **8.69** |
+| JLC assembly fees, $59 per order | 11.85 | 5.93 | 2.96 | 1.19 | 0.59 | 0.06 |
+| Solder joints | 1.71 | 1.71 | 1.71 | 1.71 | 1.71 | 1.71 |
 | Bare 4-layer PCB (estimate) | 3.00 | 2.00 | 1.50 | 1.10 | 0.90 | 0.60 |
 | Shipping to Europe (estimate) | 4.00 | 2.20 | 1.25 | 0.70 | 0.55 | 0.30 |
-| **Assembled board, delivered** | **33.48** | **23.46** | **19.04** | **14.94** | **12.91** | **10.52** |
-| Order total | 167 | 235 | 381 | 747 | 1 291 | 10 523 |
+| **Assembled board, delivered** | **35.34** | **24.88** | **20.31** | **15.99** | **13.83** | **11.36** |
+| Order total | 177 | 249 | 406 | 799 | 1 383 | 11 359 |
 
 ### Enclosure kit (estimate, AliExpress, ±30 %)
 
 | Item | 5 pcs | 10 pcs | 20 pcs | 50 pcs | 100 pcs | 1000 pcs |
 |---|---:|---:|---:|---:|---:|---:|
 | IP65 ABS box, 120 × 120 mm class | 5.00 | 4.50 | 4.00 | 3.50 | 3.00 | 2.20 |
-| 8 M12 cable glands + M12 ePTFE vent | 1.80 | 1.70 | 1.60 | 1.40 | 1.20 | 0.90 |
+| 9 M12 cable glands + M12 ePTFE vent | 1.95 | 1.85 | 1.75 | 1.55 | 1.33 | 1.00 |
 | 5 Higo / Julet pigtails: 2 throttles, 2 brakes, PAS | 8.00 | 7.50 | 7.00 | 6.25 | 5.50 | 4.50 |
 | Screws, wire ferrules, heat-shrink | 0.30 | 0.30 | 0.30 | 0.25 | 0.20 | 0.15 |
 | AliExpress shipping | 0.60 | 0.40 | 0.40 | 0.50 | 1.00 | 0.80 |
-| **Kit** | **15.70** | **14.40** | **13.30** | **11.90** | **10.90** | **8.55** |
-| **Board + kit, per unit** | **49.18** | **37.86** | **32.34** | **26.84** | **23.81** | **19.07** |
+| **Kit** | **15.85** | **14.55** | **13.45** | **12.05** | **11.03** | **8.65** |
+| **Board + kit, per unit** | **51.19** | **39.43** | **33.76** | **28.04** | **24.86** | **20.01** |
 
 The two driver cables and the display cable usually come with the drivers and the display: they go straight
 through their glands to the terminals, so the kit has no pigtail for them.
@@ -407,7 +454,8 @@ through their glands to the terminals, so the kit has no pigtail for them.
 - **Stock limits at 1000 boards.**
   - The 10-pin terminal (C5184956) has only 791 in stock, enough for 395 boards. For more, ask JLC to pre-order it
     or pick another 3.5 mm 10-pin terminal.
-  - The vertical USB-C (C2689964, 1 486 in stock) is just enough.
+  - The vertical USB-C (C2689964, 1 486 in stock) and the CAN transceiver (C35926232, 1 279 in stock) are just
+    enough.
   - The ESP32-S3 (17 571) and the sensors (≥ 17 900) are fine. Check all of them the day you order.
 - **Cheaper first batches:** leave the IMU, barometer and magnetometer unfitted (DNP). That saves $2.3–3.9 per board
   plus $9.21 per order (3 fewer extended parts).

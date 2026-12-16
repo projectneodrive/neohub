@@ -9,7 +9,7 @@
 		(date "2026-12-15")
 		(rev "0.1")
 		(company "e-bike hub: rider controls, display, two motor drivers")
-		(comment 1 "ESP32-S3-MINI-1, USB, buttons, LEDs, expansion header")
+		(comment 1 "ESP32-S3-MINI-1, USB, buttons, LEDs, CAN bus")
 	)
 	(lib_symbols
 		(symbol "neohub:C"
@@ -158,7 +158,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "neohub:Conn_01x05"
+		(symbol "neohub:DB125-3.5-3P"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -169,7 +169,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 0 7.62 0)
+				(at 0 5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -178,8 +178,8 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x05"
-				(at 0 -7.62 0)
+			(property "Value" "DB125-3.5-3P"
+				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -188,7 +188,7 @@
 					)
 				)
 			)
-			(property "Footprint" "neohub:PinHeader_1x05_P2.54mm_Vertical"
+			(property "Footprint" "neohub:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -199,7 +199,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2404011707_DORABO-DB125-3-5-3P-GN-S_C466971.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -210,7 +210,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Screw terminal 3 pin, 3.5mm pitch, horizontal wire entry"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -221,7 +221,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "connector"
+			(property "ki_keywords" "screw terminal"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -232,10 +232,28 @@
 					)
 				)
 			)
-			(symbol "Conn_01x05_1_1"
+			(property "LCSC" "C466971"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "MPN" "DB125-3.5-3P-GN-S"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "DB125-3.5-3P_1_1"
 				(rectangle
-					(start -1.27 6.35)
-					(end 1.27 -6.35)
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -244,9 +262,11 @@
 						(type background)
 					)
 				)
-				(rectangle
-					(start -1.27 5.207)
-					(end 0 4.953)
+				(polyline
+					(pts
+						(xy -0.5334 2.8702)
+						(xy 0.3302 2.032)
+					)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -255,9 +275,11 @@
 						(type none)
 					)
 				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
+				(polyline
+					(pts
+						(xy -0.5334 0.3302)
+						(xy 0.3302 -0.508)
+					)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -266,9 +288,11 @@
 						(type none)
 					)
 				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
+				(polyline
+					(pts
+						(xy -0.5334 -2.2098)
+						(xy 0.3302 -3.048)
+					)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -277,9 +301,11 @@
 						(type none)
 					)
 				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
+				(polyline
+					(pts
+						(xy -0.3556 3.048)
+						(xy 0.508 2.2098)
+					)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -288,9 +314,57 @@
 						(type none)
 					)
 				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
+				(polyline
+					(pts
+						(xy -0.3556 0.508)
+						(xy 0.508 -0.3302)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.3556 -2.032)
+						(xy 0.508 -2.8702)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 2.54)
+					(radius 0.635)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.635)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -2.54)
+					(radius 0.635)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -300,7 +374,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 5.08 0)
+					(at -5.08 2.54 0)
 					(length 3.81)
 					(name "Pin_1"
 						(effects
@@ -318,7 +392,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 2.54 0)
+					(at -5.08 0 0)
 					(length 3.81)
 					(name "Pin_2"
 						(effects
@@ -336,7 +410,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
+					(at -5.08 -2.54 0)
 					(length 3.81)
 					(name "Pin_3"
 						(effects
@@ -346,42 +420,6 @@
 						)
 					)
 					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2130,6 +2168,430 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "neohub:SolderJumper_2_Open"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SolderJumper_2_Open"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "solder jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Open_0_1"
+				(polyline
+					(pts
+						(xy -0.254 1.016)
+						(xy -0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.254 -1.016)
+					(mid -1.2656 0)
+					(end -0.254 1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start 0.254 1.016)
+					(mid 1.2656 0)
+					(end 0.254 -1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 1.016)
+						(xy 0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Open_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "neohub:TCAN3403DDFRQ1"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -10.16 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "TCAN3403DDFRQ1"
+				(at 1.27 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "neohub:TSOT-23-8"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com.cn/cn/lit/ds/symlink/tcan3403-q1.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "CAN FD transceiver, 3.3 V, I/O 1.7-3.6 V, +-58 V bus fault, ISO 10605 +-8 kV, TSOT-23-8"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "High-Speed CAN Transceiver"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C35926232"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "MPN" "TCAN3403DDFRQ1"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TCAN3403DDFRQ1_0_1"
+				(rectangle
+					(start -10.16 7.62)
+					(end 10.16 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TCAN3403DDFRQ1_1_1"
+				(pin input line
+					(at -12.7 5.08 0)
+					(length 2.54)
+					(name "TXD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 10.16 270)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -12.7 2.54 0)
+					(length 2.54)
+					(name "RXD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "VIO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name "CANL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "CANH"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -5.08 0)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "neohub:TS-1187A"
 			(pin_numbers
 				(hide yes)
@@ -2636,9 +3098,9 @@
 		)
 		(uuid "319d8d08-8a79-523e-b300-ff0f86317533")
 	)
-	(text "UART0 / EXP (not fitted)"
+	(text "CAN BUS  (not isolated: shares the battery negative)"
 		(exclude_from_sim no)
-		(at 139.7 138.43 0)
+		(at 187.96 22.86 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2646,7 +3108,18 @@
 			)
 			(justify left top)
 		)
-		(uuid "83d22abc-a546-5a47-bd51-4384a1b15996")
+		(uuid "9d4abe68-4a80-5d2b-986e-7d35b6f5254a")
+	)
+	(text "TCAN3403-Q1 alone is the protection (no external parts needed):\n  bus pins +-58 V DC: survives CANH / CANL shorted to a <= 13S (54.6 V) battery,\n  +-30 V common mode, ISO 10605 ESD +-8 kV contact / +-15 kV air, ISO 7637 pulses,\n  TXD dominant time-out, thermal shutdown, undervoltage lock-out.\nNo bus TVS on purpose: a TVS clamping below 58 V would burn on a battery short.\n14S (58.8 V full) is above the 58 V rating: keep CAN wires away from BAT+ there.\nJP13 (open): bridge to fit the 120R termination, only at the two ends of the bus.\nSTB tied low = always in normal mode.  TXD internal pull-up = recessive during boot.\nFirmware: TWAI driver, TX = IO26, RX = IO48.  VCC and VIO from +3V3 (60 mA dominant)."
+		(exclude_from_sim no)
+		(at 187.96 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "18e8aac2-238e-5fe9-9271-ed0643c658da")
 	)
 	(text "MOUNTING"
 		(exclude_from_sim no)
@@ -2690,13 +3163,35 @@
 		(color 0 0 0 0)
 		(uuid "146da05a-1a21-58a3-95c0-ddfb6e1c8cd4")
 	)
-	(no_connect
-		(at 162.56 81.28)
-		(uuid "c2806846-5dea-5886-914f-5d56d419bb49")
+	(junction
+		(at 228.6 35.56)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e4846c16-7e46-50c8-98d3-91b5b913b450")
+	)
+	(junction
+		(at 254 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ede624f8-3de4-5403-b4c3-e15612d68f7f")
+	)
+	(junction
+		(at 254 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "00d3937a-af39-52e2-a805-19240bc895cf")
 	)
 	(no_connect
-		(at 162.56 116.84)
-		(uuid "ffff2bdd-14a3-50aa-8ad8-4749ed5c3e54")
+		(at 162.56 78.74)
+		(uuid "c48ebb91-74d2-5e0a-861e-518082cbefc6")
+	)
+	(no_connect
+		(at 162.56 66.04)
+		(uuid "b425f770-1831-5cac-bff0-39a60ee892c0")
+	)
+	(no_connect
+		(at 162.56 68.58)
+		(uuid "f96ebc84-109b-5f5c-86d5-17bc233566b0")
 	)
 	(wire
 		(pts
@@ -2909,14 +3404,14 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 78.74)
-			(xy 170.18 78.74)
+			(xy 162.56 81.28)
+			(xy 170.18 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9576d35b-2925-5fa7-989f-7a989530ddd3")
+		(uuid "907bd964-7c2c-56bf-a414-60b2ecfd1cf9")
 	)
 	(wire
 		(pts
@@ -2950,6 +3445,17 @@
 			(type default)
 		)
 		(uuid "81a04708-1a15-5a1b-89c7-fa3aa5b877ac")
+	)
+	(wire
+		(pts
+			(xy 162.56 116.84)
+			(xy 170.18 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7a5d07a-9276-5ad5-b7f6-bf0da6b583b8")
 	)
 	(wire
 		(pts
@@ -3038,28 +3544,6 @@
 			(type default)
 		)
 		(uuid "6727c048-c3a6-504f-b872-422e1be73152")
-	)
-	(wire
-		(pts
-			(xy 162.56 66.04)
-			(xy 170.18 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a8cd3fa7-9a14-59ae-b383-288dd550412a")
-	)
-	(wire
-		(pts
-			(xy 162.56 68.58)
-			(xy 170.18 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "35882f37-4d9e-5a45-ac74-753bc738caeb")
 	)
 	(wire
 		(pts
@@ -3228,58 +3712,212 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 154.94)
-			(xy 162.56 154.94)
+			(xy 193.04 48.26)
+			(xy 215.9 48.26)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "78cd084f-1fbc-5cf9-96e9-eb19ef71114b")
+		(uuid "8cfdb23b-0cb4-5153-818c-47ed17ff75b0")
 	)
 	(wire
 		(pts
-			(xy 149.86 157.48)
-			(xy 162.56 157.48)
+			(xy 193.04 50.8)
+			(xy 215.9 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a9cae259-4b89-51fa-ba49-a3f7a5d59e50")
+		(uuid "d58307b4-e7cd-5fda-8632-9484436b37d1")
 	)
 	(wire
 		(pts
-			(xy 149.86 160.02)
-			(xy 162.56 160.02)
+			(xy 200.66 55.88)
+			(xy 215.9 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fc3012e3-ee50-5975-80f6-eb53aff5eb63")
+		(uuid "a13c8112-3019-5f1f-a8cd-791f2048caa1")
 	)
 	(wire
 		(pts
-			(xy 149.86 162.56)
-			(xy 162.56 162.56)
+			(xy 213.36 58.42)
+			(xy 215.9 58.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4c84eec4-6392-5c92-9cfd-f24a3be64384")
+		(uuid "cfd6503c-1df0-5521-b7c4-88f80daa9487")
 	)
 	(wire
 		(pts
-			(xy 157.48 165.1)
-			(xy 162.56 165.1)
+			(xy 213.36 58.42)
+			(xy 213.36 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "55515a6e-6f0c-5a69-974d-8090a79dfe03")
+		(uuid "d0767b8d-4888-5349-ab00-dfe7d17ab7b4")
+	)
+	(wire
+		(pts
+			(xy 228.6 35.56)
+			(xy 228.6 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72310498-2556-586a-b1a3-102ceed1647b")
+	)
+	(wire
+		(pts
+			(xy 228.6 35.56)
+			(xy 236.22 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "32e8925d-75bc-5ae1-b34b-39cfbded9b4a")
+	)
+	(wire
+		(pts
+			(xy 228.6 63.5)
+			(xy 228.6 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03198ea4-80b4-5a86-8d98-c3f4e427063b")
+	)
+	(wire
+		(pts
+			(xy 241.3 50.8)
+			(xy 254 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8dc21ce3-0d80-5b64-8eef-7e4ecaf97da0")
+	)
+	(wire
+		(pts
+			(xy 254 50.8)
+			(xy 271.78 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9dd8afc2-353a-587a-8847-ce73d77a2aae")
+	)
+	(wire
+		(pts
+			(xy 254 68.58)
+			(xy 254 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca5edfd5-efe7-5366-986b-95c794bd14be")
+	)
+	(wire
+		(pts
+			(xy 241.3 55.88)
+			(xy 246.38 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f55fede3-0b4a-5bf9-9e54-251634962563")
+	)
+	(wire
+		(pts
+			(xy 246.38 55.88)
+			(xy 246.38 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "45ca9eb2-8946-5768-9821-d775c188c075")
+	)
+	(wire
+		(pts
+			(xy 246.38 71.12)
+			(xy 254 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f41671b7-2d23-50d4-9863-d2a381677a73")
+	)
+	(wire
+		(pts
+			(xy 254 71.12)
+			(xy 264.16 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a25d7f2-e97b-5f73-b07e-ab709fd232be")
+	)
+	(wire
+		(pts
+			(xy 264.16 53.34)
+			(xy 264.16 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d62eb84e-6fbb-59b7-b92f-2141e3a260a9")
+	)
+	(wire
+		(pts
+			(xy 264.16 53.34)
+			(xy 271.78 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1cda266-b95d-5672-9560-155d18a4e5da")
+	)
+	(wire
+		(pts
+			(xy 269.24 55.88)
+			(xy 271.78 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86213536-6f71-5e57-8e22-70686fbee912")
+	)
+	(wire
+		(pts
+			(xy 269.24 55.88)
+			(xy 269.24 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c667084-6e16-5a3b-81d0-5ba274551c94")
 	)
 	(label "BOOT"
 		(at 124.46 71.12 180)
@@ -3488,15 +4126,15 @@
 		)
 		(uuid "491471ab-1678-5409-8d9b-ff5844318bec")
 	)
-	(label "EXP_IO"
-		(at 170.18 78.74 0)
+	(label "CAN_TX"
+		(at 170.18 81.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "37d56df9-c103-5e64-81a5-a37e62b4dc33")
+		(uuid "857e013a-624a-5cb4-8fe3-06007e5c4bb6")
 	)
 	(hierarchical_label "DISP_S3_IO"
 		(shape bidirectional)
@@ -3530,6 +4168,16 @@
 			(justify left)
 		)
 		(uuid "24def989-2afb-51c0-84ff-3e697563d080")
+	)
+	(label "CAN_RX"
+		(at 170.18 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "378c0f2a-8159-5533-8b9a-a201832ffde8")
 	)
 	(hierarchical_label "DRV1_S3_IO"
 		(shape bidirectional)
@@ -3619,26 +4267,6 @@
 		)
 		(uuid "9d65deb6-890d-5118-ad19-d5abba86844a")
 	)
-	(label "U0TXD"
-		(at 170.18 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "38655067-af5c-521a-a937-f0c5e1f6dd78")
-	)
-	(label "U0RXD"
-		(at 170.18 68.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "48f4d3f8-4168-5380-950e-4d8ffd2655fa")
-	)
 	(hierarchical_label "THR1_PWM"
 		(shape bidirectional)
 		(at 170.18 109.22 0)
@@ -3723,35 +4351,25 @@
 		)
 		(uuid "4b0a26e4-4253-50c3-abe4-7d44db53451a")
 	)
-	(label "U0TXD"
-		(at 149.86 157.48 180)
+	(label "CAN_TX"
+		(at 193.04 48.26 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "7e1fbffe-a4a4-5c38-9ceb-f7c4dd78090a")
+		(uuid "d6a30ba0-9645-5024-bfc8-520517cdb82b")
 	)
-	(label "U0RXD"
-		(at 149.86 160.02 180)
+	(label "CAN_RX"
+		(at 193.04 50.8 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "3c5ab38a-c8ff-53a0-bba2-db47b1cbd0c0")
-	)
-	(label "EXP_IO"
-		(at 149.86 162.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "478e966d-3e53-5f6c-991c-d5ea620936fe")
+		(uuid "39c5242e-5973-5ef9-9b4b-47d0efa364ba")
 	)
 	(symbol
 		(lib_id "neohub:ESP32-S3-MINI-1-N8")
@@ -5763,43 +6381,32 @@
 		)
 	)
 	(symbol
-		(lib_id "neohub:Conn_01x05")
-		(at 167.64 160.02 0)
+		(lib_id "neohub:TCAN3403DDFRQ1")
+		(at 228.6 53.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
-		(uuid "80e6734c-74ad-5d2a-ab5d-efe6ed30ddf2")
-		(property "Reference" "J9"
-			(at 169.71 158.75 0)
+		(dnp no)
+		(uuid "491ca113-19e1-5218-91f2-baa0204ecefb")
+		(property "Reference" "U8"
+			(at 208.28 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "EXP"
-			(at 169.71 161.29 0)
+		(property "Value" "TCAN3403DDFRQ1"
+			(at 208.28 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "neohub:PinHeader_1x05_P2.54mm_Vertical"
-			(at 167.64 160.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 167.64 160.02 0)
+		(property "Footprint" "neohub:TSOT-23-8"
+			(at 228.6 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5807,8 +6414,35 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 167.64 160.02 0)
+		(property "Datasheet" "https://www.ti.com.cn/cn/lit/ds/symlink/tcan3403-q1.pdf"
+			(at 228.6 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "CAN FD transceiver, 3.3 V, I/O 1.7-3.6 V, +-58 V bus fault, ISO 10605 +-8 kV, TSOT-23-8"
+			(at 228.6 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C35926232"
+			(at 228.6 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TCAN3403DDFRQ1"
+			(at 228.6 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5817,24 +6451,33 @@
 			)
 		)
 		(pin "1"
-			(uuid "37901acb-bdc6-5517-97fb-7b53f283f715")
+			(uuid "6b28166a-23c0-5326-8233-ffd7a9d1e3d1")
 		)
 		(pin "2"
-			(uuid "4fd05648-7450-5456-9cd6-81a66aa7b212")
+			(uuid "7bf357c4-1c80-5824-a2b0-72b530a243a5")
 		)
 		(pin "3"
-			(uuid "5d0db6a9-4cce-5e7f-b95a-63bd9903f116")
+			(uuid "11178af8-fa70-5611-9b50-ecb863c7d5b5")
 		)
 		(pin "4"
-			(uuid "0be0a7a1-2bbb-5fbe-bb2d-2a462b98dd2c")
+			(uuid "de87d44d-682f-53c5-bbfb-db71f002bd82")
 		)
 		(pin "5"
-			(uuid "756d4ed9-9c07-5ee2-8f55-4462ec942657")
+			(uuid "8b34fe07-f984-5840-af99-117554bc3e96")
+		)
+		(pin "6"
+			(uuid "12d62791-0981-5858-8918-f914ab63f69e")
+		)
+		(pin "7"
+			(uuid "eb2d2cef-6de9-5c24-b934-da3a7919bec2")
+		)
+		(pin "8"
+			(uuid "258d4785-2723-581f-a227-6d5b86594628")
 		)
 		(instances
 			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/99c7183e-8624-5e49-910a-c961f2f85dda"
-					(reference "J9")
+					(reference "U8")
 					(unit 1)
 				)
 			)
@@ -5842,7 +6485,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 157.48 154.94 0)
+		(at 200.66 55.88 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5850,7 +6493,7 @@
 		(dnp no)
 		(uuid "e5adf9a6-0b0b-5eb9-906a-111198f25d72")
 		(property "Reference" "#PWR043"
-			(at 157.48 154.94 0)
+			(at 200.66 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5859,7 +6502,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 157.48 151.34 0)
+			(at 200.66 52.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5867,7 +6510,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 157.48 154.94 0)
+			(at 200.66 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5876,7 +6519,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 157.48 154.94 0)
+			(at 200.66 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5885,7 +6528,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 157.48 154.94 0)
+			(at 200.66 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5906,33 +6549,34 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 157.48 165.1 0)
+		(lib_id "neohub:C")
+		(at 200.66 59.69 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e995b908-a800-5a32-93f8-cd3290c79ba1")
-		(property "Reference" "#PWR044"
-			(at 157.48 165.1 0)
+		(uuid "18aed121-613e-518c-b8cc-f4199bb93edc")
+		(property "Reference" "C205"
+			(at 203.492 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
+				(justify left)
 			)
 		)
-		(property "Value" "GND"
-			(at 157.48 169.3 0)
+		(property "Value" "100n"
+			(at 203.492 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 157.48 165.1 0)
+		(property "Footprint" "neohub:C_0603_1608Metric"
+			(at 200.66 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5941,7 +6585,93 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 157.48 165.1 0)
+			(at 200.66 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 200.66 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 200.66 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 200.66 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "58d9bed9-9692-5940-a377-5fe324e64878")
+		)
+		(pin "2"
+			(uuid "3bd91658-af29-5b10-8cd6-1deec4c00d86")
+		)
+		(instances
+			(project "neohub"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/99c7183e-8624-5e49-910a-c961f2f85dda"
+					(reference "C205")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 200.66 63.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e995b908-a800-5a32-93f8-cd3290c79ba1")
+		(property "Reference" "#PWR044"
+			(at 200.66 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 200.66 67.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 200.66 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5950,7 +6680,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 157.48 165.1 0)
+			(at 200.66 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5965,6 +6695,665 @@
 			(project "neohub"
 				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/99c7183e-8624-5e49-910a-c961f2f85dda"
 					(reference "#PWR044")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 213.36 63.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3360701c-99e3-55cc-8a70-7ad08ec22292")
+		(property "Reference" "#PWR045"
+			(at 213.36 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 213.36 67.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 213.36 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7c150bb0-abc2-5834-a771-964fd581917a")
+		)
+		(instances
+			(project "neohub"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/99c7183e-8624-5e49-910a-c961f2f85dda"
+					(reference "#PWR045")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 228.6 35.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "36631428-39fa-5a7f-bbf3-bff76b09ddfb")
+		(property "Reference" "#PWR046"
+			(at 228.6 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 228.6 31.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 228.6 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 228.6 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8fa44def-4f86-5371-b76d-92ba02cbf30e")
+		)
+		(instances
+			(project "neohub"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/99c7183e-8624-5e49-910a-c961f2f85dda"
+					(reference "#PWR046")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "neohub:C")
+		(at 236.22 39.37 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b04ba2dc-f44e-5466-9b68-6b58d1cb4992")
+		(property "Reference" "C204"
+			(at 239.052 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 239.052 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "neohub:C_0603_1608Metric"
+			(at 236.22 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 236.22 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 236.22 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 236.22 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "750dd463-7e80-53bf-86b9-ea151941ea6a")
+		)
+		(pin "2"
+			(uuid "2912792f-269e-5733-bbdf-7534b8b9d37c")
+		)
+		(instances
+			(project "neohub"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/99c7183e-8624-5e49-910a-c961f2f85dda"
+					(reference "C204")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 236.22 43.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f691aee9-9603-5a31-bd6d-d5fdc2079e3b")
+		(property "Reference" "#PWR047"
+			(at 236.22 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 236.22 47.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 236.22 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 236.22 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e660cba1-3724-588b-9f39-fb99116d2fef")
+		)
+		(instances
+			(project "neohub"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/99c7183e-8624-5e49-910a-c961f2f85dda"
+					(reference "#PWR047")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 228.6 66.04 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9e59d20e-f694-5875-a082-693b43988c5e")
+		(property "Reference" "#PWR048"
+			(at 228.6 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 228.6 70.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 228.6 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 228.6 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2555a096-0b0c-5cd8-ba8c-e66e4f2028b2")
+		)
+		(instances
+			(project "neohub"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/99c7183e-8624-5e49-910a-c961f2f85dda"
+					(reference "#PWR048")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "neohub:DB125-3.5-3P")
+		(at 276.86 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a92b1274-6727-5850-9b21-4313f5af477c")
+		(property "Reference" "J12"
+			(at 278.93 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CAN"
+			(at 278.93 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "neohub:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal"
+			(at 276.86 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2404011707_DORABO-DB125-3-5-3P-GN-S_C466971.pdf"
+			(at 276.86 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Screw terminal 3 pin, 3.5mm pitch, horizontal wire entry"
+			(at 276.86 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C466971"
+			(at 276.86 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "DB125-3.5-3P-GN-S"
+			(at 276.86 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "77c3744d-07af-53b8-9b4c-03583bb8f921")
+		)
+		(pin "2"
+			(uuid "bbc2ba30-4ac8-58ab-b8bd-5644534958b4")
+		)
+		(pin "3"
+			(uuid "fb2c2d71-78c0-5783-b0c6-4aa03728d282")
+		)
+		(instances
+			(project "neohub"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/99c7183e-8624-5e49-910a-c961f2f85dda"
+					(reference "J12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "neohub:SolderJumper_2_Open")
+		(at 254 55.88 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "1fc99027-b066-5713-a97f-37a39d13aa4f")
+		(property "Reference" "JP13"
+			(at 255.816 54.61 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "OPEN"
+			(at 255.816 57.15 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "neohub:SolderJumper_0603_HandSolder_Open"
+			(at 254 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Open jumper on 0603 hand-solder pads: bridge with solder or fit a 0R 0603"
+			(at 254 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ba609e12-0b0a-578f-a69a-a89b9c09182b")
+		)
+		(pin "2"
+			(uuid "4c833f7c-a33c-5519-b938-36e89de3ae19")
+		)
+		(instances
+			(project "neohub"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/99c7183e-8624-5e49-910a-c961f2f85dda"
+					(reference "JP13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "neohub:R")
+		(at 254 64.77 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4b35a631-3843-5cb3-9776-149ae134ee13")
+		(property "Reference" "R205"
+			(at 255.816 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "120R"
+			(at 255.816 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "neohub:R_0603_1608Metric"
+			(at 254 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 254 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22787"
+			(at 254 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1200T5E"
+			(at 254 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e7921275-6a26-5ef2-bd19-e40f7a813bcc")
+		)
+		(pin "2"
+			(uuid "e92a7c6c-acf9-5dba-a402-0057f5442454")
+		)
+		(instances
+			(project "neohub"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/99c7183e-8624-5e49-910a-c961f2f85dda"
+					(reference "R205")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 269.24 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6a4cc9a3-08f9-502f-bb4a-f355005dad9a")
+		(property "Reference" "#PWR049"
+			(at 269.24 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 269.24 65.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 269.24 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 269.24 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 269.24 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "34eea7c1-0d8c-5e33-a199-f8cf09389b59")
+		)
+		(instances
+			(project "neohub"
+				(path "/f9254d0d-c5ff-502f-af4d-aa3d7de3b563/99c7183e-8624-5e49-910a-c961f2f85dda"
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)

@@ -1,8 +1,9 @@
 """Board outline + component placement (board coordinates in mm, origin top-left, y down).
 
-Board 70 x 75 mm, dual-driver version, every part on the top side:
+Board 70 x 80 mm, dual-driver version, every part on the top side:
   top edge    (y=0)  : J4 THROTTLE_A, J5 THROTTLE_B, J6 BRAKE_L, J7 BRAKE_R (butted), their input cells below
-  bottom edge (y=75) : J1 DRIVER L (10 wires), J3 PAS
+  bottom edge (y=80) : J1 DRIVER L (10 wires), J3 PAS
+  left edge          : J12 CAN (below the antenna)
   right edge  (x=70) : J11 DISPLAY (top), J2 DRIVER R (10 wires, bottom)
   left               : ESP32-S3-MINI-1 (antenna on the left edge), USB-C right in front of it, sensors below it
   every driver / display pin has its cell (TVS, level shifter, brake or sense parts) in line with the pin.
@@ -17,9 +18,11 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import design as D
 
-W, H = 70.0, 75.0
+W, H = 70.0, 80.0
+DY = H - 75.0               # bottom-edge connectors and their cells follow the bottom edge (board grown 5 mm for CAN)
 OX, OY = 50.0, 40.0          # board origin on the KiCad page
 CORNER_R = 3.0
+CAN_Y = float(os.environ.get("CAN_Y", 56.0 + DY))
 HOLES = [(4, 4), (W - 4, 4), (4, H - 4), (W - 4, H - 4)]
 MARGIN = 0.35                # min. gap between courtyards of legalised parts
 
@@ -40,7 +43,7 @@ CY = {
     "LED_0603_1608Metric": (-1.52, 1.52, -0.78, 0.78), "LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y": (-1.79, 1.79, -1.54, 1.54),
     "MountingHole_3.2mm_M3": (-3.49, 3.49, -3.50, 3.50), "PinHeader_1x05_P2.54mm_Vertical": (-1.81, 1.81, -1.81, 11.97),
     "R_0603_1608Metric": (-1.52, 1.52, -0.78, 0.78), "SOIC-8_3.9x4.9mm_P1.27mm": (-3.75, 3.75, -2.75, 2.75),
-    "SOT-23-5": (-2.10, 2.10, -1.75, 1.75), "SOT-23-6": (-2.10, 2.10, -1.75, 1.75),
+    "SOT-23-5": (-2.10, 2.10, -1.75, 1.75), "TSOT-23-8": (-2.05, 2.05, -1.70, 1.70), "SOT-23-6": (-2.10, 2.10, -1.75, 1.75),
     "SW_Push_1P1T_XKB_TS-1187A": (-3.79, 3.79, -2.85, 2.85),
     "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder": (-1.65, 1.65, -0.73, 0.73),
     "SolderJumper_0603_HandSolder_Open": (-1.65, 1.65, -0.73, 0.73),
@@ -70,7 +73,8 @@ for ref, x0 in (("J4", 22.25), ("J5", 34.25), ("J6", 46.25), ("J7", 58.25)):
 put("J1", 9.75, H - 5.5, 0)                  # driver L: pins x 9.75 (pin 1) .. 41.25, entry -> bottom wall
 put("J3", 46.25, H - 5.5, 0)                 # PAS
 put("J11", W - 5.5, 28.0, 90)                # display: pins y 28 (pin 1) .. 10.5, entry -> right wall
-put("J2", W - 5.5, 65.0, 90)                 # driver R: pins y 65 (pin 1) .. 33.5
+put("J2", W - 5.5, 65.0 + DY, 90)               # driver R: pins y 65 (pin 1) .. 33.5
+put("J12", 5.5, CAN_Y, 270)                  # CAN: pins y CAN_Y (pin 1, CANH) .. +7, entry -> left wall
 for i, (x, y) in enumerate(HOLES):
     put("H%d" % (i + 1), x, y, 0)
 
@@ -107,23 +111,25 @@ SC, BC, AC, JP = D.S_CELL, D.BRK_CELL, D.BAT_CELL, D.DISP_JP
 CELLS = []
 for k in range(1, 5):                        # driver L S lines: columns above J1 (TVS at the pin, shifter above)
     c, x = SC["DRV1_S%d" % k], J1_X["S%d" % k]
-    CELLS += [(c["tvs"], x, 62.5, 90), (c["rpu"], x, 58.5, 90), (c["q"], x, 55.0, 90), (c["rio"], x, 51.5, 90)]
+    CELLS += [(c["tvs"], x, 62.5 + DY, 90), (c["rpu"], x, 58.5 + DY, 90), (c["q"], x, 55.0 + DY, 90),
+              (c["rio"], x, 51.5 + DY, 90)]
 for k in range(1, 5):                        # driver R S lines: rows left of J2
     c, y = SC["DRV2_S%d" % k], J2_Y["S%d" % k]
     CELLS += [(c["tvs"], 57.5, y, 0), (c["rpu"], 53.5, y, 0), (c["q"], 50.0, y, 0), (c["rio"], 46.0, y, 0)]
 CELLS += [  # brake out: TVS at the pin, BAT54A, 2N7002 + gate pull-down
-    (BC[1]["tvs"], J1_X["BRK"], 62.5, 90), (BC[1]["dio"], J1_X["BRK"], 58.5, 0), (BC[1]["q"], J1_X["BRK"], 55.0, 90),
-    (BC[1]["rg"], J1_X["BRK"], 51.5, 90),
+    (BC[1]["tvs"], J1_X["BRK"], 62.5 + DY, 90), (BC[1]["dio"], J1_X["BRK"], 58.5 + DY, 0),
+    (BC[1]["q"], J1_X["BRK"], 55.0 + DY, 90), (BC[1]["rg"], J1_X["BRK"], 51.5 + DY, 90),
     (BC[2]["tvs"], 57.5, J2_Y["BRK"], 0), (BC[2]["dio"], 53.5, J2_Y["BRK"], 90), (BC[2]["q"], 50.0, J2_Y["BRK"], 0),
     (BC[2]["rg"], 46.0, J2_Y["BRK"], 0),
     # 5V / throttle TVS, throttle series resistor, ground PTC
-    ("D301", J1_X["5V"], 62.5, 90), ("D302", J1_X["THR"], 62.5, 90), ("R306", J1_X["THR"], 58.5, 90),
-    ("F301", J1_X["GND"], 62.0, 90),
+    ("D301", J1_X["5V"], 62.5 + DY, 90), ("D302", J1_X["THR"], 62.5 + DY, 90), ("R306", J1_X["THR"], 58.5 + DY, 90),
+    ("F301", J1_X["GND"], 62.0 + DY, 90),
     ("D303", 57.5, J2_Y["5V"], 0), ("D304", 57.5, J2_Y["THR"], 0), ("R312", 53.5, J2_Y["THR"], 0),
     ("F302", 57.5, J2_Y["GND"], 0),
     # battery: display power jumpers, key jumpers, battery-voltage dividers
-    (JP["bat_l"], J1_X["BAT"], 62.5, 90), (JP["key_l"], J1_X["KEY"], 62.5, 90),
-    (AC[1]["ra"], J1_X["BAT"], 58.5, 90), (AC[1]["rb"], J1_X["BAT"], 55.5, 90), (AC[1]["c"], J1_X["KEY"], 55.5, 90),
+    (JP["bat_l"], J1_X["BAT"], 62.5 + DY, 90), (JP["key_l"], J1_X["KEY"], 62.5 + DY, 90),
+    (AC[1]["ra"], J1_X["BAT"], 58.5 + DY, 90), (AC[1]["rb"], J1_X["BAT"], 55.5 + DY, 90),
+    (AC[1]["c"], J1_X["KEY"], 55.5 + DY, 90),
     (JP["bat_r"], 57.5, J2_Y["BAT"], 0), (JP["key_r"], 57.5, J2_Y["KEY"], 0),
     (AC[2]["ra"], 53.5, J2_Y["BAT"], 0), (AC[2]["rb"], 53.5, J2_Y["KEY"], 0), (AC[2]["c"], 53.5, J2_Y["GND"], 0),
 ]
@@ -152,12 +158,15 @@ SOFT = [
 ] + [(r, 25.0, 37.0 + 1.9 * k, 0) for k, r in enumerate(["R301", "R302", "C301", "R303", "C302", "R304", "R305"])] \
   + [(r, 41.0, 37.0 + 1.9 * k, 0) for k, r in enumerate(["R307", "R308", "C303", "R309", "C304", "R310", "R311"])] + [
     # PAS: TVS + pull-ups at J3, divider / filter / clamp next to the ESP32-side jumpers
-    ("D401", 45.5, 61.5, 90), ("D403", 48.5, 61.5, 90), ("R401", 51.0, 61.0, 90), ("R404", 53.0, 61.0, 90),
+    ("D401", 45.5, 61.5 + DY, 90), ("D403", 48.5, 61.5 + DY, 90), ("R401", 51.0, 61.0 + DY, 90),
+    ("R404", 53.0, 61.0 + DY, 90),
     ("R402", 31.0, 49.5, 0), ("R403", 31.0, 51.5, 0), ("C401", 34.5, 49.5, 0), ("D402", 38.5, 49.5, 0),
     ("R405", 31.0, 53.5, 0), ("R406", 34.5, 51.5, 0), ("C402", 34.5, 53.5, 0), ("D404", 38.5, 52.0, 0),
-    # LEDs + expansion header (not fitted) on the left edge
+    # LEDs
     ("D201", 16.0, 48.5, 0), ("R203", 19.5, 48.5, 0), ("D202", 16.0, 50.5, 0), ("R204", 19.5, 50.5, 0),
-    ("J9", 2.5, 53.0, 0),
+    # CAN transceiver + termination next to J12
+    ("U8", 12.0, CAN_Y + 1.0, 0), ("C204", 12.0, CAN_Y - 2.0, 0), ("C205", 12.0, CAN_Y + 4.0, 0),
+    ("JP13", 12.0, CAN_Y + 6.0, 0), ("R205", 12.0, CAN_Y + 8.0, 0),
     # supply monitors
 ] + [(r, 5.5 + 3.4 * (k % 3), 48.5 + 1.9 * (k // 3), 0) for k, r in
      enumerate(["R103", "R104", "C109", "R105", "R106", "C110", "R107", "R108", "C111", "R109", "R110", "C112"])]
@@ -215,6 +224,7 @@ TERM_LABELS = {
     "J6": ("BRAKE L", ("5V", "GND", "SW")),
     "J7": ("BRAKE R", ("5V", "GND", "SW")),
     "J11": ("DISPLAY", D.DISP_PINS),
+    "J12": ("CAN", ("H", "L", "GND")),
 }
 
 # hand-made fanout of the vertical USB-C (0.5 mm pitch: the generic fanout cannot fit 0.6 mm vias there)

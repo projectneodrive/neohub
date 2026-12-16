@@ -6,7 +6,7 @@ R=$(cd ../.. && pwd)
 KP=${KICAD_PYTHON:-"/c/Program Files/KiCad/10.0/bin/python.exe"}   # python with pcbnew + shapely
 KC=${KICAD_CLI:-"/c/Program Files/KiCad/10.0/bin/kicad-cli.exe"}
 L=build
-export SEED=${SEED:-3} ITERS=${ITERS:-300} NEIGH=${NEIGH:-6} PF_MAX=${PF_MAX:-3000}   # PathFinder settings that route the 70 x 75 mm board
+export SEED=${SEED:-3} ITERS=${ITERS:-300} NEIGH=${NEIGH:-6} PF_MAX=${PF_MAX:-3000}   # PathFinder settings that route the 70 x 80 mm board
 mkdir -p $L
 "$KC" sch export netlist --format kicadsexpr -o $L/net.net "$R/neohub.kicad_sch" >/dev/null
 "$KP" -I pcb_build.py "$R" $L/net.net $L/geo.json

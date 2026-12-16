@@ -204,7 +204,7 @@ def fanout(p, radius):
     net = p["nid"]
     px, py = p["pos"]
     pw = min(p["size"])
-    if pw < 0.5:
+    if pw < 0.55:                  # fine pitch (TSOT-23-8: 0.5 mm pads at 0.65 mm): signal-width stub
         w = W_SIG
     elif net == GND:
         w = min(0.4, pw)

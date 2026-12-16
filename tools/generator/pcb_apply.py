@@ -162,27 +162,28 @@ for ref, (name, pins) in PL.TERM_LABELS.items():
     pp = {int(p.GetNumber()): (pcbnew.ToMM(p.GetPosition().x) - PL.OX, pcbnew.ToMM(p.GetPosition().y) - PL.OY)
           for p in fp.Pads()}
     rot = PL.P[ref][2]
-    ux, uy = {0: (0, -1), 180: (0, 1), 90: (-1, 0)}[rot]          # towards the board inside
+    ux, uy = {0: (0, -1), 180: (0, 1), 90: (-1, 0), 270: (1, 0)}[rot]          # towards the board inside
     for n, nm in enumerate(pins, 1):
         x, y = pp[n]
-        if rot == 90:
-            add_btext(nm, x - 2.6, y, 0.8, 0, just=0)
+        if rot in (90, 270):
+            add_btext(nm, x + ux * 2.6, y, 0.8, 0, just=0)
         else:
             add_btext(nm, x, y + uy * 2.2, 0.8)
     xs = [v[0] for v in pp.values()]
     ys = [v[1] for v in pp.values()]
     cx, cyy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-    if rot == 90:
-        add_btext(name, cx - 4.6, cyy, 1.0, 90, True)
+    if rot in (90, 270):
+        add_btext(name, cx + ux * 4.6, cyy, 1.0, 90, True)
     else:
         add_btext(name, cx, cyy + uy * 3.5, 1.0, 0, True)
 
-NOTES = ("neohub v0.1   In1 = X  In2 = Y", "",
+NOTES = ("neohub v0.1   In1 = X  In2 = Y", "github.com/projectneodrive/neohub", "",
          "DRIVER L / R: 10 wires, Bafang main-cable order",
          "S1..S4 / S1..S3: serial or aux, set in firmware",
          "BAT, KEY: BATTERY VOLTAGE - pot or coat",
          "JP9 0R: display BAT from L, JP10: from R",
          "JP11 / JP12 0R: display KEY to driver L / R",
+         "JP13 bridged: CAN 120R termination",
          "CHECK VOLTAGES BEFORE CONNECTING")
 for k, line in enumerate(NOTES):
     if line:

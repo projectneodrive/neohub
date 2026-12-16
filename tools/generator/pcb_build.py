@@ -131,9 +131,9 @@ ka.SetDoNotAllowFootprints(False)
 ka.SetZoneName("antenna keepout (board)")
 ax0, ay0, ax1, ay1 = PL.ANT_KEEPOUT
 ka.Outline().NewOutline()
-# the router keeps out of the full rectangle; the DRC rule area is 0.1 mm smaller on its three inner sides, so
-# copper the router puts right at the boundary is never judged as touching (DRC versions differ on contact)
-for x, y in ((ax0, ay0 + 0.1), (ax1 - 0.1, ay0 + 0.1), (ax1 - 0.1, ay1 - 0.1), (ax0, ay1 - 0.1)):
+# the DRC rule area is the full rectangle (no pour can enter it); the router keeps 0.1 mm further out on the three
+# inner sides, so its copper never touches the rule area (DRC versions differ on contact)
+for x, y in ((ax0, ay0), (ax1, ay0), (ax1, ay1), (ax0, ay1)):
     ka.Outline().Append(pt(x, y))
 board.Add(ka)
 
@@ -173,6 +173,7 @@ for fp in board.GetFootprints():
     for z in fp.Zones():
         if z.GetIsRuleArea():
             geo["keepouts"].append(poly_of(z.Outline()))
-geo["keepouts"].append([[(ax0, ay0), (ax1, ay0), (ax1, ay1), (ax0, ay1)]])
+g_ = 0.1
+geo["keepouts"].append([[(ax0, ay0 - g_), (ax1 + g_, ay0 - g_), (ax1 + g_, ay1 + g_), (ax0, ay1 + g_)]])
 json.dump(geo, open(OUT, "w"), indent=0)
 print("footprints", len(board.GetFootprints()), "nets", len(nets), "pads", len(geo["pads"]))

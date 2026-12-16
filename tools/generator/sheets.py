@@ -106,7 +106,7 @@ def inputs():
          "   RC: Rth = 10k || 15k = 6k, C = 100nF -> fc = 265 Hz.  Open input reads 0 V (pull-down) = throttle closed.\n"
          "1N4148W to +3V3: last-resort clamp, the 10k series resistor limits the fault current to < 2 mA even at 24 V.\n"
          "+5V_SENS is the fused sensor supply (1.1 A PTC on the Power sheet): >= 500 mA for PAS + hall brakes + throttles.\n"
-         "JP1..JP6 (0R, fitted): unsolder one to free its ESP32 pin from that input (e.g. to reuse the pin on the EXP header).",
+         "JP1..JP6 (0R, fitted): unsolder one to free its ESP32 pin from that input (e.g. to reuse the pin with a wire on its pad).",
          5, 67)
     sh.write(5)
     return sh
@@ -404,7 +404,7 @@ def mcu():
     sh = S("MCU", "mcu.kicad_sch", "A4", D.SHEETS[1][2])
     ux, uy = 58, 36
     u = sh.pl("U2", ux, uy, ref_xy=(-4, -10.6), val_xy=(0, 7.5))
-    local = {"EN", "BOOT", "LED_STAT", "EXP_IO", "U0TXD", "U0RXD"}
+    local = {"EN", "BOOT", "LED_STAT", "CAN_TX", "CAN_RX"}
     pins = D.PARTS[[p["ref"] for p in D.PARTS].index("U2")]["pins"]
     for num, net in pins.items():
         if net is None:
@@ -462,15 +462,43 @@ def mcu():
     sh.pl("R204", 49, 59.5)
     sh.pl("D202", 49, 62.5, r=90)
     gnd_g(sh, 49, 64)
-    sh.title("UART0 / EXP (not fitted)", 55, 54.5)
-    jj = sh.pl("J9", 66, 63, fields="right")
-    sh.w(jj.p(1), P(62, 61))
-    sh.pwr("+3V3", P(62, 61))
-    for n, net in ((2, "U0TXD"), (3, "U0RXD"), (4, "EXP_IO")):
-        sh.w(jj.p(n), P(59, jj.p(n)[1] / G))
-        sh.label(net, P(59, jj.p(n)[1] / G), 180)
-    sh.w(jj.p(5), P(62, 65))
-    gnd_g(sh, 62, 65)
+    # CAN bus
+    cx, cy = 90, 21
+    sh.title("CAN BUS  (not isolated: shares the battery negative)", 74, 9)
+    u8 = sh.pl("U8", cx, cy, ref_xy=(-8, -5), val_xy=(-8, -4))
+    for num, net in (("1", "CAN_TX"), ("4", "CAN_RX")):
+        pt = u8.p(num)
+        sh.w(pt, P(76, pt[1] / G))
+        sh.label(net, P(76, pt[1] / G), 180)
+    sh.w(u8.p("5"), P(79, u8.p("5")[1] / G))                 # VIO
+    sh.pwr("+3V3", P(79, u8.p("5")[1] / G))
+    sh.shunt("C205", 79, u8.p("5")[1] / G)
+    sh.w(u8.p("8"), P(84, u8.p("8")[1] / G), P(84, cy + 4))     # STB low = normal mode
+    gnd_g(sh, 84, cy + 4)
+    sh.w(u8.p("3"), P(cx, cy - 7), P(93, cy - 7))               # VCC
+    sh.pwr("+3V3", P(cx, cy - 7))
+    sh.shunt("C204", 93, cy - 7)
+    sh.w(u8.p("2"), P(cx, cy + 5))
+    gnd_g(sh, cx, cy + 5)
+    jcan = sh.pl("J12", 109, cy, fields="right")
+    sh.w(u8.p("7"), jcan.p(1))                                   # CANH
+    jp = sh.pl("JP13", 100, cy + 1, r=270)
+    rt = sh.pl("R205", 100, cy + 4.5)
+    sh.w(P(100, u8.p("7")[1] / G), jp.p(1))
+    sh.w(jp.p(2), rt.p(1))
+    sh.w(rt.p(2), P(100, cy + 7))
+    sh.w(u8.p("6"), P(97, cy + 1), P(97, cy + 7), P(104, cy + 7), P(104, cy), jcan.p(2))   # CANL
+    sh.w(jcan.p(3), P(106, cy + 1), P(106, cy + 3))
+    gnd_g(sh, 106, cy + 3)
+    sh.T("TCAN3403-Q1 alone is the protection (no external parts needed):\n"
+         "  bus pins +-58 V DC: survives CANH / CANL shorted to a <= 13S (54.6 V) battery,\n"
+         "  +-30 V common mode, ISO 10605 ESD +-8 kV contact / +-15 kV air, ISO 7637 pulses,\n"
+         "  TXD dominant time-out, thermal shutdown, undervoltage lock-out.\n"
+         "No bus TVS on purpose: a TVS clamping below 58 V would burn on a battery short.\n"
+         "14S (58.8 V full) is above the 58 V rating: keep CAN wires away from BAT+ there.\n"
+         "JP13 (open): bridge to fit the 120R termination, only at the two ends of the bus.\n"
+         "STB tied low = always in normal mode.  TXD internal pull-up = recessive during boot.\n"
+         "Firmware: TWAI driver, TX = IO26, RX = IO48.  VCC and VIO from +3V3 (60 mA dominant).", 74, 32)
     sh.title("MOUNTING", 75, 54.5)
     for i in range(4):
         sh.pl("H%d" % (i + 1), 77 + 5 * i, 59)

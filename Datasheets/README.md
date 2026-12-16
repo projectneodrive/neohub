@@ -21,8 +21,9 @@ Generic 0603 resistors/capacitors are JLC basic parts; their LCSC numbers are in
 | LBAT54ALT1G | LRC | [C12743](https://www.lcsc.com/product-detail/C12743.html) | D306, D308 | [LRC_LBAT54ALT1G_C12743.pdf](LRC_LBAT54ALT1G_C12743.pdf) |
 | LSM6DS3TR-C | STMicroelectronics | [C967633](https://www.lcsc.com/product-detail/C967633.html) | U5 | [STMicroelectronics_LSM6DS3TR-C_C967633.pdf](STMicroelectronics_LSM6DS3TR-C_C967633.pdf) |
 | BMP581 | Bosch Sensortec | [C5362283](https://www.lcsc.com/product-detail/C5362283.html) | U6 | [Bosch_Sensortec_BMP581_C5362283.pdf](Bosch_Sensortec_BMP581_C5362283.pdf) |
-| DB125-3.5-3P-GN-S | DORABO | [C466971](https://www.lcsc.com/product-detail/C466971.html) | J4, J5, J6, J7 | [DORABO_DB125-3.5-3P-GN-S_C466971.pdf](DORABO_DB125-3.5-3P-GN-S_C466971.pdf) |
+| DB125-3.5-3P-GN-S | DORABO | [C466971](https://www.lcsc.com/product-detail/C466971.html) | J4, J5, J6, J7, J12 | [DORABO_DB125-3.5-3P-GN-S_C466971.pdf](DORABO_DB125-3.5-3P-GN-S_C466971.pdf) |
 | DB125-3.5-4P-GN-S | DORABO | [C2757925](https://www.lcsc.com/product-detail/C2757925.html) | J3 | [DORABO_DB125-3.5-4P-GN-S_C2757925.pdf](DORABO_DB125-3.5-4P-GN-S_C2757925.pdf) |
 | DB125-3.5-6P-GN-S | DORABO | [C5290323](https://www.lcsc.com/product-detail/C5290323.html) | J11 | [DORABO_DB125-3.5-6P-GN-S_C5290323.pdf](DORABO_DB125-3.5-6P-GN-S_C5290323.pdf) |
 | DB125-3.5-10P-GN-S | DORABO | [C5184956](https://www.lcsc.com/product-detail/C5184956.html) | J1, J2 | [DORABO_DB125-3.5-10P-GN-S_C5184956.pdf](DORABO_DB125-3.5-10P-GN-S_C5184956.pdf) |
 | 0603WAF0000T5E | UNI-ROYAL | [C21189](https://www.lcsc.com/product-detail/C21189.html) | JP1, JP2, JP3, JP4, JP5, JP6, JP7, JP8, JP9, JP11, JP12 | [UNI-ROYAL_0603WAF0000T5E_C21189.pdf](UNI-ROYAL_0603WAF0000T5E_C21189.pdf) |
+| TCAN3403DDFRQ1 | Texas Instruments | [C35926232](https://www.lcsc.com/product-detail/C35926232.html) | U8 | [Texas_Instruments_TCAN3403DDFRQ1_C35926232.pdf](Texas_Instruments_TCAN3403DDFRQ1_C35926232.pdf) |
